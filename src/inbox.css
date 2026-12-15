@@ -38,3 +38,9 @@ html.ols-on.ols-boss #ols-inbox .ols-real{display:none}
 #ols-inbox .ols-read-images img{max-width:100%;max-height:420px;border-radius:4px;object-fit:contain}
 #ols-inbox .ols-open{margin-top:12px;height:32px;padding:0 16px;border:0;border-radius:4px;background:var(--ols-blue);color:#fff;font:600 14px var(--ols-font);cursor:pointer}
 #ols-inbox .ols-open:hover{background:var(--ols-blue-dark)}
+#ols-inbox .ols-playable{position:relative;display:inline-flex;max-width:100%;min-width:240px;min-height:135px;background:#f3f2f1;border-radius:4px;cursor:pointer}
+#ols-inbox .ols-play-btn{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.6);pointer-events:none}
+#ols-inbox .ols-play-btn::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+#ols-inbox .ols-playable:hover .ols-play-btn{background:var(--ols-blue)}
+#ols-inbox .ols-player{display:block;width:100%;max-width:720px;border:0;border-radius:4px;margin:12px 0;background:#000}
+#ols-inbox .ols-player-ig{max-width:420px;min-height:520px;background:#fff}

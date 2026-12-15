@@ -1,6 +1,7 @@
 (() => {
   if (location.hostname !== "resume-clinic.104.com.tw") return;
-  const { register, setFolders, tameAccents } = window.OfficeSkin;
+  const { register, setFolders, tameAccents, uncover } = window.OfficeSkin;
+  let uncoverTimer = 0;
 
   function page() {
     const p = location.pathname;
@@ -59,19 +60,22 @@
         icon: "inbox",
         count: count(ongoing?.textContent),
         active: (onList && active.includes("進行中")) || pg === "chat",
-        onclick: () => (onList ? clickTab("進行中") : (location.href = "/giver?curTab=1&page=1"))
+        onrefresh: () => location.reload(),
+        onclick: () => (onList ? (active.includes("進行中") ? null : clickTab("進行中")) : (location.href = "/giver?curTab=1&page=1"))
       },
       {
         name: "封存",
         icon: "archive",
         active: (onList && active.includes("已結束")) || pg === "record",
-        onclick: () => (onList ? clickTab("已結束") : (location.href = "/giver?curTab=0&page=1"))
+        onrefresh: () => location.reload(),
+        onclick: () => (onList ? (active.includes("已結束") ? null : clickTab("已結束")) : (location.href = "/giver?curTab=0&page=1"))
       },
       {
         name: "已標幟",
         icon: "flag",
         active: onList && active.includes("回饋"),
-        onclick: () => (onList ? clickTab("回饋") : (location.href = "/giver"))
+        onrefresh: () => location.reload(),
+        onclick: () => (onList ? (active.includes("回饋") ? null : clickTab("回饋")) : (location.href = "/giver"))
       },
       { name: "草稿", icon: "draft" },
       { name: "寄件備份", icon: "sent" },
@@ -80,6 +84,12 @@
     if (pg === "chat" || pg === "record") labelMessages();
     if (pg === "list") labelRows();
     tameAccents(document.getElementById("__nuxt") || document.body, { covers: pg === "chat" || pg === "record" });
+    if (document.documentElement.classList.contains("ols-boot") && !uncoverTimer) {
+      uncoverTimer = setTimeout(() => {
+        uncoverTimer = 0;
+        uncover();
+      }, 500);
+    }
   }
 
   register({

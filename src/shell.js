@@ -7,7 +7,7 @@
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0f6cbd"/><path d="M7 10h18v12H7z" fill="#fff"/><path d="M7 10l9 7 9-7" fill="none" stroke="#0f6cbd" stroke-width="2"/></svg>'
     );
 
-  const state = { on: false, realTitle: document.title, realIcons: null, site: null };
+  const state = { on: false, realTitle: document.title, realIcons: null, site: null, ready: false };
 
   function el(tag, attrs = {}, children = []) {
     const e = document.createElement(tag);
@@ -21,14 +21,15 @@
   }
 
   function buildShell() {
-    if (document.getElementById("ols-header")) return;
+    const ids = ["ols-header", "ols-rail", "ols-folders"];
+    const have = ids.filter((id) => document.getElementById(id)).length;
+    if (have === 3) return;
+    for (const id of ids) document.getElementById(id)?.remove();
     const header = el("div", { id: "ols-header" }, [
       el("div", { class: "ols-waffle", "aria-hidden": "true" }, [el("span"), el("span"), el("span")]),
       el("div", { class: "ols-app", text: "郵件" }),
       el("div", { class: "ols-search" }, [el("span", { class: "ols-search-icon" }), el("span", { text: "搜尋" })]),
       el("div", { class: "ols-header-right" }, [
-        el("span", { class: "ols-hicon", title: "會議" }),
-        el("span", { class: "ols-hicon", title: "設定" }),
         el("span", { class: "ols-me", text: "Me" })
       ])
     ]);
@@ -49,7 +50,7 @@
   function setFolders(items) {
     const list = document.getElementById("ols-folder-list");
     if (!list) return;
-    const sig = JSON.stringify(items.map((f) => [f.name, f.count, f.active, f.icon]));
+    const sig = JSON.stringify(items.map((f) => [f.name, f.count, f.active, f.icon, !!f.onrefresh]));
     if (list.dataset.sig === sig) return;
     list.dataset.sig = sig;
     list.replaceChildren(
@@ -57,6 +58,18 @@
         el("button", { class: "ols-folder" + (f.active ? " active" : ""), onclick: f.onclick }, [
           el("span", { class: "ols-folder-icon ols-fi-" + (f.icon || "folder") }),
           el("span", { class: "ols-folder-name", text: f.name }),
+          f.active && f.onrefresh
+            ? el("span", {
+                class: "ols-folder-refresh",
+                role: "button",
+                title: "重新整理",
+                text: "\u21bb",
+                onclick: (ev) => {
+                  ev.stopPropagation();
+                  f.onrefresh();
+                }
+              })
+            : el("span"),
           f.count ? el("span", { class: "ols-folder-count", text: String(f.count) }) : el("span")
         ])
       )
@@ -87,8 +100,32 @@
     }
   }
 
+  const COVER_MS = 10000;
+
+  function uncover() {
+    clearTimeout(window.__olsBootTimer);
+    window.__olsBootTimer = 0;
+    ROOT.classList.remove("ols-boot");
+  }
+
+  function cover() {
+    if (!state.on) return;
+    ROOT.classList.add("ols-on", "ols-boot");
+    clearTimeout(window.__olsBootTimer);
+    window.__olsBootTimer = setTimeout(uncover, COVER_MS);
+  }
+
+  function remember(on) {
+    try {
+      localStorage.setItem("ols-on", on ? "1" : "0");
+    } catch {}
+  }
+
   function apply() {
+    if (!state.ready) return;
     ROOT.classList.toggle("ols-on", state.on);
+    remember(state.on);
+    if (!state.on) uncover();
     if (!document.body) return;
     if (state.on) {
       if (state.site?.frame !== false) buildShell();
@@ -190,6 +227,8 @@
       if (document.body) apply();
     },
     setFolders,
+    cover,
+    uncover,
     isOn: () => state.on,
     tameAccents,
     el
@@ -197,6 +236,7 @@
 
   chrome.storage.local.get("enabled", (v) => {
     state.on = v.enabled !== false;
+    state.ready = true;
     apply();
   });
   chrome.storage.onChanged.addListener((changes) => {
@@ -204,6 +244,23 @@
     state.on = changes.enabled.newValue !== false;
     apply();
   });
+
+  let navUrl = location.href.split("#")[0];
+  function onNav() {
+    const u = location.href.split("#")[0];
+    if (u === navUrl) return;
+    navUrl = u;
+    cover();
+  }
+  addEventListener("popstate", onNav);
+  try {
+    navigation.addEventListener("currententrychange", onNav);
+  } catch {}
+  setInterval(onNav, 150);
+
+  new MutationObserver(() => {
+    if (state.on && !ROOT.classList.contains("ols-on")) apply();
+  }).observe(ROOT, { attributes: true, attributeFilter: ["class"] });
 
   let queued = false;
   const observer = new MutationObserver(() => {

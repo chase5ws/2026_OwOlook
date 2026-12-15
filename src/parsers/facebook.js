@@ -1,7 +1,7 @@
 (() => {
   const P = globalThis.OfficeParsers;
   const { textLines, visible, abs, images, item, clean, NOISE } = P.util;
-  const PERMA = /\/posts\/|\/permalink\/|story_fbid|\/reel\/|\/videos\//;
+  const PERMA = /\/posts\/|\/permalink\/|story_fbid|\/reel\/|\/videos\/|\/watch\/?\?v=/;
 
   const NEWPERMA = /\/photo\/?\?fbid=|\/groups\/[^/]+\/posts\/|\/permalink|\/posts\/|\/reel\/|\/videos\//;
 

@@ -11,7 +11,7 @@
   const host = location.hostname;
   const known = SITES[host] || (host.endsWith(".gamer.com.tw") || host === "gamer.com.tw" ? "巴哈姆特" : null);
   if (!known) return;
-  const { register, setFolders, isOn, tameAccents } = window.OfficeSkin;
+  const { register, setFolders, isOn, tameAccents, cover } = window.OfficeSkin;
   const ROOT = document.documentElement;
   const SITE_CLASS = "ols-site-" + SLUG[known];
   const HEADER_H = 48;
@@ -27,10 +27,11 @@
       ["稍後閱讀", "flag", "/playlist?list=WL", () => location.pathname === "/playlist" && new URLSearchParams(location.search).get("list") === "WL"]
     ],
     Facebook: [
-      ["收件匣", "inbox", "/", home],
-      ["聯絡人", "folder", "/friends", under("/friends")],
-      ["群組", "folder", "/groups/feed/", under("/groups")],
-      ["已標幟", "flag", "/saved/", under("/saved")]
+      ["動態", "inbox", "/", home],
+      ["社團", "folder", "/groups/feed/", under("/groups")],
+      ["朋友", "folder", "/friends", under("/friends")],
+      ["影片", "folder", "/watch/", under("/watch")],
+      ["已儲存", "flag", "/saved/", under("/saved")]
     ],
     Instagram: [
       ["收件匣", "inbox", "/", home],
@@ -55,7 +56,7 @@
 
   const LIST = {
     YouTube: () => ["/", "/feed/subscriptions", "/results"].includes(location.pathname),
-    Facebook: home,
+    Facebook: () => home() || under("/groups/feed")() || under("/watch")(),
     Instagram: home,
     Threads: home,
     "104": under("/jobs/search"),
@@ -64,7 +65,18 @@
   const isList = LIST[known];
 
   function folders() {
-    setFolders(FOLDERS[known].map(([name, icon, url, active]) => ({ name, icon, active: active(), onclick: () => location.assign(url) })));
+    setFolders(
+      FOLDERS[known].map(([name, icon, url, active]) => {
+        const on = active();
+        return {
+          name,
+          icon,
+          active: on,
+          onclick: () => (on ? inbox?.top() : location.assign(url)),
+          onrefresh: on ? () => location.reload() : null
+        };
+      })
+    );
   }
 
   const shifted = new Map();
@@ -246,6 +258,7 @@
     ensureInbox();
     if (location.href !== pageUrl) {
       pageUrl = location.href;
+      cover();
       inbox.reset();
       mode = "pending";
       ROOT.classList.remove("ols-inbox");

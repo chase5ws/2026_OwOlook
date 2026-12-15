@@ -8,7 +8,6 @@ html.ols-on .ols-app{width:calc(var(--ols-rail-w) + var(--ols-folders-w) - 60px)
 html.ols-on .ols-search{flex:0 1 560px;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:4px;background:#fff;color:var(--ols-sub);font:400 14px var(--ols-font);}
 html.ols-on .ols-search-icon{width:12px;height:12px;border:2px solid var(--ols-blue);border-radius:50%;box-sizing:border-box;}
 html.ols-on .ols-header-right{margin-left:auto;display:flex;align-items:center;gap:16px;}
-html.ols-on .ols-hicon{width:16px;height:16px;border:2px solid rgba(255,255,255,0.85);border-radius:3px;box-sizing:border-box;}
 html.ols-on .ols-me{width:32px;height:32px;border-radius:50%;background:#c19c00;display:grid;place-items:center;font:600 12px var(--ols-font);}
 html.ols-on #ols-rail{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;top:var(--ols-header-h);left:0;bottom:0;width:var(--ols-rail-w);padding-top:12px;background:var(--ols-bg);z-index:2147482999;box-sizing:border-box;}
 html.ols-on .ols-rail-btn{width:20px;height:18px;margin:7px 0;border:2px solid #616161;border-radius:3px;box-sizing:border-box;}
@@ -29,3 +28,9 @@ html.ols-on .ols-fi-flag{border-radius:0 2px 2px 0;border-left-width:3px;}
 html.ols-on .ols-fi-trash{border-top-width:3px;}
 html.ols-on .ols-folder-name{flex:1;}
 html.ols-on .ols-folder-count{color:var(--ols-blue);font-weight:600;}
+html.ols-on .ols-folder-refresh{display:grid;place-items:center;width:22px;height:22px;border-radius:4px;color:var(--ols-sub);font-size:15px;opacity:0;}
+html.ols-on .ols-folder:hover .ols-folder-refresh,html.ols-on .ols-folder-refresh:focus-visible{opacity:1;}
+html.ols-on .ols-folder-refresh:hover{background:#c8c8c8;color:var(--ols-text);}
+html.ols-on.ols-boot{overflow:hidden!important;}
+html.ols-on.ols-boot::before{content:"";position:fixed;inset:0;z-index:2147483647;background:linear-gradient(#0f6cbd 0,#0f6cbd 48px,#f0f0f0 48px);}
+html.ols-on.ols-boot::after{content:"郵件 正在載入…";position:fixed;left:16px;top:0;height:48px;line-height:48px;z-index:2147483647;color:#fff;font:600 16px var(--ols-font);}

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Mail Skin",
   "short_name": "Mail Skin",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "把 104 履歷診療室、104 主站、Facebook、Instagram、Threads、YouTube、巴哈姆特換成像 Outlook 的外觀，只改畫面，不讀取也不傳送任何資料。",
   "icons": {
     "16": "icons/icon16.png",
@@ -41,6 +41,7 @@
         "src/104.css"
       ],
       "js": [
+        "src/boot.js",
         "src/shell.js",
         "src/sites/104-clinic.js"
       ],

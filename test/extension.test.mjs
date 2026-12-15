@@ -55,6 +55,22 @@ test("braces balance in stylesheets", () => {
   }
 });
 
+test("v0.6: boot cover on every site, popup text links, no header placeholder icons", () => {
+  for (const c of manifest.content_scripts) assert.equal(c.js.indexOf("src/boot.js"), 0);
+  assert.doesNotMatch(read("src/shell.js"), /ols-hicon/);
+  const popup = read("src/popup.js");
+  assert.match(popup, /https:\/\/shopee\.tw\//);
+  assert.match(popup, /https:\/\/outlook\.live\.com\/mail\//);
+  assert.match(read("src/frame.css"), /html\.ols-on\.ols-boot::before/);
+});
+
+test("v0.6: facebook folders and folder refresh", () => {
+  const social = read("src/sites/social.js");
+  for (const f of ["動態", "社團", "朋友", "影片", "已儲存", "/groups/feed/", "/watch/"]) assert.ok(social.includes(f), f);
+  assert.ok(social.includes("inbox?.top()"));
+  assert.match(read("src/shell.js"), /ols-folder-refresh/);
+});
+
 test("no network calls in scripts", () => {
   for (const f of [manifest.background.service_worker, ...manifest.content_scripts.flatMap((c) => c.js)]) {
     assert.doesNotMatch(read(f), /\b(fetch|XMLHttpRequest|sendBeacon|WebSocket)\b/, f);

@@ -13,6 +13,22 @@
   const initial = (s) => (s || "?").replace(/^[@\s]+/, "").slice(0, 1).toUpperCase() || "?";
   const sigOf = (it) => [it.from, it.subject, it.preview, it.body, it.time, it.images.join("|")].join("\u0001");
 
+  function playerOf(href) {
+    try {
+      const u = new URL(href);
+      if (u.protocol !== "https:") return null;
+      if (u.hostname === "www.youtube.com") {
+        const id = u.searchParams.get("v") || (/^\/shorts\/([\w-]{6,})/.exec(u.pathname) || [])[1];
+        if (id && /^[\w-]{6,}$/.test(id)) return { src: "https://www.youtube.com/embed/" + id + "?autoplay=1", ratio: "16 / 9" };
+      }
+      if (u.hostname === "www.instagram.com") {
+        const m = /^\/(p|reel)\/([\w-]+)\/?$/.exec(u.pathname);
+        if (m) return { src: "https://www.instagram.com/" + m[1] + "/" + m[2] + "/embed/", ratio: "4 / 5", ig: true };
+      }
+    } catch {}
+    return null;
+  }
+
   function view(cls, opts) {
     const rows = new Map();
     const read = new Set();
@@ -58,9 +74,24 @@
       const body = el("div", { class: "ols-read-body" });
       for (const line of it.body.split("\n")) body.append(el("p", { text: line }));
       const parts = [el("h1", { class: "ols-read-subject", text: it.subject || "(無主旨)" }), head, body];
-      if (it.images.length) {
-        const imgs = el("div", { class: "ols-read-images" });
+      const player = it.href ? playerOf(it.href) : null;
+      if (it.images.length || player) {
+        const imgs = el("div", { class: "ols-read-images" + (player ? " ols-playable" : "") });
         for (const src of it.images) imgs.append(el("img", { src, alt: "", referrerpolicy: "no-referrer" }));
+        if (player) {
+          imgs.setAttribute("title", "點一下播放");
+          imgs.append(el("span", { class: "ols-play-btn" }));
+          imgs.addEventListener("click", () => {
+            const frame = el("iframe", {
+              class: "ols-player" + (player.ig ? " ols-player-ig" : ""),
+              src: player.src,
+              allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+              allowfullscreen: "",
+              style: "aspect-ratio:" + player.ratio
+            });
+            imgs.replaceWith(frame);
+          });
+        }
         parts.push(imgs);
       }
       if (it.href && /^https:\/\//.test(it.href)) {
@@ -103,6 +134,7 @@
           ])
         ]
       );
+      node.dataset.key = it.key;
       node.addEventListener("click", () => select(it.key));
       node.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -155,6 +187,56 @@
       opts.more();
     }
 
+    function step(dir) {
+      const cur = selected && rows.get(selected)?.node;
+      if (!cur) return;
+      const next = dir > 0 ? cur.nextElementSibling : cur.previousElementSibling;
+      if (next?.dataset.key) {
+        select(next.dataset.key);
+        next.scrollIntoView({ block: "nearest" });
+      }
+      if (dir > 0 && opts.more) {
+        let left = 0;
+        for (let n = next; n && left < 4; n = n.nextElementSibling) left++;
+        if (left < 4) maybeMore(false);
+      }
+    }
+
+    let acc = 0;
+    let lastWheel = 0;
+    let lastNav = 0;
+    let locked = false;
+    pane.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.ctrlKey || !selected) return;
+        const now = performance.now();
+        if (locked) {
+          const quiet = now - lastWheel > 250 && now - lastNav > 500;
+          lastWheel = now;
+          if (!quiet) return;
+          locked = false;
+        }
+        if (now - lastWheel > 400) acc = 0;
+        lastWheel = now;
+        const atTop = pane.scrollTop <= 0;
+        const atBottom = pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 2;
+        if (e.deltaY > 0 && atBottom) acc = acc > 0 ? acc + e.deltaY : e.deltaY;
+        else if (e.deltaY < 0 && atTop) acc = acc < 0 ? acc + e.deltaY : e.deltaY;
+        else {
+          acc = 0;
+          return;
+        }
+        if (Math.abs(acc) < 120) return;
+        const dir = acc > 0 ? 1 : -1;
+        acc = 0;
+        locked = true;
+        lastNav = now;
+        step(dir);
+      },
+      { passive: true }
+    );
+
     list.addEventListener(
       "scroll",
       () => {
@@ -177,7 +259,7 @@
     }
 
     showEmpty();
-    return { root, update, reset, sync, size: () => rows.size };
+    return { root, update, reset, sync, size: () => rows.size, top: () => list.scrollTo({ top: 0 }) };
   }
 
   function create(opts) {
@@ -190,7 +272,8 @@
       update: real.update,
       reset: real.reset,
       sync: real.sync,
-      size: real.size
+      size: real.size,
+      top: real.top
     };
   }
 

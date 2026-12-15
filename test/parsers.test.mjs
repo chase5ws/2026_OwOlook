@@ -147,7 +147,7 @@ test("social manifest group loads boot first and inbox files", () => {
   assert.ok(g.css.includes("src/inbox.css"));
   assert.ok(g.js.indexOf("src/parsers/common.js") < g.js.indexOf("src/parsers/threads.js"));
   assert.ok(g.js.indexOf("src/inbox-ui.js") < g.js.indexOf("src/sites/social.js"));
-  assert.equal(m.version, "0.5.0");
+  assert.equal(m.version, "0.6.0");
   assert.ok(g.matches.includes("https://www.104.com.tw/*"));
   assert.ok(g.js.indexOf("src/parsers/job104.js") < g.js.indexOf("src/inbox-ui.js"));
 });

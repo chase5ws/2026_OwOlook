@@ -13,7 +13,7 @@ function shape(items) {
   for (const it of items) {
     assert.deepEqual(Object.keys(it).sort(), [...FIELDS].sort());
     assert.ok(Array.isArray(it.images));
-    assert.match(it.href, /^https:\/\//);
+    assert.ok(it.href === "" || /^https:\/\//.test(it.href));
   }
 }
 
@@ -34,7 +34,7 @@ test("threads: posts with /@user/post/ID, deduped, sidebar excluded", () => {
 test("youtube: watch links only, shorts skipped, ids deduped", () => {
   const items = P.youtube(load("youtube"), "https://www.youtube.com/");
   shape(items);
-  assert.deepEqual(items.map((i) => i.key), ["https://www.youtube.com/watch?v=abc123XYZ_-", "https://www.youtube.com/watch?v=def456"]);
+  assert.deepEqual(items.map((i) => i.key), ["https://www.youtube.com/watch?v=abc123XYZ_-", "https://www.youtube.com/watch?v=def456", "https://www.youtube.com/watch?v=new789"]);
   const [a, b] = items;
   assert.equal(a.subject, "範例影片：如何煮飯");
   assert.equal(a.from, "範例頻道");
@@ -43,13 +43,29 @@ test("youtube: watch links only, shorts skipped, ids deduped", () => {
   assert.deepEqual(a.images, ["https://i.example.com/t1.jpg"]);
   assert.equal(b.from, "另一個頻道");
   assert.match(b.body, /影片說明文字/);
+  const c = items[2];
+  assert.equal(c.subject, "新版範例影片");
+  assert.equal(c.from, "新版範例頻道");
+  assert.equal(c.time, "1 天前");
+  assert.equal(c.preview, "5.9萬次觀看");
+  assert.deepEqual(c.images, ["https://i.example.com/t3.jpg"]);
 });
 
 test("facebook: feed articles with permalink, comments and linkless posts skipped", () => {
   const items = P.facebook(load("facebook"), "https://www.facebook.com/");
   shape(items);
-  assert.equal(items.length, 2);
-  const [a, b] = items;
+  assert.equal(items.length, 4);
+  const [a, b, c, d] = items;
+  assert.equal(c.key, "https://www.facebook.com/photo/?fbid=555");
+  assert.equal(c.from, "新版範例用戶");
+  assert.equal(c.time, "");
+  assert.equal(c.subject, "新版貼文第一行");
+  assert.equal(c.preview, "新版貼文第二行");
+  assert.deepEqual(c.images, ["https://img.example.com/fb2.jpg"]);
+  assert.equal(d.href, "");
+  assert.equal(d.from, "無連結範例社團");
+  assert.equal(d.key, "無連結範例社團 只有標題的貼文 還有描述文字");
+  assert.equal(d.subject, "只有標題的貼文");
   assert.equal(a.key, "https://www.facebook.com/demo.page/posts/pfbid0demo111");
   assert.equal(a.from, "範例粉專");
   assert.equal(a.time, "2 小時");
@@ -103,5 +119,5 @@ test("social manifest group loads boot first and inbox files", () => {
   assert.ok(g.css.includes("src/inbox.css"));
   assert.ok(g.js.indexOf("src/parsers/common.js") < g.js.indexOf("src/parsers/threads.js"));
   assert.ok(g.js.indexOf("src/inbox-ui.js") < g.js.indexOf("src/sites/social.js"));
-  assert.equal(m.version, "0.4.0");
+  assert.equal(m.version, "0.4.1");
 });

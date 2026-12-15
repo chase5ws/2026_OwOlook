@@ -3,6 +3,8 @@
   const { textLines, visible, abs, images, item, clean, NOISE } = P.util;
   const PERMA = /\/posts\/|\/permalink\/|story_fbid|\/reel\/|\/videos\//;
 
+  const NEWPERMA = /\/photo\/?\?fbid=|\/groups\/[^/]+\/posts\/|\/permalink|\/posts\/|\/reel\/|\/videos\//;
+
   function keyOf(href) {
     try {
       const u = new URL(href);
@@ -48,6 +50,43 @@
       }
       lines = lines.filter((l) => l !== from && l !== time && !NOISE.test(l));
       out.push(item({ key, href, from, lines, time, images: images(box) }));
+    }
+    const role = (r) => `[data-ad-rendering-role="${r}"]`;
+    const posts = [];
+    for (const pn of root.querySelectorAll(role("profile_name"))) {
+      let box = pn.parentElement;
+      while (box && !box.querySelector(role("like_button")) && !box.querySelector(role("comment_button"))) box = box.parentElement;
+      if (box && box.nodeType === 1 && !posts.includes(box)) posts.push(box);
+    }
+    for (const box of posts) {
+      if (boxes.some((o) => o.contains(box) || box.contains(o))) continue;
+      if (posts.some((o) => o !== box && o.contains(box))) continue;
+      if (!visible(box)) continue;
+      const pn = box.querySelector(role("profile_name"));
+      const from = clean(pn.textContent);
+      let lines = [];
+      const sm = box.querySelector(role("story_message"));
+      if (sm) lines = textLines(sm);
+      else {
+        for (const r of ["title", "description"]) {
+          const n = box.querySelector(role(r));
+          if (n) for (const l of textLines(n)) if (!lines.includes(l)) lines.push(l);
+        }
+      }
+      lines = lines.filter((l) => l !== from && !NOISE.test(l));
+      if (!lines.length) continue;
+      let href = "";
+      for (const a of box.querySelectorAll("a[href]")) {
+        const h = a.getAttribute("href") || "";
+        if (NEWPERMA.test(h)) {
+          href = abs(h, base);
+          if (href) break;
+        }
+      }
+      const key = href ? keyOf(href) : from + " " + lines.join(" ").slice(0, 40);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(item({ key, href, from, lines, time: "", images: images(box) }));
     }
     return out;
   };

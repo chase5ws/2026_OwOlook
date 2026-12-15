@@ -147,7 +147,7 @@
     lastTame = now;
     let added = false;
     for (const e of scope.querySelectorAll("*")) {
-      if (e.id?.startsWith("ols-") || e.closest("#ols-header,#ols-rail,#ols-folders")) continue;
+      if ((e.getAttribute("id") || "").startsWith("ols-") || e.closest("#ols-header,#ols-rail,#ols-folders")) continue;
       const sig = e.className && e.className.baseVal === undefined ? e.className : "";
       if (seen.get(e) === sig) continue;
       seen.set(e, sig);

@@ -88,7 +88,7 @@
     return false;
   }
 
-  function shiftFixed(e, cs) {
+  function shiftFixed(e, cs, fixed = true) {
     const r = e.getBoundingClientRect();
     if (!r.width || !r.height || r.right <= 0 || r.bottom <= 0 || r.top >= innerHeight || cs.visibility === "hidden") return;
     const viewW = ROOT.clientWidth;
@@ -96,7 +96,7 @@
     if (r.top < HEADER_H) {
       const top = (parseFloat(cs.top) || 0) + HEADER_H;
       props.top = top + "px";
-      if (r.bottom >= innerHeight - 1 && r.height > innerHeight / 2) {
+      if (fixed && r.bottom >= innerHeight - 1 && r.height > innerHeight / 2) {
         props.height = `calc(100% - ${r.top + HEADER_H}px)`;
         props["min-height"] = "0";
       }
@@ -126,10 +126,11 @@
     for (const e of shifted.keys()) if (!e.isConnected) shifted.delete(e);
     const w = innerWidth, h = innerHeight;
     for (const e of document.body.querySelectorAll("*")) {
-      if (e.id.startsWith("ols-") || e.closest("#ols-header,#ols-rail,#ols-folders")) continue;
+      if ((e.getAttribute("id") || "").startsWith("ols-") || e.closest("#ols-header,#ols-rail,#ols-folders")) continue;
       let cs = getComputedStyle(e);
       const pos = cs.position;
-      if (pos !== "fixed" && pos !== "sticky") {
+      const abs = pos === "absolute" && e.parentElement === document.body;
+      if (pos !== "fixed" && pos !== "sticky" && !abs) {
         restore(e);
         continue;
       }
@@ -138,7 +139,7 @@
         cs = getComputedStyle(e);
       }
       if (!shifted.has(e)) {
-        if (pos === "fixed") shiftFixed(e, cs);
+        if (pos === "fixed" || abs) shiftFixed(e, cs, !abs);
         else shiftSticky(e, cs);
       }
       const r = e.getBoundingClientRect();

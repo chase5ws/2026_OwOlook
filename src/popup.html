@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; width: 220px; font: 14px "Google Sans", Roboto, "Segoe UI", "Microsoft JhengHei", sans-serif; color: #1f1f1f; }
+  h1 { font-size: 13px; font-weight: 500; color: #5f6368; margin: 12px 16px 8px; }
+  button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 16px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  button:hover { background: #f1f3f4; }
+  button[aria-pressed="true"] { background: #d3e3fd; font-weight: 600; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .gmail .dot { background: conic-gradient(#ea4335 0 25%, #fbbc04 0 50%, #34a853 0 75%, #4285f4 0); }
+  .outlook .dot { background: #0f6cbd; }
+  .off .dot { background: #bdc1c6; }
+  p { margin: 8px 16px 12px; font-size: 12px; color: #5f6368; }
+</style>
+</head>
+<body>
+  <h1>Mail Skin 外觀</h1>
+  <button class="gmail" data-theme="gmail"><span class="dot"></span>Gmail</button>
+  <button class="outlook" data-theme="outlook"><span class="dot"></span>Outlook</button>
+  <button class="off" data-theme="off"><span class="dot"></span>關閉（原本的樣子）</button>
+  <p>快捷鍵 Alt+Shift+M 可以一鍵開關。</p>
+  <script src="popup.js"></script>
+</body>
+</html>

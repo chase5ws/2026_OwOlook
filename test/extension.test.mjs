@@ -1,0 +1,62 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+
+const root = new URL("../", import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), "utf8");
+const manifest = JSON.parse(read("manifest.json"));
+
+test("manifest is MV3 with only the storage permission", () => {
+  assert.equal(manifest.manifest_version, 3);
+  assert.deepEqual(manifest.permissions, ["storage"]);
+  assert.equal(manifest.host_permissions, undefined);
+});
+
+test("every file the manifest names exists", () => {
+  const files = [
+    manifest.background.service_worker,
+    manifest.action.default_popup,
+    "src/popup.js",
+    ...Object.values(manifest.icons),
+    ...Object.values(manifest.action.default_icon),
+    ...manifest.content_scripts.flatMap((c) => [...c.css, ...c.js])
+  ];
+  for (const f of files) assert.ok(existsSync(new URL(f, root)), f);
+});
+
+test("content scripts only run on https sites", () => {
+  for (const c of manifest.content_scripts) {
+    for (const m of c.matches) assert.match(m, /^https:\/\/[^*]+\/\*$/);
+  }
+});
+
+test("scripts parse", () => {
+  const js = [manifest.background.service_worker, "src/popup.js", ...manifest.content_scripts.flatMap((c) => c.js)];
+  for (const f of js) execFileSync(process.execPath, ["--check", new URL(f, root).pathname]);
+});
+
+test("styles only apply while the skin is on", () => {
+  const css = manifest.content_scripts.flatMap((c) => c.css);
+  for (const f of css) {
+    const body = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
+    const selectors = [...body.matchAll(/([^{}]+)\{/g)].flatMap((m) => m[1].split(",").map((s) => s.trim()));
+    for (const s of selectors) {
+      if (/^#(msk|ols)-/.test(s) || s.startsWith("@") || /^(from|to|\d+%)$/.test(s)) continue;
+      assert.match(s, /^html\.(msk|ols)-on\b/, `${f}: ${s}`);
+    }
+  }
+});
+
+test("braces balance in stylesheets", () => {
+  for (const f of manifest.content_scripts.flatMap((c) => c.css)) {
+    const s = read(f);
+    assert.equal((s.match(/\{/g) || []).length, (s.match(/\}/g) || []).length, f);
+  }
+});
+
+test("no network calls in scripts", () => {
+  for (const f of [manifest.background.service_worker, ...manifest.content_scripts.flatMap((c) => c.js)]) {
+    assert.doesNotMatch(read(f), /\b(fetch|XMLHttpRequest|sendBeacon|WebSocket)\b/, f);
+  }
+});

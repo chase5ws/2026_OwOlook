@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseHTML } from "./helpers/mini-dom.mjs";
 
 const root = new URL("../", import.meta.url);
-for (const f of ["common", "threads", "youtube", "facebook", "instagram", "bahamut", "job104", "x", "reddit"]) await import(new URL(`src/parsers/${f}.js`, root));
+for (const f of ["common", "threads", "youtube", "facebook", "instagram", "bahamut", "job104", "x", "reddit", "shopee"]) await import(new URL(`src/parsers/${f}.js`, root));
 const P = globalThis.OfficeParsers;
 const load = (n) => parseHTML(readFileSync(new URL(`test/fixtures/${n}.html`, root), "utf8"));
 const FIELDS = ["key", "href", "from", "subject", "preview", "body", "time", "images"];
@@ -85,9 +85,9 @@ test("instagram: articles with /p/ or /reel/ url", () => {
   const [a, b] = items;
   assert.equal(a.from, "demo_ig");
   assert.equal(a.time, "5 小時");
-  assert.equal(a.subject, "範例貼文說明");
+  assert.equal(a.subject, "貼文｜範例貼文說明");
   assert.deepEqual(a.images, ["https://img.example.com/ig1.jpg"]);
-  assert.equal(b.subject, "短片標題");
+  assert.equal(b.subject, "Reel｜短片標題");
 });
 
 test("instagram: without article, climbs from time to the post container", () => {
@@ -97,10 +97,10 @@ test("instagram: without article, climbs from time to the post container", () =>
   const [a, b] = items;
   assert.equal(a.from, "demo_one");
   assert.equal(a.time, "2 小時");
-  assert.equal(a.subject, "沒有 article 的貼文說明");
+  assert.equal(a.subject, "貼文｜沒有 article 的貼文說明");
   assert.deepEqual(a.images, ["https://img.example.com/ig2.jpg"]);
   assert.equal(b.from, "demo_two");
-  assert.equal(b.subject, "第二篇說明");
+  assert.equal(b.subject, "Reel｜第二篇說明");
 });
 
 test("104: job cards become inbox rows", () => {
@@ -147,7 +147,7 @@ test("social manifest group loads boot first and inbox files", () => {
   assert.ok(g.css.includes("src/inbox.css"));
   assert.ok(g.js.indexOf("src/parsers/common.js") < g.js.indexOf("src/parsers/threads.js"));
   assert.ok(g.js.indexOf("src/inbox-ui.js") < g.js.indexOf("src/sites/social.js"));
-  assert.equal(m.version, "0.7.0");
+  assert.equal(m.version, "0.8.0");
   assert.ok(g.matches.includes("https://www.104.com.tw/*"));
   assert.ok(g.js.indexOf("src/parsers/job104.js") < g.js.indexOf("src/inbox-ui.js"));
 });
@@ -177,4 +177,18 @@ test("reddit: shreddit-post and old.reddit rows, comment pages skipped", () => {
   assert.equal(b.subject, "舊版貼文");
   assert.equal(b.time, "5 小時前");
   assert.deepEqual(P.reddit(load("reddit"), "https://www.reddit.com/r/test/comments/abc/hello/"), []);
+});
+
+test("shopee: product cards, query stripped, deduped", () => {
+  const items = P.shopee(load("shopee"), "https://shopee.tw/search?keyword=demo");
+  shape(items);
+  assert.equal(items.length, 2);
+  const [a, b] = items;
+  assert.equal(a.href, "https://shopee.tw/" + encodeURI("範例藍牙耳機") + "-i.111.2222");
+  assert.equal(a.subject, "範例藍牙耳機 無線 降噪");
+  assert.equal(a.from, "$1,299");
+  assert.equal(a.preview, "$1,299・已售出 52");
+  assert.deepEqual(a.images, ["https://img.example.com/sp1.jpg"]);
+  assert.equal(b.subject, "示範保溫杯 500ml");
+  assert.equal(b.from, "$299");
 });

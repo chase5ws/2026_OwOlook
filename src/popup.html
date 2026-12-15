@@ -22,6 +22,15 @@
   footer a:hover { text-decoration: underline; }
   footer a:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 2px; }
   .sep { color: #a19f9d; margin: 0 4px; }
+  #saved { border-top: 1px solid #e1dfdd; padding: 10px 16px 6px; font-size: 13px; }
+  .saved-head { font-weight: 600; color: #616161; margin-bottom: 4px; }
+  #saved ul { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow: auto; }
+  #saved li { display: flex; align-items: center; gap: 6px; padding: 3px 0; }
+  #saved li a { flex: 1; min-width: 0; color: #0f6cbd; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #saved li a:hover { text-decoration: underline; }
+  .saved-none { color: #8a8886; font-size: 12px; }
+  .saved-x { flex: none; border: 0; background: none; color: #8a8886; font-size: 15px; cursor: pointer; padding: 0 4px; }
+  .saved-x:hover { color: #242424; }
 </style>
 </head>
 <body>
@@ -35,6 +44,7 @@
   <div class="row"><span id="t-skin">Outlook look</span><button id="skin" class="sw" role="switch" aria-checked="true" aria-labelledby="t-skin"></button></div>
   <div class="row"><span id="t-dim">Fade images</span><button id="dim" class="sw" role="switch" aria-checked="true" aria-labelledby="t-dim"></button></div>
   <p id="t-hint"></p>
+  <section id="saved"></section>
   <footer><span id="sites" class="links"></span></footer>
   <script src="popup.js"></script>
 </body>

@@ -9,9 +9,10 @@
     "x.com": "X",
     "twitter.com": "X",
     "www.reddit.com": "Reddit",
-    "old.reddit.com": "Reddit"
+    "old.reddit.com": "Reddit",
+    "shopee.tw": "蝦皮"
   };
-  const SLUG = { Facebook: "fb", Instagram: "ig", Threads: "th", YouTube: "yt", "104": "104", "巴哈姆特": "bh", X: "x", Reddit: "rd" };
+  const SLUG = { Facebook: "fb", Instagram: "ig", Threads: "th", YouTube: "yt", "104": "104", "巴哈姆特": "bh", X: "x", Reddit: "rd", "蝦皮": "sp" };
   const host = location.hostname;
   const known = SITES[host] || (host.endsWith(".gamer.com.tw") || host === "gamer.com.tw" ? "巴哈姆特" : null);
   if (!known) return;
@@ -20,6 +21,7 @@
   const SITE_CLASS = "ols-site-" + SLUG[known];
   const HEADER_H = 48;
   const SIDE_W = 268;
+  let inbox = null;
 
   const under = (prefix) => () => location.pathname.startsWith(prefix);
   const home = () => location.pathname === "/";
@@ -32,7 +34,7 @@
     ],
     Facebook: [
       ["動態", "inbox", "/", home],
-      ["社團", "folder", "/groups/feed/", under("/groups")],
+      ["社團", "folder", "/groups/feed/", () => under("/groups")() && !groupId()],
       ["朋友", "folder", "/friends", under("/friends")],
       ["影片", "folder", "/watch/", under("/watch")],
       ["已儲存", "flag", "/saved/", under("/saved")]
@@ -64,6 +66,12 @@
       ["全部", "folder", "/r/all/", under("/r/all")],
       ["已儲存", "flag", "/user/me/saved/", () => /\/saved\/?$/.test(location.pathname)]
     ],
+    "蝦皮": [
+      ["收件匣", "inbox", "/", home],
+      ["搜尋結果", "folder", "/search", under("/search")],
+      ["購物車", "folder", "/cart", under("/cart")],
+      ["訂單", "flag", "/user/purchase", under("/user/purchase")]
+    ],
     "巴哈姆特": [
       ["收件匣", "inbox", "https://www.gamer.com.tw/", () => host !== "forum.gamer.com.tw" && home()],
       ["哈啦區", "folder", "https://forum.gamer.com.tw/", () => host === "forum.gamer.com.tw"]
@@ -72,29 +80,106 @@
 
   const LIST = {
     YouTube: () => ["/", "/feed/subscriptions", "/results"].includes(location.pathname),
-    Facebook: () => home() || under("/groups/feed")() || under("/watch")(),
+    Facebook: () => home() || under("/groups/feed")() || under("/watch")() || !!groupId(),
     Instagram: home,
     Threads: home,
     "104": under("/jobs/search"),
     X: () => ["/", "/home", "/explore"].includes(location.pathname) || (/^\/[^/]+\/?$/.test(location.pathname) && !under("/i/")()),
     Reddit: () => home() || /^\/r\/[^/]+\/?(hot|new|top|best|rising)?\/?$/.test(location.pathname) || under("/r/popular")() || under("/r/all")(),
+    "蝦皮": () => home() || under("/search")() || /^\/[^/]+-cat\./.test(location.pathname),
     "巴哈姆特": () => (host === "forum.gamer.com.tw" ? location.pathname.startsWith("/B.php") : home())
   };
   const isList = LIST[known];
 
+  const GROUP_PATH = /^\/groups\/([^/]+)\/?$/;
+  const NOT_GROUP = new Set(["feed", "discover", "joins", "create", "notifications", "you", "search"]);
+  const GROUPS_KEY = "ols-fb-groups";
+  function groupId() {
+    const m = /^\/groups\/([^/]+)/.exec(location.pathname);
+    return m && !NOT_GROUP.has(m[1]) ? m[1] : "";
+  }
+  function loadGroups() {
+    try {
+      return JSON.parse(localStorage.getItem(GROUPS_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+  let groups = known === "Facebook" ? loadGroups() : [];
+  let groupsAt = 0;
+  function collectGroups() {
+    if (known !== "Facebook" || !under("/groups")() || performance.now() - groupsAt < 3000) return;
+    groupsAt = performance.now();
+    const found = [];
+    const seen = new Set();
+    for (const a of document.querySelectorAll('a[href*="/groups/"]')) {
+      let u;
+      try {
+        u = new URL(a.href);
+      } catch {
+        continue;
+      }
+      const m = GROUP_PATH.exec(u.pathname);
+      const name = (a.textContent || "").replace(/\s+/g, " ").trim();
+      if (!m || NOT_GROUP.has(m[1]) || seen.has(m[1]) || name.length < 4 || name.length > 80) continue;
+      seen.add(m[1]);
+      found.push({ id: m[1], name: name.replace(/上次動態.*$|Last active.*$/i, "").trim() || name });
+      if (found.length >= 15) break;
+    }
+    if (found.length < 2 || JSON.stringify(found) === JSON.stringify(groups)) return;
+    groups = found;
+    try {
+      localStorage.setItem(GROUPS_KEY, JSON.stringify(found));
+    } catch {}
+  }
+
   function folders() {
-    setFolders(
-      FOLDERS[known].map(([name, icon, url, active]) => {
-        const on = active();
+    const showing = !!inbox?.savedShown();
+    const list = FOLDERS[known].map(([name, icon, url, active]) => {
+      const on = !showing && active();
+      return {
+        name,
+        icon,
+        active: on,
+        onclick: () => {
+          if (showing && active()) {
+            inbox.showSaved(false);
+            return folders();
+          }
+          on ? inbox?.top() : location.assign(url);
+        },
+        onrefresh: on ? () => location.reload() : null
+      };
+    });
+    if (known === "Facebook") {
+      collectGroups();
+      const at = list.findIndex((f) => f.name === "社團") + 1;
+      const gid = groupId();
+      const subs = groups.map((g) => {
+        const on = !showing && gid === g.id;
         return {
-          name,
-          icon,
+          name: g.name,
+          icon: "folder",
+          sub: true,
           active: on,
-          onclick: () => (on ? inbox?.top() : location.assign(url)),
+          onclick: () => (on ? inbox?.top() : location.assign("/groups/" + encodeURIComponent(g.id) + "/")),
           onrefresh: on ? () => location.reload() : null
         };
-      })
-    );
+      });
+      list.splice(at, 0, ...subs);
+    }
+    list.push({
+      name: "收藏",
+      icon: "flag",
+      count: inbox?.savedCount() || 0,
+      active: showing,
+      onclick: () => {
+        ensureInbox();
+        inbox.showSaved(true);
+        folders();
+      }
+    });
+    setFolders(list);
   }
 
   const shifted = new Map();
@@ -241,20 +326,20 @@
   let last = 0;
   let timer = 0;
 
-  const PARSER = { Facebook: "facebook", Instagram: "instagram", Threads: "threads", YouTube: "youtube", "104": "job104", "巴哈姆特": "bahamut", X: "x", Reddit: "reddit" };
+  const PARSER = { Facebook: "facebook", Instagram: "instagram", Threads: "threads", YouTube: "youtube", "104": "job104", "巴哈姆特": "bahamut", X: "x", Reddit: "reddit", "蝦皮": "shopee" };
   const parse = window.OfficeParsers?.[PARSER[known]];
   const PENDING_MS = 2500;
   const SYNC_MS = 8000;
   let mode = "pending";
   let pageUrl = location.href;
   let pendingSince = performance.now();
-  let inbox = null;
   let lastTick = 0;
 
   function ensureInbox() {
     if (!inbox) {
       inbox = window.OfficeInbox.create({
         open: (href) => location.assign(href),
+        onSaved: () => folders(),
         more: () => scrollTo(0, (document.scrollingElement || ROOT).scrollHeight)
       });
     }
@@ -276,6 +361,7 @@
     ensureInbox();
     if (location.href !== pageUrl) {
       pageUrl = location.href;
+      inbox.showSaved(false);
       cover();
       inbox.reset();
       mode = "pending";
@@ -349,7 +435,7 @@
     restoreShifts();
     restoreTheme();
     mode = "pending";
-    ROOT.classList.remove("ols-inbox", "ols-boot", "ols-boss", "ols-dim");
+    ROOT.classList.remove("ols-inbox", "ols-boot", "ols-boss", "ols-dim", "ols-show-saved");
     inbox?.root.remove();
     inbox = null;
   }

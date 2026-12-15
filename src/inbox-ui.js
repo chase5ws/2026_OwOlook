@@ -29,6 +29,37 @@
     return null;
   }
 
+  const SAVED_KEY = "saved";
+  const SAVED_MAX = 300;
+  const saved = new Map();
+  const savedListeners = new Set();
+  const savedChanged = () => savedListeners.forEach((f) => f());
+  function loadSaved(list) {
+    saved.clear();
+    for (const it of Array.isArray(list) ? list : []) if (it && it.key) saved.set(it.key, it);
+    savedChanged();
+  }
+  try {
+    chrome.storage.local.get(SAVED_KEY, (v) => loadSaved(v[SAVED_KEY]));
+    chrome.storage.onChanged.addListener((c, area) => {
+      if (area === "local" && c[SAVED_KEY]) loadSaved(c[SAVED_KEY].newValue);
+    });
+  } catch {}
+  function toggleSaved(it) {
+    if (saved.has(it.key)) saved.delete(it.key);
+    else {
+      const { key, href, from, subject, preview, time } = it;
+      saved.set(key, { key, href, from, subject, preview, time, site: location.hostname, at: Date.now() });
+    }
+    const list = [...saved.values()].sort((a, b) => b.at - a.at).slice(0, SAVED_MAX);
+    savedChanged();
+    try {
+      chrome.storage.local.set({ [SAVED_KEY]: list });
+    } catch {}
+  }
+  const savedItems = () =>
+    [...saved.values()].sort((a, b) => b.at - a.at).map((s) => ({ ...s, body: [s.preview, s.href].filter(Boolean).join("\n"), images: [] }));
+
   function view(cls, opts) {
     const rows = new Map();
     const read = new Set();
@@ -42,7 +73,7 @@
     const pane = el("div", { class: "ols-reading" });
     const root = el("div", { class: "ols-view " + cls }, [
       el("div", { class: "ols-list-col" }, [
-        el("div", { class: "ols-list-head" }, [el("span", { class: "ols-list-title", text: "收件匣" }), count]),
+        el("div", { class: "ols-list-head" }, [el("span", { class: "ols-list-title", text: opts.title || "收件匣" }), count]),
         list
       ]),
       pane
@@ -51,7 +82,7 @@
     let syncing = false;
 
     function showEmpty() {
-      const text = syncing && !rows.size ? "正在同步收件匣…" : "選取要讀取的項目";
+      const text = syncing && !rows.size ? "正在同步收件匣…" : opts.empty && !rows.size ? opts.empty : "選取要讀取的項目";
       const cur = pane.firstChild;
       if (cur && pane.childNodes.length === 1 && cur.className === "ols-empty" && cur.textContent === text) return;
       pane.replaceChildren(el("div", { class: "ols-empty", text }));
@@ -73,7 +104,26 @@
       ]);
       const body = el("div", { class: "ols-read-body" });
       for (const line of it.body.split("\n")) body.append(el("p", { text: line }));
-      const parts = [el("h1", { class: "ols-read-subject", text: it.subject || "(無主旨)" }), head, body];
+      const top = [el("h1", { class: "ols-read-subject", text: it.subject || "(無主旨)" })];
+      if (it.href && /^https:\/\//.test(it.href)) {
+        const on = saved.has(it.key);
+        const star = el("button", {
+          class: "ols-star" + (on ? " on" : ""),
+          title: on ? "取消收藏" : "收藏",
+          "aria-pressed": String(on),
+          text: on ? "\u2605" : "\u2606",
+          onclick: () => {
+            toggleSaved(it);
+            const now = saved.has(it.key);
+            star.classList.toggle("on", now);
+            star.textContent = now ? "\u2605" : "\u2606";
+            star.title = now ? "取消收藏" : "收藏";
+            star.setAttribute("aria-pressed", String(now));
+          }
+        });
+        top.push(star);
+      }
+      const parts = [el("div", { class: "ols-read-top" }, top), head, body];
       const player = it.href ? playerOf(it.href) : null;
       if (it.images.length || player) {
         const imgs = el("div", { class: "ols-read-images" + (player ? " ols-playable" : "") });
@@ -95,7 +145,7 @@
         parts.push(imgs);
       }
       if (it.href && /^https:\/\//.test(it.href)) {
-        parts.push(el("button", { class: "ols-open", text: "在原網頁開啟", onclick: () => opts.open(it.href) }));
+        parts.push(el("button", { class: "ols-open", text: "在新分頁開啟", onclick: () => window.open(it.href, "_blank", "noopener") }));
       }
       pane.replaceChildren(...parts);
       pane.scrollTop = 0;
@@ -259,21 +309,38 @@
     }
 
     showEmpty();
-    return { root, update, reset, sync, size: () => rows.size, top: () => list.scrollTo({ top: 0 }) };
+    function replace(items) {
+      const keep = selected;
+      reset();
+      update(items);
+      if (keep && rows.has(keep)) select(keep);
+    }
+
+    return { root, update, reset, replace, sync, size: () => rows.size, top: () => list.scrollTo({ top: 0 }) };
   }
 
   function create(opts) {
     const real = view("ols-real", { open: opts.open, more: opts.more });
     const fake = view("ols-fake", { open: opts.open });
     fake.update(FAKE);
-    const root = el("div", { id: "ols-inbox" }, [real.root, fake.root]);
+    const keep = view("ols-saved", { title: "收藏", empty: "還沒有收藏。讀信時按右上角的 \u2606 就會收進這裡。" });
+    const refreshSaved = () => {
+      keep.replace(savedItems());
+      if (opts.onSaved) opts.onSaved(saved.size);
+    };
+    savedListeners.add(refreshSaved);
+    refreshSaved();
+    const root = el("div", { id: "ols-inbox" }, [real.root, fake.root, keep.root]);
     return {
       root,
       update: real.update,
       reset: real.reset,
       sync: real.sync,
       size: real.size,
-      top: real.top
+      top: real.top,
+      savedCount: () => saved.size,
+      showSaved: (on) => document.documentElement.classList.toggle("ols-show-saved", on),
+      savedShown: () => document.documentElement.classList.contains("ols-show-saved")
     };
   }
 

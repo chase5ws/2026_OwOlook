@@ -98,6 +98,7 @@
     } else {
       if (document.title === FAKE_TITLE) document.title = state.realTitle;
       swapIcon(false);
+      state.site?.restore?.();
     }
   }
 

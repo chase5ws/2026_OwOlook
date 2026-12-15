@@ -5,7 +5,7 @@
 支援：
 
 - **104 履歷診療室**（`resume-clinic.104.com.tw`）：完整 Outlook 版面，諮詢紀錄變收件匣，聊天變郵件對話
-- **Facebook、Instagram、Threads、YouTube、巴哈姆特**：頂欄換成 Outlook 藍、Logo 換成 Outlook 字樣、紅橘色按鈕改成藍色、圖片和影片變淡灰（滑鼠移上去才顯示）、分頁標題和圖示換成「收件匣 - 郵件」
+- **Facebook、Instagram、Threads、YouTube、巴哈姆特**：完整 Outlook 外框（藍色頂列、圖示列、資料夾窗格），網站內容放在右邊閱讀窗格；網站頂列改成白色指令列、Logo 換成 Outlook 字樣、強制淺色、紅橘色按鈕改成藍色、圖片和影片變淡灰（滑鼠移上去才顯示）、分頁標題和圖示換成「收件匣 - 郵件」
 
 ## 只改外觀
 
@@ -50,8 +50,9 @@ npm run icons     # 重新產生圖示
 結構：
 
 - `src/shell.js`：共用外殼（`window.OfficeSkin`），負責開關、分頁標題、把橘紅色改成 Outlook 藍
-- `src/style.css`、`src/sites/104-clinic.js`：104 的完整 Outlook 版面
-- `src/social.css`、`src/sites/social.js`：社群和影音網站的通用 Outlook 外觀
+- `src/frame.css`：共用 Outlook 外框（頂列、圖示列、資料夾窗格）
+- `src/104.css`、`src/sites/104-clinic.js`：104 的完整 Outlook 版面
+- `src/social.css`、`src/sites/social.js`：社群和影音網站的資料夾、浮動元素移位、強制淺色
 - `src/popup.*`：開關小視窗；`src/background.js`：快捷鍵和 `off` 標示
 
 新增網站：在 `src/sites/social.js` 的 `SITES` 加網域，再到 `manifest.json` 的 `content_scripts` 加網址。所有樣式都要以 `html.ols-on` 開頭，關掉時才會完全還原。

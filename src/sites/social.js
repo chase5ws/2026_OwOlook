@@ -9,46 +9,235 @@
   const host = location.hostname;
   const known = SITES[host] || (host.endsWith(".gamer.com.tw") || host === "gamer.com.tw" ? "巴哈姆特" : null);
   if (!known) return;
-  const { register, tameAccents } = window.OfficeSkin;
+  const { register, setFolders, isOn, tameAccents } = window.OfficeSkin;
   const ROOT = document.documentElement;
+  const HEADER_H = 48;
+  const SIDE_W = 268;
 
-  function pinned(e, test) {
-    for (let n = e; n && n !== document.body && n !== ROOT; n = n.parentElement) {
-      const pos = getComputedStyle(n).position;
-      if (pos !== "fixed" && pos !== "sticky") continue;
-      if (test(n.getBoundingClientRect())) return n;
+  const under = (prefix) => () => location.pathname.startsWith(prefix);
+  const home = () => location.pathname === "/";
+  const FOLDERS = {
+    YouTube: [
+      ["收件匣", "inbox", "/", home],
+      ["訂閱內容", "folder", "/feed/subscriptions", under("/feed/subscriptions")],
+      ["已讀", "folder", "/feed/history", under("/feed/history")],
+      ["稍後閱讀", "flag", "/playlist?list=WL", () => location.pathname === "/playlist" && new URLSearchParams(location.search).get("list") === "WL"]
+    ],
+    Facebook: [
+      ["收件匣", "inbox", "/", home],
+      ["聯絡人", "folder", "/friends", under("/friends")],
+      ["群組", "folder", "/groups/feed/", under("/groups")],
+      ["已標幟", "flag", "/saved/", under("/saved")]
+    ],
+    Instagram: [
+      ["收件匣", "inbox", "/", home],
+      ["探索", "folder", "/explore/", under("/explore")],
+      ["訊息", "folder", "/direct/inbox/", under("/direct")]
+    ],
+    Threads: [
+      ["收件匣", "inbox", "/", home],
+      ["搜尋", "folder", "/search", under("/search")],
+      ["活動", "folder", "/activity", under("/activity")]
+    ],
+    "巴哈姆特": [
+      ["收件匣", "inbox", "https://www.gamer.com.tw/", () => host !== "forum.gamer.com.tw" && home()],
+      ["哈啦區", "folder", "https://forum.gamer.com.tw/", () => host === "forum.gamer.com.tw"]
+    ]
+  };
+
+  function folders() {
+    setFolders(FOLDERS[known].map(([name, icon, url, active]) => ({ name, icon, active: active(), onclick: () => location.assign(url) })));
+  }
+
+  const shifted = new Map();
+
+  function restore(e) {
+    const saved = shifted.get(e);
+    if (!saved) return;
+    for (const [prop, s] of Object.entries(saved)) {
+      if (e.style.getPropertyValue(prop) !== s.applied) continue;
+      if (s.value) e.style.setProperty(prop, s.value, s.priority);
+      else e.style.removeProperty(prop);
     }
-    return null;
+    shifted.delete(e);
+  }
+
+  function restoreShifts() {
+    for (const e of [...shifted.keys()]) restore(e);
+  }
+
+  function set(e, props) {
+    const saved = {};
+    for (const [prop, v] of Object.entries(props)) {
+      const s = { value: e.style.getPropertyValue(prop), priority: e.style.getPropertyPriority(prop) };
+      e.style.setProperty(prop, v, "important");
+      s.applied = e.style.getPropertyValue(prop);
+      saved[prop] = s;
+    }
+    shifted.set(e, saved);
+  }
+
+  function untouched(e) {
+    return Object.entries(shifted.get(e)).every(([prop, s]) => e.style.getPropertyValue(prop) === s.applied);
+  }
+
+  function inScroller(e) {
+    for (let n = e.parentElement; n && n !== document.body && n !== ROOT; n = n.parentElement) {
+      if (/auto|scroll|hidden/.test(getComputedStyle(n).overflowY)) return true;
+    }
+    return false;
+  }
+
+  function shiftFixed(e, cs) {
+    const r = e.getBoundingClientRect();
+    if (!r.width || !r.height || r.right <= 0 || r.bottom <= 0 || r.top >= innerHeight || cs.visibility === "hidden") return;
+    const viewW = ROOT.clientWidth;
+    const props = {};
+    if (r.top < HEADER_H) {
+      const top = (parseFloat(cs.top) || 0) + HEADER_H;
+      props.top = top + "px";
+      if (r.bottom >= innerHeight - 1 && r.height > innerHeight / 2) {
+        props.height = `calc(100% - ${r.top + HEADER_H}px)`;
+        props["min-height"] = "0";
+      }
+    }
+    if (r.left < SIDE_W) {
+      props.left = (parseFloat(cs.left) || 0) + SIDE_W + "px";
+      if (Math.abs(viewW - r.right) <= 1) {
+        props.width = `calc(100% - ${r.left + SIDE_W}px)`;
+        props["min-width"] = "0";
+      }
+    }
+    if (Object.keys(props).length) set(e, props);
+  }
+
+  function shiftSticky(e, cs) {
+    const top = parseFloat(cs.top);
+    if (top < HEADER_H && !inScroller(e)) set(e, { top: top + HEADER_H + "px" });
+  }
+
+  let topRow = [];
+  let sideNav = null;
+
+  function scan() {
+    topRow = [];
+    sideNav = null;
+    if (document.fullscreenElement) return restoreShifts();
+    for (const e of shifted.keys()) if (!e.isConnected) shifted.delete(e);
+    const w = innerWidth, h = innerHeight;
+    for (const e of document.body.querySelectorAll("*")) {
+      if (e.id.startsWith("ols-") || e.closest("#ols-header,#ols-rail,#ols-folders")) continue;
+      let cs = getComputedStyle(e);
+      const pos = cs.position;
+      if (pos !== "fixed" && pos !== "sticky") {
+        restore(e);
+        continue;
+      }
+      if (shifted.has(e) && !untouched(e)) {
+        restore(e);
+        cs = getComputedStyle(e);
+      }
+      if (!shifted.has(e)) {
+        if (pos === "fixed") shiftFixed(e, cs);
+        else shiftSticky(e, cs);
+      }
+      const r = e.getBoundingClientRect();
+      const moved = shifted.get(e) || {};
+      const top = r.top - (moved.top ? HEADER_H : 0);
+      const left = r.left - (moved.left ? SIDE_W : 0);
+      const width = r.width + (moved.width ? SIDE_W : 0);
+      if (top <= 2 && r.height >= 30 && r.height <= 90) topRow.push({ e, wide: width > w * 0.6 });
+      if (left <= 2 && r.height > h * 0.6 && r.width >= 48 && r.width <= 360) sideNav = sideNav || e;
+    }
   }
 
   function mark(n, cls) {
-    if (!n || n.classList.contains(cls)) return;
     document.querySelectorAll("." + cls).forEach((o) => o !== n && o.classList.remove(cls));
-    n.classList.add(cls);
+    if (n && !n.classList.contains(cls)) n.classList.add(cls);
   }
 
   function findLogo(scope) {
-    if (!scope) return;
-    if (scope.querySelector(".ols-logo")) return;
+    if (!scope || document.querySelector(".ols-logo")) return;
+    const s = scope.getBoundingClientRect();
     const a = [...scope.querySelectorAll("a")].find((x) => {
       const r = x.getBoundingClientRect();
-      return r.width > 20 && r.x < 140 && r.y < 90 && x.querySelector("svg, img, yt-icon");
+      return r.width > 20 && r.x - s.x < 140 && r.y - s.y < 90 && x.querySelector("svg, img, yt-icon");
     });
     if (a) a.classList.add("ols-logo");
   }
 
-  function refresh() {
-    const w = innerWidth, h = innerHeight;
-    const top = document.elementsFromPoint(w / 2, 8).map((e) => pinned(e, (r) => r.top <= 2 && r.width > w * 0.6 && r.height >= 30 && r.height <= 90)).find(Boolean);
+  let removedFbDark = false;
+  let removedYtDark = false;
+
+  function forceLight() {
+    if (!ROOT.classList.contains("ols-on")) ROOT.classList.add("ols-on");
+    if (!ROOT.classList.contains("ols-social")) ROOT.classList.add("ols-social");
+    if (known === "Facebook" && ROOT.classList.contains("__fb-dark-mode")) {
+      removedFbDark = true;
+      ROOT.classList.remove("__fb-dark-mode");
+    }
+    if (known === "YouTube" && ROOT.hasAttribute("dark")) {
+      removedYtDark = true;
+      ROOT.removeAttribute("dark");
+    }
+  }
+
+  function restoreTheme() {
+    if (removedFbDark) ROOT.classList.add("__fb-dark-mode");
+    if (removedYtDark) ROOT.setAttribute("dark", "");
+    removedFbDark = removedYtDark = false;
+  }
+
+  let last = 0;
+  let timer = 0;
+
+  function layout() {
+    clearTimeout(timer);
+    timer = 0;
+    if (!isOn() || !document.body) return;
+    last = performance.now();
+    scan();
+    const top = topRow.find((t) => t.wide)?.e;
     mark(top, "ols-topbar");
-    const side = top
-      ? null
-      : document.elementsFromPoint(24, h / 2).map((e) => pinned(e, (r) => r.left <= 2 && r.height > h * 0.6 && r.width >= 48 && r.width <= 360)).find(Boolean);
-    mark(side, "ols-sidenav");
-    findLogo(top || side);
+    mark(top ? null : sideNav, "ols-sidenav");
+    for (const t of topRow) findLogo(t.e);
+    findLogo(sideNav);
+  }
+
+  function schedule() {
+    if (!isOn()) return;
+    const wait = 500 - (performance.now() - last);
+    if (wait <= 0) layout();
+    else if (!timer) timer = setTimeout(layout, wait);
+  }
+
+  function refresh() {
+    if (!isOn()) return;
+    forceLight();
+    folders();
+    schedule();
     tameAccents(document.body, { hues: [[340, 360], [0, 50]] });
   }
 
+  function restoreAll() {
+    clearTimeout(timer);
+    timer = 0;
+    last = 0;
+    restoreShifts();
+    restoreTheme();
+  }
+
+  function relayout() {
+    if (!isOn()) return;
+    restoreShifts();
+    schedule();
+  }
+
+  new MutationObserver(() => isOn() && forceLight()).observe(ROOT, { attributes: true, attributeFilter: ["class", "dark"] });
+  addEventListener("resize", relayout);
+  addEventListener("scroll", schedule, { passive: true });
+  document.addEventListener("fullscreenchange", relayout);
+
   ROOT.classList.add("ols-social");
-  register({ frame: false, refresh });
+  register({ frame: true, refresh, restore: restoreAll });
 })();

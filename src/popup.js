@@ -21,12 +21,10 @@ const SITES = [
   { label: "104 診療室", url: "https://resume-clinic.104.com.tw/", zh: true },
   { label: "蝦皮", url: "https://shopee.tw/", zh: true }
 ];
-const MAIL = { label: "Mail", url: "https://outlook.live.com/mail/" };
 
 const skin = document.getElementById("skin");
 const dim = document.getElementById("dim");
 const sites = document.getElementById("sites");
-const mail = document.getElementById("mail");
 const langButtons = document.querySelectorAll("button[data-lang]");
 const flip = (b, on) => b.setAttribute("aria-checked", String(on));
 
@@ -61,7 +59,6 @@ function render(lang) {
     nodes.push(link(s));
   }
   sites.replaceChildren(...nodes);
-  mail.replaceChildren(link(MAIL));
 }
 
 chrome.storage.local.get(["enabled", "dimImages", "lang"], ({ enabled = true, dimImages = true, lang = "en" }) => {

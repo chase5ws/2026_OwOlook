@@ -60,7 +60,7 @@ test("v0.6: boot cover on every site, popup text links, no header placeholder ic
   assert.doesNotMatch(read("src/shell.js"), /ols-hicon/);
   const popup = read("src/popup.js");
   assert.match(popup, /https:\/\/shopee\.tw\//);
-  assert.match(popup, /https:\/\/outlook\.live\.com\/mail\//);
+  assert.doesNotMatch(popup, /outlook\.live\.com\/mail/);
   assert.match(read("src/frame.css"), /html\.ols-on\.ols-boot::before/);
 });
 

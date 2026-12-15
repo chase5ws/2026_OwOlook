@@ -76,3 +76,11 @@ test("no network calls in scripts", () => {
     assert.doesNotMatch(read(f), /\b(fetch|XMLHttpRequest|sendBeacon|WebSocket)\b/, f);
   }
 });
+
+test("v0.7: x, reddit and disguise are wired in", () => {
+  const all = manifest.content_scripts.flatMap((c) => c.matches).join(" ");
+  for (const h of ["x.com", "www.reddit.com"]) assert.ok(all.includes(h), h);
+  for (const c of manifest.content_scripts) assert.ok(c.js.indexOf("src/disguise.js") > 0 && c.js.indexOf("src/disguise.js") < c.js.indexOf("src/shell.js"));
+  assert.match(read("src/frame.css"), /#ols-disguise/);
+  assert.match(read("src/inbox.css"), /:not\(#ols-disguise\)/);
+});

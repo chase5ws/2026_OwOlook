@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseHTML } from "./helpers/mini-dom.mjs";
 
 const root = new URL("../", import.meta.url);
-for (const f of ["common", "threads", "youtube", "facebook", "instagram", "bahamut", "job104"]) await import(new URL(`src/parsers/${f}.js`, root));
+for (const f of ["common", "threads", "youtube", "facebook", "instagram", "bahamut", "job104", "x", "reddit"]) await import(new URL(`src/parsers/${f}.js`, root));
 const P = globalThis.OfficeParsers;
 const load = (n) => parseHTML(readFileSync(new URL(`test/fixtures/${n}.html`, root), "utf8"));
 const FIELDS = ["key", "href", "from", "subject", "preview", "body", "time", "images"];
@@ -132,7 +132,7 @@ test("bahamut: forum list rows", () => {
 
 test("parsers return an empty list when nothing matches", () => {
   const empty = parseHTML("<div><p>nothing</p></div>");
-  for (const k of ["threads", "youtube", "facebook", "instagram", "bahamut", "job104"]) assert.deepEqual(P[k](empty, "https://example.com/"), []);
+  for (const k of ["threads", "youtube", "facebook", "instagram", "bahamut", "job104", "x", "reddit"]) assert.deepEqual(P[k](empty, "https://example.com/"), []);
 });
 
 test("inbox ui writes site text with textContent only", () => {
@@ -147,7 +147,34 @@ test("social manifest group loads boot first and inbox files", () => {
   assert.ok(g.css.includes("src/inbox.css"));
   assert.ok(g.js.indexOf("src/parsers/common.js") < g.js.indexOf("src/parsers/threads.js"));
   assert.ok(g.js.indexOf("src/inbox-ui.js") < g.js.indexOf("src/sites/social.js"));
-  assert.equal(m.version, "0.6.0");
+  assert.equal(m.version, "0.7.0");
   assert.ok(g.matches.includes("https://www.104.com.tw/*"));
   assert.ok(g.js.indexOf("src/parsers/job104.js") < g.js.indexOf("src/inbox-ui.js"));
+});
+
+test("x: tweets with /status/ links, deduped, status page skipped", () => {
+  const items = P.x(load("x"), "https://x.com/home");
+  shape(items);
+  assert.deepEqual(items.map((i) => i.key), ["https://x.com/demo/status/111"]);
+  const [a] = items;
+  assert.equal(a.from, "範例用戶");
+  assert.equal(a.time, "3小時");
+  assert.equal(a.subject, "推文第一行");
+  assert.equal(a.preview, "第二行內容");
+  assert.deepEqual(a.images, ["https://pbs.example.com/m1.jpg"]);
+  assert.deepEqual(P.x(load("x"), "https://x.com/demo/status/111"), []);
+});
+
+test("reddit: shreddit-post and old.reddit rows, comment pages skipped", () => {
+  const items = P.reddit(load("reddit"), "https://www.reddit.com/");
+  shape(items);
+  assert.deepEqual(items.map((i) => i.key), ["https://www.reddit.com/r/test/comments/abc/hello/", "https://www.reddit.com/r/old/comments/xyz/old_one/"]);
+  const [a, b] = items;
+  assert.equal(a.subject, "範例貼文標題");
+  assert.equal(a.from, "r/test · u/demo");
+  assert.match(a.body, /內文第一段/);
+  assert.deepEqual(a.images, ["https://preview.example.com/p.jpg"]);
+  assert.equal(b.subject, "舊版貼文");
+  assert.equal(b.time, "5 小時前");
+  assert.deepEqual(P.reddit(load("reddit"), "https://www.reddit.com/r/test/comments/abc/hello/"), []);
 });

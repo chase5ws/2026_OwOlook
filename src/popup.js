@@ -16,6 +16,8 @@ const SITES = [
   { label: "Threads", url: "https://www.threads.com/" },
   { label: "Instagram", url: "https://www.instagram.com/" },
   { label: "YouTube", url: "https://www.youtube.com/" },
+  { label: "X", url: "https://x.com/" },
+  { label: "Reddit", url: "https://www.reddit.com/" },
   { label: "巴哈", url: "https://www.gamer.com.tw/", zh: true },
   { label: "104", url: "https://www.104.com.tw/", zh: true },
   { label: "104 診療室", url: "https://resume-clinic.104.com.tw/", zh: true },
@@ -61,7 +63,7 @@ function render(lang) {
   sites.replaceChildren(...nodes);
 }
 
-chrome.storage.local.get(["enabled", "dimImages", "lang"], ({ enabled = true, dimImages = true, lang = "en" }) => {
+chrome.storage.local.get(["enabled", "dimImages", "lang"], ({ enabled = true, dimImages = true, lang = navigator.language.startsWith("zh") ? "zh" : "en" }) => {
   flip(skin, enabled);
   flip(dim, dimImages);
   render(lang === "zh" ? "zh" : "en");

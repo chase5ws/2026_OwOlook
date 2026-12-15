@@ -42,7 +42,9 @@
     const folders = el("nav", { id: "ols-folders" }, [
       el("button", { class: "ols-new", text: "新增郵件", onclick: () => state.site?.onNew?.() }),
       el("div", { class: "ols-folder-group", text: "我的最愛" }),
-      el("div", { id: "ols-folder-list" })
+      el("div", { id: "ols-folder-list" }),
+      el("div", { class: "ols-folder-group ols-folder-group-sp", text: "偽裝畫面" }),
+      el("div", { id: "ols-disguise-list" }, window.OfficeDisguise ? window.OfficeDisguise.buttons(el) : [])
     ]);
     document.body.prepend(header, rail, folders);
   }

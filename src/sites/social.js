@@ -5,9 +5,13 @@
     "www.threads.com": "Threads",
     "www.threads.net": "Threads",
     "www.youtube.com": "YouTube",
-    "www.104.com.tw": "104"
+    "www.104.com.tw": "104",
+    "x.com": "X",
+    "twitter.com": "X",
+    "www.reddit.com": "Reddit",
+    "old.reddit.com": "Reddit"
   };
-  const SLUG = { Facebook: "fb", Instagram: "ig", Threads: "th", YouTube: "yt", "104": "104", "巴哈姆特": "bh" };
+  const SLUG = { Facebook: "fb", Instagram: "ig", Threads: "th", YouTube: "yt", "104": "104", "巴哈姆特": "bh", X: "x", Reddit: "rd" };
   const host = location.hostname;
   const known = SITES[host] || (host.endsWith(".gamer.com.tw") || host === "gamer.com.tw" ? "巴哈姆特" : null);
   if (!known) return;
@@ -48,6 +52,18 @@
       ["已儲存", "folder", "/jobs/main/save", under("/jobs/main/save")],
       ["應徵紀錄", "flag", "https://pda.104.com.tw/applyRecord", () => false]
     ],
+    X: [
+      ["首頁", "inbox", "/home", () => location.pathname === "/home" || home()],
+      ["探索", "folder", "/explore", under("/explore")],
+      ["通知", "folder", "/notifications", under("/notifications")],
+      ["書籤", "flag", "/i/bookmarks", under("/i/bookmarks")]
+    ],
+    Reddit: [
+      ["首頁", "inbox", "/", home],
+      ["熱門", "folder", "/r/popular/", under("/r/popular")],
+      ["全部", "folder", "/r/all/", under("/r/all")],
+      ["已儲存", "flag", "/user/me/saved/", () => /\/saved\/?$/.test(location.pathname)]
+    ],
     "巴哈姆特": [
       ["收件匣", "inbox", "https://www.gamer.com.tw/", () => host !== "forum.gamer.com.tw" && home()],
       ["哈啦區", "folder", "https://forum.gamer.com.tw/", () => host === "forum.gamer.com.tw"]
@@ -60,6 +76,8 @@
     Instagram: home,
     Threads: home,
     "104": under("/jobs/search"),
+    X: () => ["/", "/home", "/explore"].includes(location.pathname) || (/^\/[^/]+\/?$/.test(location.pathname) && !under("/i/")()),
+    Reddit: () => home() || /^\/r\/[^/]+\/?(hot|new|top|best|rising)?\/?$/.test(location.pathname) || under("/r/popular")() || under("/r/all")(),
     "巴哈姆特": () => (host === "forum.gamer.com.tw" ? location.pathname.startsWith("/B.php") : home())
   };
   const isList = LIST[known];
@@ -223,7 +241,7 @@
   let last = 0;
   let timer = 0;
 
-  const PARSER = { Facebook: "facebook", Instagram: "instagram", Threads: "threads", YouTube: "youtube", "104": "job104", "巴哈姆特": "bahamut" };
+  const PARSER = { Facebook: "facebook", Instagram: "instagram", Threads: "threads", YouTube: "youtube", "104": "job104", "巴哈姆特": "bahamut", X: "x", Reddit: "reddit" };
   const parse = window.OfficeParsers?.[PARSER[known]];
   const PENDING_MS = 2500;
   const SYNC_MS = 8000;
@@ -380,5 +398,5 @@
   document.addEventListener("fullscreenchange", relayout);
 
   ROOT.classList.add("ols-social", SITE_CLASS);
-  register({ frame: true, refresh, restore: restoreAll });
+  register({ frame: true, refresh, restore: restoreAll, onNew: () => location.assign(FOLDERS[known][0][2]) });
 })();

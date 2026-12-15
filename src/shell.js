@@ -154,9 +154,11 @@
       const cs = getComputedStyle(e);
       const props = [];
       const bg = orange(cs.backgroundColor);
-      if (bg === "strong") props.push(`background-color:${ACCENT.strong}!important`, "color:#fff!important");
+      if (opts.textOnly) {
+        if (orange(cs.color)) props.push(`color:${ACCENT.strong}!important`);
+      } else if (bg === "strong") props.push(`background-color:${ACCENT.strong}!important`, "color:#fff!important");
       else if (bg === "soft") props.push(`background-color:${ACCENT.soft}!important`);
-      if (bg !== "strong" && orange(cs.color)) props.push(`color:${ACCENT.strong}!important`);
+      if (!opts.textOnly && bg !== "strong" && orange(cs.color)) props.push(`color:${ACCENT.strong}!important`);
       const bd = orange(cs.borderTopColor) || orange(cs.borderLeftColor) || orange(cs.borderBottomColor);
       if (bd) props.push(`border-color:${bd === "soft" ? ACCENT.line : ACCENT.strong}!important`);
       if (orange(cs.fill)) props.push(`fill:${ACCENT.strong}!important`);

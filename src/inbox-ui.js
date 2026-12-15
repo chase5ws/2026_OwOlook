@@ -32,8 +32,19 @@
       pane
     ]);
 
+    let syncing = false;
+
     function showEmpty() {
-      pane.replaceChildren(el("div", { class: "ols-empty", text: "選取要讀取的項目" }));
+      const text = syncing && !rows.size ? "正在同步收件匣…" : "選取要讀取的項目";
+      const cur = pane.firstChild;
+      if (cur && pane.childNodes.length === 1 && cur.className === "ols-empty" && cur.textContent === text) return;
+      pane.replaceChildren(el("div", { class: "ols-empty", text }));
+    }
+
+    function sync(on) {
+      if (syncing === on) return;
+      syncing = on;
+      if (!selected) showEmpty();
     }
 
     function renderPane(it) {
@@ -124,7 +135,7 @@
         prev = r;
       }
       count.textContent = rows.size ? String(rows.size) : "";
-      if (!selected && !pane.firstChild) showEmpty();
+      if (!selected) showEmpty();
       moreIfShort();
     }
 
@@ -166,7 +177,7 @@
     }
 
     showEmpty();
-    return { root, update, reset, size: () => rows.size };
+    return { root, update, reset, sync, size: () => rows.size };
   }
 
   function create(opts) {
@@ -178,6 +189,7 @@
       root,
       update: real.update,
       reset: real.reset,
+      sync: real.sync,
       size: real.size
     };
   }

@@ -32,6 +32,36 @@
       const body = lines.filter((l) => l !== from && l !== time && !NOISE.test(l));
       out.push(item({ key: href, href, from, lines: body, time, images: images(box) }));
     }
+    if (!out.length) fromTimes(root, base, out, seen);
     return out;
   };
+
+  const STOP = new Set(["MAIN", "BODY", "HTML"]);
+  const NOT_USER = /^\/(?:p|reel|reels|explore|direct|accounts|stories)\//;
+
+  function fromTimes(root, base, out, seen) {
+    for (const t of root.querySelectorAll("time")) {
+      let box = t;
+      while (box.parentElement && !STOP.has(box.parentElement.tagName) && box.parentElement.querySelectorAll("time").length === 1) box = box.parentElement;
+      let m = null;
+      for (const a of box.querySelectorAll('a[href*="/p/"], a[href*="/reel/"]')) {
+        m = POST.exec(a.getAttribute("href") || "");
+        if (m) break;
+      }
+      if (!m || !visible(box)) continue;
+      const href = abs("/" + m[1] + "/" + m[2] + "/", base);
+      if (!href || seen.has(href)) continue;
+      seen.add(href);
+      let from = "";
+      for (const a of box.querySelectorAll('a[href^="/"]')) {
+        if (NOT_USER.test(a.getAttribute("href")) || POST.test(a.getAttribute("href"))) continue;
+        from = clean(a.textContent);
+        if (from) break;
+      }
+      const time = clean(t.textContent) || clean(t.getAttribute("title"));
+      const skip = [t, ...box.querySelectorAll('a[href^="/"]')];
+      const body = textLines(box, skip).map((l) => (from && l.startsWith(from + " ") ? l.slice(from.length).trim() : l)).filter((l) => l !== from && l !== time && !NOISE.test(l));
+      out.push(item({ key: href, href, from, lines: body, time, images: images(box) }));
+    }
+  }
 })();

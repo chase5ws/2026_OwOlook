@@ -1,27 +1,40 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <style>
-  body { margin: 0; width: 220px; font: 14px "Segoe UI", "Microsoft JhengHei", sans-serif; color: #242424; }
-  h1 { font-size: 13px; font-weight: 600; color: #616161; margin: 12px 16px 8px; }
-  button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 16px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
-  button:hover { background: #f5f5f5; }
-  button[aria-pressed="true"] { background: #e8f1fb; font-weight: 600; }
-  .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
-  .on .dot { background: #0f6cbd; }
-  .off .dot { background: #bdbdbd; }
-  #dim .dot { background: #bdbdbd; }
-  #dim[aria-pressed="true"] .dot { background: #0f6cbd; }
-  p { margin: 8px 16px 12px; font-size: 12px; color: #616161; }
+  body { margin: 0; width: 260px; font: 14px "Segoe UI", "Microsoft JhengHei", sans-serif; color: #242424; }
+  header { display: flex; align-items: center; justify-content: space-between; margin: 12px 16px 4px; }
+  h1 { font-size: 13px; font-weight: 600; color: #616161; margin: 0; }
+  .langs { display: flex; border: 1px solid #c8c8c8; border-radius: 4px; overflow: hidden; }
+  .langs button { border: 0; background: #fff; padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer; color: #424242; }
+  .langs button[aria-pressed="true"] { background: #0f6cbd; color: #fff; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; }
+  .sw { position: relative; width: 40px; height: 22px; border: 0; border-radius: 11px; background: #bdbdbd; cursor: pointer; padding: 0; flex: none; transition: background .15s; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .sw[aria-checked="true"] { background: #0f6cbd; }
+  .sw[aria-checked="true"]::after { transform: translateX(18px); }
+  .sw:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 2px; }
+  p { margin: 4px 16px 12px; font-size: 12px; color: #616161; }
+  footer { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 16px 14px; border-top: 1px solid #e1dfdd; }
+  .site { width: 32px; height: 32px; border: 0; border-radius: 8px; padding: 0; cursor: pointer; color: #fff; font: 700 13px "Segoe UI", "Microsoft JhengHei", sans-serif; display: grid; place-items: center; }
+  .site:hover { filter: brightness(1.1); }
+  .site:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 2px; }
+  .site svg { width: 18px; height: 18px; fill: #fff; }
 </style>
 </head>
 <body>
-  <h1>Mail Skin</h1>
-  <button class="on" data-on="true"><span class="dot"></span>Outlook 外觀</button>
-  <button class="off" data-on="false"><span class="dot"></span>關閉（原本的樣子）</button>
-  <button id="dim" aria-pressed="true"><span class="dot"></span>圖片淡化</button>
-  <p>快捷鍵 Alt+Shift+M 可以一鍵開關；Esc 是老闆鍵。</p>
+  <header>
+    <h1>Mail Skin</h1>
+    <div class="langs" role="group">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </header>
+  <div class="row"><span id="t-skin">Outlook look</span><button id="skin" class="sw" role="switch" aria-checked="true" aria-labelledby="t-skin"></button></div>
+  <div class="row"><span id="t-dim">Fade images</span><button id="dim" class="sw" role="switch" aria-checked="true" aria-labelledby="t-dim"></button></div>
+  <p id="t-hint"></p>
+  <footer id="sites"></footer>
   <script src="popup.js"></script>
 </body>
 </html>

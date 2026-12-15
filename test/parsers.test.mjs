@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseHTML } from "./helpers/mini-dom.mjs";
 
 const root = new URL("../", import.meta.url);
-for (const f of ["common", "threads", "youtube", "facebook", "instagram", "bahamut"]) await import(new URL(`src/parsers/${f}.js`, root));
+for (const f of ["common", "threads", "youtube", "facebook", "instagram", "bahamut", "job104"]) await import(new URL(`src/parsers/${f}.js`, root));
 const P = globalThis.OfficeParsers;
 const load = (n) => parseHTML(readFileSync(new URL(`test/fixtures/${n}.html`, root), "utf8"));
 const FIELDS = ["key", "href", "from", "subject", "preview", "body", "time", "images"];
@@ -90,6 +90,32 @@ test("instagram: articles with /p/ or /reel/ url", () => {
   assert.equal(b.subject, "短片標題");
 });
 
+test("instagram: without article, climbs from time to the post container", () => {
+  const items = P.instagram(load("instagram-noarticle"), "https://www.instagram.com/");
+  shape(items);
+  assert.deepEqual(items.map((i) => i.key), ["https://www.instagram.com/p/Dnew111/", "https://www.instagram.com/reel/Rnew222/"]);
+  const [a, b] = items;
+  assert.equal(a.from, "demo_one");
+  assert.equal(a.time, "2 小時");
+  assert.equal(a.subject, "沒有 article 的貼文說明");
+  assert.deepEqual(a.images, ["https://img.example.com/ig2.jpg"]);
+  assert.equal(b.from, "demo_two");
+  assert.equal(b.subject, "第二篇說明");
+});
+
+test("104: job cards become inbox rows", () => {
+  const items = P.job104(load("job104"), "https://www.104.com.tw/jobs/search/?keyword=demo");
+  shape(items);
+  assert.deepEqual(items.map((i) => i.key), ["https://www.104.com.tw/job/7abc1", "https://www.104.com.tw/job/8def2"]);
+  const [a, b] = items;
+  assert.equal(a.from, "範例科技股份有限公司");
+  assert.equal(a.subject, "範例前端工程師");
+  assert.equal(a.time, "12/14 更新");
+  assert.equal(a.preview, "台北市信義區・3年以上・大學・月薪 50,000~70,000元");
+  assert.equal(b.from, "假名商行");
+  assert.equal(b.time, "昨天");
+});
+
 test("bahamut: forum list rows", () => {
   const items = P.bahamut(load("bahamut"), "https://forum.gamer.com.tw/B.php?bsn=1");
   shape(items);
@@ -104,7 +130,7 @@ test("bahamut: forum list rows", () => {
 
 test("parsers return an empty list when nothing matches", () => {
   const empty = parseHTML("<div><p>nothing</p></div>");
-  for (const k of ["threads", "youtube", "facebook", "instagram", "bahamut"]) assert.deepEqual(P[k](empty, "https://example.com/"), []);
+  for (const k of ["threads", "youtube", "facebook", "instagram", "bahamut", "job104"]) assert.deepEqual(P[k](empty, "https://example.com/"), []);
 });
 
 test("inbox ui writes site text with textContent only", () => {
@@ -119,5 +145,7 @@ test("social manifest group loads boot first and inbox files", () => {
   assert.ok(g.css.includes("src/inbox.css"));
   assert.ok(g.js.indexOf("src/parsers/common.js") < g.js.indexOf("src/parsers/threads.js"));
   assert.ok(g.js.indexOf("src/inbox-ui.js") < g.js.indexOf("src/sites/social.js"));
-  assert.equal(m.version, "0.4.1");
+  assert.equal(m.version, "0.5.0");
+  assert.ok(g.matches.includes("https://www.104.com.tw/*"));
+  assert.ok(g.js.indexOf("src/parsers/job104.js") < g.js.indexOf("src/inbox-ui.js"));
 });

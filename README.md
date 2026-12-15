@@ -5,7 +5,8 @@
 支援：
 
 - **104 履歷診療室**（`resume-clinic.104.com.tw`）：完整 Outlook 版面，諮詢紀錄變收件匣，聊天變郵件對話
-- **Facebook、Instagram、Threads、YouTube、巴哈姆特**：改成真的收件匣。把動態、貼文、影片、文章列表重畫成 Outlook 郵件清單（寄件者、主旨、預覽、時間、有圖顯示迴紋針），點一封在右側讀取窗格看全文和圖片，「在原網頁開啟」會同分頁前往原貼文。清單捲到底會自動讓網站載入更多。解析不到內容的頁面（例如 YouTube 影片頁、設定頁）退回 Outlook 外框，把原網頁放在裡面
+- **104 主站**（`www.104.com.tw`）：職缺搜尋結果（`/jobs/search/`）變收件匣（公司＝寄件者、職缺＝主旨、地區・經歷・學歷・薪資＝預覽），其他頁面套 Outlook 外框；不會自動應徵或儲存
+- **Facebook、Instagram、Threads、YouTube、巴哈姆特**：改成真的收件匣。把動態、貼文、影片、文章列表重畫成 Outlook 郵件清單（寄件者、主旨、預覽、時間、有圖顯示迴紋針），點一封在右側讀取窗格看全文和圖片，「在原網頁開啟」會同分頁前往原貼文。清單捲到底會自動讓網站載入更多。解析不到內容的頁面（例如 YouTube 影片頁、設定頁）退回 Outlook 外框，把原網頁放在裡面，並藏掉網站自己的選單、側欄和限時動態。列表頁解析暫時沒東西時先顯示「正在同步收件匣…」，8 秒仍沒有才退回外框
 - 圖片灰階淡化（滑鼠移上去才清楚），可在彈出視窗關掉
 - 老闆鍵 `Esc`：切換成幾封假的工作郵件，再按一次回來（在輸入框裡不會觸發）
 - 分頁標題和圖示換成「收件匣 - 郵件」
@@ -59,7 +60,8 @@ npm run icons     # 重新產生圖示
 - `src/boot.js`：`document_start` 先藏原網頁，避免閃爍
 - `src/inbox-ui.js`、`src/inbox.css`：共用的郵件清單和讀取窗格
 - `src/parsers/*.js`：各站解析器，回傳 `{key, href, from, subject, preview, body, time, images}`；測試用的假資料在 `test/fixtures`
-- `src/popup.*`：開關小視窗；`src/background.js`：快捷鍵和 `off` 標示
+- `src/parsers/job104.js`：104 職缺列表解析器
+- `src/popup.*`：開關（toggle）、EN／中文切換、網站捷徑小視窗；`src/background.js`：快捷鍵和 `off` 標示
 
 新增網站：在 `src/sites/social.js` 的 `SITES` 加網域，再到 `manifest.json` 的 `content_scripts` 加網址。所有樣式都要以 `html.ols-on` 開頭，關掉時才會完全還原。
 

@@ -4,13 +4,16 @@
     "www.instagram.com": "Instagram",
     "www.threads.com": "Threads",
     "www.threads.net": "Threads",
-    "www.youtube.com": "YouTube"
+    "www.youtube.com": "YouTube",
+    "www.104.com.tw": "104"
   };
+  const SLUG = { Facebook: "fb", Instagram: "ig", Threads: "th", YouTube: "yt", "104": "104", "巴哈姆特": "bh" };
   const host = location.hostname;
   const known = SITES[host] || (host.endsWith(".gamer.com.tw") || host === "gamer.com.tw" ? "巴哈姆特" : null);
   if (!known) return;
   const { register, setFolders, isOn, tameAccents } = window.OfficeSkin;
   const ROOT = document.documentElement;
+  const SITE_CLASS = "ols-site-" + SLUG[known];
   const HEADER_H = 48;
   const SIDE_W = 268;
 
@@ -39,11 +42,26 @@
       ["搜尋", "folder", "/search", under("/search")],
       ["活動", "folder", "/activity", under("/activity")]
     ],
+    "104": [
+      ["收件匣", "inbox", "/jobs/search/", under("/jobs/search")],
+      ["已儲存", "folder", "/jobs/main/save", under("/jobs/main/save")],
+      ["應徵紀錄", "flag", "https://pda.104.com.tw/applyRecord", () => false]
+    ],
     "巴哈姆特": [
       ["收件匣", "inbox", "https://www.gamer.com.tw/", () => host !== "forum.gamer.com.tw" && home()],
       ["哈啦區", "folder", "https://forum.gamer.com.tw/", () => host === "forum.gamer.com.tw"]
     ]
   };
+
+  const LIST = {
+    YouTube: () => ["/", "/feed/subscriptions", "/results"].includes(location.pathname),
+    Facebook: home,
+    Instagram: home,
+    Threads: home,
+    "104": under("/jobs/search"),
+    "巴哈姆特": () => (host === "forum.gamer.com.tw" ? location.pathname.startsWith("/B.php") : home())
+  };
+  const isList = LIST[known];
 
   function folders() {
     setFolders(FOLDERS[known].map(([name, icon, url, active]) => ({ name, icon, active: active(), onclick: () => location.assign(url) })));
@@ -173,6 +191,7 @@
   function forceLight() {
     if (!ROOT.classList.contains("ols-on")) ROOT.classList.add("ols-on");
     if (!ROOT.classList.contains("ols-social")) ROOT.classList.add("ols-social");
+    if (!ROOT.classList.contains(SITE_CLASS)) ROOT.classList.add(SITE_CLASS);
     if (known === "Facebook" && ROOT.classList.contains("__fb-dark-mode")) {
       removedFbDark = true;
       ROOT.classList.remove("__fb-dark-mode");
@@ -192,9 +211,10 @@
   let last = 0;
   let timer = 0;
 
-  const PARSER = { Facebook: "facebook", Instagram: "instagram", Threads: "threads", YouTube: "youtube", "巴哈姆特": "bahamut" };
+  const PARSER = { Facebook: "facebook", Instagram: "instagram", Threads: "threads", YouTube: "youtube", "104": "job104", "巴哈姆特": "bahamut" };
   const parse = window.OfficeParsers?.[PARSER[known]];
   const PENDING_MS = 2500;
+  const SYNC_MS = 8000;
   let mode = "pending";
   let pageUrl = location.href;
   let pendingSince = performance.now();
@@ -241,10 +261,14 @@
     }
     if (items.length) {
       setMode("inbox");
+      inbox.sync(false);
       inbox.update(items);
+    } else if (!document.fullscreenElement && isList() && performance.now() - pendingSince < SYNC_MS) {
+      setMode("inbox");
+      inbox.sync(true);
     } else if (mode === "pending" && performance.now() - pendingSince < PENDING_MS) {
       return;
-    } else if (mode !== "inbox" || document.fullscreenElement) {
+    } else if (mode !== "inbox" || document.fullscreenElement || !inbox.size()) {
       setMode("frame");
     }
   }
@@ -283,7 +307,7 @@
     folders();
     if (performance.now() - lastTick > 300) tick();
     schedule();
-    if (mode !== "inbox") tameAccents(document.body, { hues: [[340, 360], [0, 50]] });
+    if (mode !== "inbox") tameAccents(document.body, { hues: [[340, 360], [0, 50]], textOnly: true });
   }
 
   function restoreAll() {
@@ -342,6 +366,6 @@
   addEventListener("scroll", schedule, { passive: true });
   document.addEventListener("fullscreenchange", relayout);
 
-  ROOT.classList.add("ols-social");
+  ROOT.classList.add("ols-social", SITE_CLASS);
   register({ frame: true, refresh, restore: restoreAll });
 })();

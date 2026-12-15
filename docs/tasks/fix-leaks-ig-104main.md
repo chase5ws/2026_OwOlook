@@ -31,6 +31,9 @@
 
 ### E. 彈出視窗改版（使用者 14:24 追加）
 - 點擴充功能圖示出現的視窗：開關改成一個左右切換的開關按鈕（toggle switch），不要兩行選項。
-- 視窗底部一排小圖示，點了用 `chrome.tabs.create` 開對應網站：FB、104（www.104.com.tw）、Threads、YouTube、IG。
+- 視窗加語言切換 EN / 中文（存在 storage，預設 EN），整個視窗文字跟著換。
+- 視窗底部一排小圖示，點了用 `chrome.tabs.create` 開對應網站：
+  - EN（預設）：FB、Threads、IG、YouTube。
+  - 中文：再多出 巴哈、104（www.104.com.tw）、104 診療室（pda.104.com.tw 診療室首頁）。
 - 圖示自己畫（SVG 或品牌色字母徽章），不要抄別人的圖檔；不要新增權限。
 - 保留快捷鍵說明和「圖片淡化」選項。

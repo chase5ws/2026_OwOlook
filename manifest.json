@@ -2,15 +2,15 @@
   "manifest_version": 3,
   "name": "Mail Skin",
   "short_name": "Mail Skin",
-  "version": "0.1.0",
-  "description": "把 104 履歷診療室換成像 Gmail 或 Outlook 收件匣的外觀，只改畫面，不讀取也不傳送任何資料。",
+  "version": "0.2.0",
+  "description": "把 104 履歷診療室、Facebook、Instagram、Threads、YouTube、巴哈姆特換成像 Outlook 的外觀，只改畫面，不讀取也不傳送任何資料。",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Mail Skin：選 Gmail / Outlook 外觀",
+    "default_title": "Mail Skin：Outlook 外觀開關",
     "default_popup": "src/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -37,16 +37,29 @@
         "https://resume-clinic.104.com.tw/*"
       ],
       "css": [
-        "src/gmail/icons.css",
-        "src/gmail/shell.css",
-        "src/gmail/104-clinic.css",
-        "src/outlook/style.css"
+        "src/style.css"
       ],
       "js": [
-        "src/gmail/shell.js",
-        "src/gmail/104-clinic.js",
-        "src/outlook/shell.js",
-        "src/outlook/104-clinic.js"
+        "src/shell.js",
+        "src/sites/104-clinic.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://www.instagram.com/*",
+        "https://www.threads.com/*",
+        "https://www.threads.net/*",
+        "https://www.youtube.com/*",
+        "https://*.gamer.com.tw/*"
+      ],
+      "css": [
+        "src/social.css"
+      ],
+      "js": [
+        "src/shell.js",
+        "src/sites/social.js"
       ],
       "run_at": "document_start"
     }

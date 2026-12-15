@@ -102,3 +102,4 @@ html.ols-on .chatMsg-system span{padding:0 !important;border-radius:0 !important
 html.ols-on .chat-mainContent textarea,html.ols-on .chat-mainContent input[type="text"]{border:1px solid #d1d1d1 !important;border-radius:4px !important;background:#fff !important;color:var(--ols-text) !important;font:14px/20px var(--ols-font) !important;box-shadow:none !important;}
 html.ols-on .chat-mainContent textarea:focus,html.ols-on .chat-mainContent input[type="text"]:focus{border-color:var(--ols-blue) !important;border-bottom-width:2px !important;outline:none !important;}
 html.ols-on .chat-mainContent [class*="footer"],html.ols-on .chat-mainContent [class*="Footer"],html.ols-on .chat-mainContent [class*="input"],html.ols-on .chat-mainContent [class*="Input"]{background:var(--ols-panel) !important;background-image:none !important;}
+html.ols-on input[type="checkbox"],html.ols-on input[type="radio"]{accent-color:#0f6cbd}

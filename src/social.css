@@ -1,0 +1,12 @@
+html.ols-on.ols-social .ols-topbar{background:#0f6cbd!important;box-shadow:none!important}
+html.ols-on.ols-social .ols-topbar *{color:#fff!important}
+html.ols-on.ols-social .ols-topbar svg,html.ols-on.ols-social .ols-topbar yt-icon{fill:#fff!important;color:#fff!important}
+html.ols-on.ols-social .ols-topbar input{background:rgba(255,255,255,.92)!important;color:#242424!important;border-radius:4px!important}
+html.ols-on.ols-social .ols-topbar input::placeholder{color:#616161!important}
+html.ols-on.ols-social .ols-sidenav{border-right:1px solid rgba(128,128,128,.25)!important}
+html.ols-on.ols-social .ols-logo{position:relative!important}
+html.ols-on.ols-social .ols-logo *{visibility:hidden!important}
+html.ols-on.ols-social .ols-logo::after{content:"Outlook";position:absolute;left:4px;top:50%;transform:translateY(-50%);font:600 17px "Segoe UI","Microsoft JhengHei",sans-serif;color:#0f6cbd;white-space:nowrap;visibility:visible;pointer-events:none}
+html.ols-on.ols-social .ols-topbar .ols-logo::after{color:#fff}
+html.ols-on.ols-social img,html.ols-on.ols-social video,html.ols-on.ols-social canvas,html.ols-on.ols-social picture,html.ols-on.ols-social [style*="background-image"]{filter:grayscale(1) opacity(.35);transition:filter .15s}
+html.ols-on.ols-social img:hover,html.ols-on.ols-social video:hover,html.ols-on.ols-social canvas:hover,html.ols-on.ols-social picture:hover,html.ols-on.ols-social [style*="background-image"]:hover{filter:none}

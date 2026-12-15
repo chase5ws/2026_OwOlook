@@ -27,7 +27,7 @@ test("every file the manifest names exists", () => {
 
 test("content scripts only run on https sites", () => {
   for (const c of manifest.content_scripts) {
-    for (const m of c.matches) assert.match(m, /^https:\/\/[^*]+\/\*$/);
+    for (const m of c.matches) assert.match(m, /^https:\/\/(\*\.)?[^*]+\/\*$/);
   }
 });
 
@@ -42,8 +42,8 @@ test("styles only apply while the skin is on", () => {
     const body = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
     const selectors = [...body.matchAll(/([^{}]+)\{/g)].flatMap((m) => m[1].split(",").map((s) => s.trim()));
     for (const s of selectors) {
-      if (/^#(msk|ols)-/.test(s) || s.startsWith("@") || /^(from|to|\d+%)$/.test(s)) continue;
-      assert.match(s, /^html\.(msk|ols)-on\b/, `${f}: ${s}`);
+      if (/^#ols-/.test(s) || s.startsWith("@") || /^(from|to|\d+%)$/.test(s)) continue;
+      assert.match(s, /^html\.ols-on\b/, `${f}: ${s}`);
     }
   }
 });

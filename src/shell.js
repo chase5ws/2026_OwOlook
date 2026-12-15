@@ -91,7 +91,7 @@
     ROOT.classList.toggle("ols-on", state.on);
     if (!document.body) return;
     if (state.on) {
-      buildShell();
+      if (state.site?.frame !== false) buildShell();
       keepTitle();
       swapIcon(true);
       state.site?.refresh?.();
@@ -101,6 +101,86 @@
     }
   }
 
+
+  const ACCENT = { strong: "#0f6cbd", soft: "#e8f1fb", line: "#c7e0f4" };
+  const seen = new WeakMap();
+  const rules = new Map();
+  let lastTame = 0;
+  let accId = 0;
+  let tameTimer = 0;
+
+  let HUES = [[8, 50]];
+  function orange(c) {
+    const m = c && c.match(/[\d.]+/g);
+    if (!m) return null;
+    const [r, g, b, a = 1] = m.map(Number);
+    if (a < 0.2) return null;
+    const mx = Math.max(r, g, b) / 255, mn = Math.min(r, g, b) / 255, d = mx - mn;
+    if (d < 0.02) return null;
+    const l = (mx + mn) / 2;
+    if (d / (1 - Math.abs(2 * l - 1)) < 0.4) return null;
+    let h = mx === r / 255 ? ((g - b) / 255 / d) % 6 : mx === g / 255 ? (b - r) / 255 / d + 2 : (r - g) / 255 / d + 4;
+    h = (h * 60 + 360) % 360;
+    if (!HUES.some(([a, b]) => h >= a && h <= b)) return null;
+    return l > 0.85 ? "soft" : "strong";
+  }
+
+  function keyFor(e) {
+    const cls = [...e.classList].filter((c) => !c.startsWith("ols-")).slice(0, 6);
+    if (!cls.length) {
+      e.dataset.olsAcc = e.dataset.olsAcc || String(++accId);
+      return `[data-ols-acc="${e.dataset.olsAcc}"]`;
+    }
+    return e.localName + cls.map((c) => "." + CSS.escape(c)).join("");
+  }
+
+  function tameAccents(scope, opts = {}) {
+    const now = performance.now();
+    if (!scope) return;
+    if (opts.hues) HUES = opts.hues;
+    if (now - lastTame < 800) {
+      clearTimeout(tameTimer);
+      tameTimer = setTimeout(() => state.on && tameAccents(scope, opts), 850);
+      return;
+    }
+    lastTame = now;
+    let added = false;
+    for (const e of scope.querySelectorAll("*")) {
+      if (e.id?.startsWith("ols-") || e.closest("#ols-header,#ols-rail,#ols-folders")) continue;
+      const sig = e.className && e.className.baseVal === undefined ? e.className : "";
+      if (seen.get(e) === sig) continue;
+      seen.set(e, sig);
+      const cs = getComputedStyle(e);
+      const props = [];
+      const bg = orange(cs.backgroundColor);
+      if (bg === "strong") props.push(`background-color:${ACCENT.strong}!important`, "color:#fff!important");
+      else if (bg === "soft") props.push(`background-color:${ACCENT.soft}!important`);
+      if (bg !== "strong" && orange(cs.color)) props.push(`color:${ACCENT.strong}!important`);
+      const bd = orange(cs.borderTopColor) || orange(cs.borderLeftColor) || orange(cs.borderBottomColor);
+      if (bd) props.push(`border-color:${bd === "soft" ? ACCENT.line : ACCENT.strong}!important`);
+      if (orange(cs.fill)) props.push(`fill:${ACCENT.strong}!important`);
+      if (opts.covers && cs.backgroundImage.includes("url(")) {
+        const r = e.getBoundingClientRect();
+        if (r.width > 250 && r.height > 60 && !cs.borderRadius.includes("50%")) props.push("background-image:none!important", "background-color:#f3f2f1!important");
+      }
+      if (!props.length) continue;
+      const key = keyFor(e);
+      const prev = rules.get(key) || "";
+      const merged = [...new Set([...prev.split(";").filter(Boolean), ...props])].join(";");
+      if (merged !== prev) {
+        rules.set(key, merged);
+        added = true;
+      }
+    }
+    if (!added) return;
+    let style = document.getElementById("ols-accents");
+    if (!style) {
+      style = el("style", { id: "ols-accents" });
+      (document.head || document.documentElement).append(style);
+    }
+    style.textContent = [...rules].map(([k, v]) => `html.ols-on ${k}{${v}}`).join("\n");
+  }
+
   window.OfficeSkin = {
     register(site) {
       state.site = site;
@@ -108,26 +188,18 @@
     },
     setFolders,
     isOn: () => state.on,
+    tameAccents,
     el
   };
 
-  const MINE = "outlook";
-  const pref = {};
-  const wanted = () => pref.enabled !== false && (pref.theme || "gmail") === MINE;
-  ROOT.classList.toggle("ols-on", MINE === "gmail");
-  chrome.storage.local.get(["enabled", "theme"], (v) => {
-    Object.assign(pref, v);
-    state.on = wanted();
+  chrome.storage.local.get("enabled", (v) => {
+    state.on = v.enabled !== false;
     apply();
   });
   chrome.storage.onChanged.addListener((changes) => {
-    if (!("enabled" in changes) && !("theme" in changes)) return;
-    for (const k in changes) pref[k] = changes[k].newValue;
-    const on = wanted();
-    if (on === state.on) return;
-    state.on = on;
-    if (on) setTimeout(apply, 50);
-    else apply();
+    if (!("enabled" in changes)) return;
+    state.on = changes.enabled.newValue !== false;
+    apply();
   });
 
   let queued = false;

@@ -1,5 +1,6 @@
 (() => {
-  const { register, setFolders } = window.OfficeSkin;
+  if (location.hostname !== "resume-clinic.104.com.tw") return;
+  const { register, setFolders, tameAccents } = window.OfficeSkin;
 
   function page() {
     const p = location.pathname;
@@ -78,6 +79,7 @@
     ]);
     if (pg === "chat" || pg === "record") labelMessages();
     if (pg === "list") labelRows();
+    tameAccents(document.getElementById("__nuxt") || document.body, { covers: pg === "chat" || pg === "record" });
   }
 
   register({

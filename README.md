@@ -5,13 +5,16 @@
 支援：
 
 - **104 履歷診療室**（`resume-clinic.104.com.tw`）：完整 Outlook 版面，諮詢紀錄變收件匣，聊天變郵件對話
-- **Facebook、Instagram、Threads、YouTube、巴哈姆特**：完整 Outlook 外框（藍色頂列、圖示列、資料夾窗格），網站內容放在右邊閱讀窗格；網站頂列改成白色指令列、Logo 換成 Outlook 字樣、強制淺色、紅橘色按鈕改成藍色、圖片和影片變淡灰（滑鼠移上去才顯示）、分頁標題和圖示換成「收件匣 - 郵件」
+- **Facebook、Instagram、Threads、YouTube、巴哈姆特**：改成真的收件匣。把動態、貼文、影片、文章列表重畫成 Outlook 郵件清單（寄件者、主旨、預覽、時間、有圖顯示迴紋針），點一封在右側讀取窗格看全文和圖片，「在原網頁開啟」會同分頁前往原貼文。清單捲到底會自動讓網站載入更多。解析不到內容的頁面（例如 YouTube 影片頁、設定頁）退回 Outlook 外框，把原網頁放在裡面
+- 圖片灰階淡化（滑鼠移上去才清楚），可在彈出視窗關掉
+- 老闆鍵 `Esc`：切換成幾封假的工作郵件，再按一次回來（在輸入框裡不會觸發）
+- 分頁標題和圖示換成「收件匣 - 郵件」
 
 ## 只改外觀
 
 - 只用 CSS 和少量 DOM 標記換掉畫面，網站原本的按鈕和功能都照常運作
-- 不讀取、不儲存、不傳送任何內容，也不連到任何伺服器
-- 只要 `storage` 權限（記住開或關）
+- 只在頁面上讀取已顯示的內容來重畫，不儲存貼文、不傳送任何內容，也不連到任何伺服器；不會自動按讚、留言或點網站按鈕，只做導頁和捲動
+- 只要 `storage` 權限（記住開或關、圖片淡化）；網站的 localStorage 只多一個開關旗標，用來避免換頁時閃出原網頁
 
 ## 安裝
 
@@ -52,7 +55,10 @@ npm run icons     # 重新產生圖示
 - `src/shell.js`：共用外殼（`window.OfficeSkin`），負責開關、分頁標題、把橘紅色改成 Outlook 藍
 - `src/frame.css`：共用 Outlook 外框（頂列、圖示列、資料夾窗格）
 - `src/104.css`、`src/sites/104-clinic.js`：104 的完整 Outlook 版面
-- `src/social.css`、`src/sites/social.js`：社群和影音網站的資料夾、浮動元素移位、強制淺色
+- `src/social.css`、`src/sites/social.js`：社群和影音網站的資料夾、收件匣／外框模式判斷、老闆鍵、浮動元素移位、強制淺色
+- `src/boot.js`：`document_start` 先藏原網頁，避免閃爍
+- `src/inbox-ui.js`、`src/inbox.css`：共用的郵件清單和讀取窗格
+- `src/parsers/*.js`：各站解析器，回傳 `{key, href, from, subject, preview, body, time, images}`；測試用的假資料在 `test/fixtures`
 - `src/popup.*`：開關小視窗；`src/background.js`：快捷鍵和 `off` 標示
 
 新增網站：在 `src/sites/social.js` 的 `SITES` 加網域，再到 `manifest.json` 的 `content_scripts` 加網址。所有樣式都要以 `html.ols-on` 開頭，關掉時才會完全還原。

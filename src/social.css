@@ -8,6 +8,6 @@ html.ols-on.ols-social .ols-sidenav{border-right:1px solid #e1dfdd!important}
 html.ols-on.ols-social .ols-logo{position:relative!important}
 html.ols-on.ols-social .ols-logo *{visibility:hidden!important}
 html.ols-on.ols-social .ols-logo::after{content:"Outlook";position:absolute;left:4px;top:50%;transform:translateY(-50%);font:600 17px "Segoe UI","Microsoft JhengHei",sans-serif;color:#0f6cbd;white-space:nowrap;visibility:visible;pointer-events:none}
-html.ols-on.ols-social img,html.ols-on.ols-social video,html.ols-on.ols-social canvas,html.ols-on.ols-social picture,html.ols-on.ols-social [style*="background-image"]{filter:grayscale(1) opacity(.35);transition:filter .15s}
-html.ols-on.ols-social img:hover,html.ols-on.ols-social video:hover,html.ols-on.ols-social canvas:hover,html.ols-on.ols-social picture:hover,html.ols-on.ols-social [style*="background-image"]:hover{filter:none}
+html.ols-on.ols-dim img,html.ols-on.ols-dim video,html.ols-on.ols-dim canvas,html.ols-on.ols-dim picture,html.ols-on.ols-dim [style*="background-image"]{filter:grayscale(1) opacity(.35);transition:filter .15s}
+html.ols-on.ols-dim img:hover,html.ols-on.ols-dim video:hover,html.ols-on.ols-dim canvas:hover,html.ols-on.ols-dim picture:hover,html.ols-on.ols-dim [style*="background-image"]:hover{filter:none}
 html.ols-on.ols-social #country-code{display:none!important}

@@ -11,6 +11,8 @@
   .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
   .on .dot { background: #0f6cbd; }
   .off .dot { background: #bdbdbd; }
+  #dim .dot { background: #bdbdbd; }
+  #dim[aria-pressed="true"] .dot { background: #0f6cbd; }
   p { margin: 8px 16px 12px; font-size: 12px; color: #616161; }
 </style>
 </head>
@@ -18,7 +20,8 @@
   <h1>Mail Skin</h1>
   <button class="on" data-on="true"><span class="dot"></span>Outlook 外觀</button>
   <button class="off" data-on="false"><span class="dot"></span>關閉（原本的樣子）</button>
-  <p>快捷鍵 Alt+Shift+M 可以一鍵開關。</p>
+  <button id="dim" aria-pressed="true"><span class="dot"></span>圖片淡化</button>
+  <p>快捷鍵 Alt+Shift+M 可以一鍵開關；Esc 是老闆鍵。</p>
   <script src="popup.js"></script>
 </body>
 </html>

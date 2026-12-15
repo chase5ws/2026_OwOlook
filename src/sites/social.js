@@ -126,7 +126,7 @@
     for (const e of shifted.keys()) if (!e.isConnected) shifted.delete(e);
     const w = innerWidth, h = innerHeight;
     for (const e of document.body.querySelectorAll("*")) {
-      if ((e.getAttribute("id") || "").startsWith("ols-") || e.closest("#ols-header,#ols-rail,#ols-folders")) continue;
+      if ((e.getAttribute("id") || "").startsWith("ols-") || e.closest("#ols-header,#ols-rail,#ols-folders,#ols-inbox")) continue;
       let cs = getComputedStyle(e);
       const pos = cs.position;
       const abs = pos === "absolute" && e.parentElement === document.body;
@@ -192,10 +192,67 @@
   let last = 0;
   let timer = 0;
 
+  const PARSER = { Facebook: "facebook", Instagram: "instagram", Threads: "threads", YouTube: "youtube", "巴哈姆特": "bahamut" };
+  const parse = window.OfficeParsers?.[PARSER[known]];
+  const PENDING_MS = 2500;
+  let mode = "pending";
+  let pageUrl = location.href;
+  let pendingSince = performance.now();
+  let inbox = null;
+  let lastTick = 0;
+
+  function ensureInbox() {
+    if (!inbox) {
+      inbox = window.OfficeInbox.create({
+        open: (href) => location.assign(href),
+        more: () => scrollTo(0, (document.scrollingElement || ROOT).scrollHeight)
+      });
+    }
+    if (document.body && !inbox.root.isConnected) document.body.append(inbox.root);
+  }
+
+  function setMode(m) {
+    if (mode === m) return;
+    mode = m;
+    ROOT.classList.remove("ols-boot");
+    ROOT.classList.toggle("ols-inbox", m === "inbox");
+    if (m === "inbox") restoreShifts();
+    else schedule();
+  }
+
+  function tick() {
+    if (!isOn() || !document.body || !parse) return;
+    lastTick = performance.now();
+    ensureInbox();
+    if (location.href !== pageUrl) {
+      pageUrl = location.href;
+      inbox.reset();
+      mode = "pending";
+      ROOT.classList.remove("ols-inbox");
+      pendingSince = performance.now();
+    }
+    let items = [];
+    if (!document.fullscreenElement) {
+      try {
+        items = parse(document, location.href);
+      } catch {
+        items = [];
+      }
+    }
+    if (items.length) {
+      setMode("inbox");
+      inbox.update(items);
+    } else if (mode === "pending" && performance.now() - pendingSince < PENDING_MS) {
+      return;
+    } else if (mode !== "inbox" || document.fullscreenElement) {
+      setMode("frame");
+    }
+  }
+
   function layout() {
     clearTimeout(timer);
     timer = 0;
-    if (!isOn() || !document.body) return;
+    if (!isOn() || !document.body || mode === "inbox") return;
     last = performance.now();
     scan();
     const top = topRow.find((t) => t.wide)?.e;
@@ -212,21 +269,67 @@
     else if (!timer) timer = setTimeout(layout, wait);
   }
 
+  function remember(on) {
+    try {
+      localStorage.setItem("ols-on", on ? "1" : "0");
+    } catch {}
+  }
+
   function refresh() {
     if (!isOn()) return;
+    remember(true);
+    dim(dimOn);
     forceLight();
     folders();
+    if (performance.now() - lastTick > 300) tick();
     schedule();
-    tameAccents(document.body, { hues: [[340, 360], [0, 50]] });
+    if (mode !== "inbox") tameAccents(document.body, { hues: [[340, 360], [0, 50]] });
   }
 
   function restoreAll() {
     clearTimeout(timer);
     timer = 0;
     last = 0;
+    remember(false);
     restoreShifts();
     restoreTheme();
+    mode = "pending";
+    ROOT.classList.remove("ols-inbox", "ols-boot", "ols-boss", "ols-dim");
+    inbox?.root.remove();
+    inbox = null;
   }
+
+  let dimOn = true;
+
+  function dim(on) {
+    ROOT.classList.toggle("ols-dim", on && isOn());
+  }
+
+  chrome.storage.local.get("dimImages", (v) => {
+    dimOn = v.dimImages !== false;
+    dim(dimOn);
+  });
+  chrome.storage.onChanged.addListener((c) => {
+    if (!("dimImages" in c)) return;
+    dimOn = c.dimImages.newValue !== false;
+    dim(dimOn);
+  });
+
+  addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Escape" || e.isComposing || !isOn()) return;
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      ensureInbox();
+      ROOT.classList.toggle("ols-boss");
+    },
+    true
+  );
+
+  setInterval(() => {
+    if (isOn() && performance.now() - lastTick > 700) tick();
+  }, 800);
 
   function relayout() {
     if (!isOn()) return;

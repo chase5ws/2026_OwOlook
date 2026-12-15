@@ -1,0 +1,107 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { parseHTML } from "./helpers/mini-dom.mjs";
+
+const root = new URL("../", import.meta.url);
+for (const f of ["common", "threads", "youtube", "facebook", "instagram", "bahamut"]) await import(new URL(`src/parsers/${f}.js`, root));
+const P = globalThis.OfficeParsers;
+const load = (n) => parseHTML(readFileSync(new URL(`test/fixtures/${n}.html`, root), "utf8"));
+const FIELDS = ["key", "href", "from", "subject", "preview", "body", "time", "images"];
+
+function shape(items) {
+  for (const it of items) {
+    assert.deepEqual(Object.keys(it).sort(), [...FIELDS].sort());
+    assert.ok(Array.isArray(it.images));
+    assert.match(it.href, /^https:\/\//);
+  }
+}
+
+test("threads: posts with /@user/post/ID, deduped, sidebar excluded", () => {
+  const items = P.threads(load("threads"), "https://www.threads.com/");
+  shape(items);
+  assert.deepEqual(items.map((i) => i.key), ["https://www.threads.com/@demo_user/post/AAA111", "https://www.threads.com/@other_user/post/BBB222"]);
+  const [a, b] = items;
+  assert.equal(a.from, "demo_user");
+  assert.equal(a.time, "3h");
+  assert.equal(a.subject, "範例標題第一行");
+  assert.equal(a.preview, "第二行內容，比較長的預覽文字。");
+  assert.deepEqual(a.images, ["https://img.example.com/p1.jpg"]);
+  assert.equal(b.subject, "只有一行");
+  assert.equal(b.preview, "");
+});
+
+test("youtube: watch links only, shorts skipped, ids deduped", () => {
+  const items = P.youtube(load("youtube"), "https://www.youtube.com/");
+  shape(items);
+  assert.deepEqual(items.map((i) => i.key), ["https://www.youtube.com/watch?v=abc123XYZ_-", "https://www.youtube.com/watch?v=def456"]);
+  const [a, b] = items;
+  assert.equal(a.subject, "範例影片：如何煮飯");
+  assert.equal(a.from, "範例頻道");
+  assert.equal(a.time, "3 天前");
+  assert.equal(a.preview, "12 萬次觀看 · 3 天前");
+  assert.deepEqual(a.images, ["https://i.example.com/t1.jpg"]);
+  assert.equal(b.from, "另一個頻道");
+  assert.match(b.body, /影片說明文字/);
+});
+
+test("facebook: feed articles with permalink, comments and linkless posts skipped", () => {
+  const items = P.facebook(load("facebook"), "https://www.facebook.com/");
+  shape(items);
+  assert.equal(items.length, 2);
+  const [a, b] = items;
+  assert.equal(a.key, "https://www.facebook.com/demo.page/posts/pfbid0demo111");
+  assert.equal(a.from, "範例粉專");
+  assert.equal(a.time, "2 小時");
+  assert.equal(a.subject, "今天的第一行公告");
+  assert.equal(a.preview, "第二行說明文字");
+  assert.deepEqual(a.images, ["https://img.example.com/fb1.jpg"]);
+  assert.ok(!a.body.includes("留言內容"));
+  assert.equal(b.key, "https://www.facebook.com/permalink.php?story_fbid=777&id=99");
+  assert.equal(b.from, "範例使用者");
+  assert.equal(b.subject, "沒有 message 屬性的內文");
+});
+
+test("instagram: articles with /p/ or /reel/ url", () => {
+  const items = P.instagram(load("instagram"), "https://www.instagram.com/");
+  shape(items);
+  assert.deepEqual(items.map((i) => i.key), ["https://www.instagram.com/p/Cxyz123/", "https://www.instagram.com/reel/Rabc789/"]);
+  const [a, b] = items;
+  assert.equal(a.from, "demo_ig");
+  assert.equal(a.time, "5 小時");
+  assert.equal(a.subject, "範例貼文說明");
+  assert.deepEqual(a.images, ["https://img.example.com/ig1.jpg"]);
+  assert.equal(b.subject, "短片標題");
+});
+
+test("bahamut: forum list rows", () => {
+  const items = P.bahamut(load("bahamut"), "https://forum.gamer.com.tw/B.php?bsn=1");
+  shape(items);
+  assert.equal(items.length, 2);
+  assert.equal(items[0].key, "https://forum.gamer.com.tw/C.php?bsn=1&snA=10");
+  assert.equal(items[0].subject, "[討論] 範例討論串標題");
+  assert.equal(items[0].from, "範例作者");
+  assert.equal(items[0].time, "12:34");
+  assert.match(items[0].preview, /12 \/ 345/);
+  assert.equal(items[1].href, "https://forum.gamer.com.tw/C.php?bsn=1&snA=11");
+});
+
+test("parsers return an empty list when nothing matches", () => {
+  const empty = parseHTML("<div><p>nothing</p></div>");
+  for (const k of ["threads", "youtube", "facebook", "instagram", "bahamut"]) assert.deepEqual(P[k](empty, "https://example.com/"), []);
+});
+
+test("inbox ui writes site text with textContent only", () => {
+  const src = readFileSync(new URL("src/inbox-ui.js", root), "utf8");
+  assert.doesNotMatch(src, /innerHTML|outerHTML|insertAdjacentHTML/);
+});
+
+test("social manifest group loads boot first and inbox files", () => {
+  const m = JSON.parse(readFileSync(new URL("manifest.json", root), "utf8"));
+  const g = m.content_scripts.find((c) => c.js.includes("src/sites/social.js"));
+  assert.equal(g.js[0], "src/boot.js");
+  assert.ok(g.css.includes("src/inbox.css"));
+  assert.ok(g.js.indexOf("src/parsers/common.js") < g.js.indexOf("src/parsers/threads.js"));
+  assert.ok(g.js.indexOf("src/inbox-ui.js") < g.js.indexOf("src/sites/social.js"));
+  assert.equal(m.version, "0.4.0");
+});

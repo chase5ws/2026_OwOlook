@@ -106,14 +106,16 @@ test("instagram: without article, climbs from time to the post container", () =>
 test("104: job cards become inbox rows", () => {
   const items = P.job104(load("job104"), "https://www.104.com.tw/jobs/search/?keyword=demo");
   shape(items);
-  assert.deepEqual(items.map((i) => i.key), ["https://www.104.com.tw/job/7abc1", "https://www.104.com.tw/job/8def2"]);
-  const [a, b] = items;
+  assert.deepEqual(items.map((i) => i.key), ["https://www.104.com.tw/job/7abc1", "https://www.104.com.tw/job/8def2", "https://www.104.com.tw/job/9xyz3"]);
+  const [a, b, c] = items;
   assert.equal(a.from, "範例科技股份有限公司");
   assert.equal(a.subject, "範例前端工程師");
   assert.equal(a.time, "12/14 更新");
   assert.equal(a.preview, "台北市信義區・3年以上・大學・月薪 50,000~70,000元");
   assert.equal(b.from, "假名商行");
   assert.equal(b.time, "昨天");
+  assert.equal(c.subject, "範例雲端維運工程師");
+  assert.equal(c.time, "12/09");
 });
 
 test("bahamut: forum list rows", () => {

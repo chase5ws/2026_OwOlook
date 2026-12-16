@@ -31,6 +31,15 @@
         const id = u.searchParams.get("v") || (/^\/shorts\/([\w-]{6,})/.exec(u.pathname) || [])[1];
         if (id && /^[\w-]{6,}$/.test(id)) return { src: "https://www.youtube.com/embed/" + id + "?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1", ratio: "16 / 9", yt: true };
       }
+      if (u.hostname === "www.facebook.com") {
+        const m = /^\/reel\/(\d+)/.exec(u.pathname) || /^\/(?:[^/]+\/)?videos\/(\d+)/.exec(u.pathname);
+        const id = (m && m[1]) || (u.pathname.startsWith("/watch") && /^\d+$/.test(u.searchParams.get("v") || "") ? u.searchParams.get("v") : "");
+        if (id) {
+          const reel = u.pathname.startsWith("/reel/");
+          const page = "https://www.facebook.com/" + (reel ? "reel/" : "watch/?v=") + id;
+          return { src: "https://www.facebook.com/plugins/video.php?show_text=false&autoplay=true&mute=true&href=" + encodeURIComponent(page), ratio: reel ? "9 / 16" : "16 / 9", narrow: reel };
+        }
+      }
       if (u.hostname === "www.instagram.com") {
         const m = /^\/(p|reel)\/([\w-]+)\/?$/.exec(u.pathname);
         if (m) return { src: "https://www.instagram.com/" + m[1] + "/" + m[2] + "/embed/", ratio: "4 / 5", ig: true };
@@ -215,7 +224,7 @@
           imgs.append(el("span", { class: "ols-play-btn" }));
           imgs.addEventListener("click", () => {
             const frame = el("iframe", {
-              class: "ols-player" + (player.ig ? " ols-player-ig" : ""),
+              class: "ols-player" + (player.ig ? " ols-player-ig" : "") + (player.narrow ? " ols-player-reel" : ""),
               src: player.src,
               allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
               allowfullscreen: "",

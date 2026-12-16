@@ -115,7 +115,14 @@
     const t = document.querySelector("head > title");
     if (!t || titleWatch?.node === t) return;
     titleWatch?.mo.disconnect();
-    const mo = new MutationObserver(() => state.on && keepTitle());
+    let wait = 0;
+    const mo = new MutationObserver(() => {
+      if (wait) return;
+      wait = setTimeout(() => {
+        wait = 0;
+        if (state.on) keepTitle();
+      }, 500);
+    });
     mo.observe(t, { childList: true, characterData: true, subtree: true });
     titleWatch = { node: t, mo };
   }

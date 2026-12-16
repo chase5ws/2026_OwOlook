@@ -35,6 +35,7 @@
     "我的最愛": "Favorites",
     "偽裝畫面": "Cover screens",
     "資料夾": "Folders",
+    "全螢幕": "Full screen",
     "會議紀錄": "Meeting notes",
     "專案文件": "Project files",
     "報表": "Reports",

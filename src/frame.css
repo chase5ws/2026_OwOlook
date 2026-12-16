@@ -94,3 +94,9 @@ html.ols-on button.ols-tab{border:0;border-bottom:2px solid transparent;backgrou
 html.ols-on button.ols-tab:hover{background:#e6e6e6}
 html.ols-on button.ols-tab.active{border-bottom-color:var(--ols-blue)}
 html.ols-on .ols-tb-note{padding:0 10px;color:var(--ols-sub);font:400 13px var(--ols-font)}
+html.ols-on .ols-full-btn{position:relative}
+html.ols-on .ols-full-btn::before{content:"";position:absolute;left:9px;top:9px;width:14px;height:14px;box-sizing:border-box;border:2px solid #fff;border-radius:1px}
+html.ols-on .ols-full-btn::after{content:"";position:absolute;left:7px;top:13px;width:18px;height:6px;background:var(--ols-blue);box-shadow:0 0 0 0 var(--ols-blue)}
+html.ols-on .ols-full-btn:hover::after{background:#3382c7}
+html.ols-on .ols-full-btn span{position:absolute;left:13px;top:7px;width:6px;height:18px;background:var(--ols-blue)}
+html.ols-on .ols-full-btn:hover span{background:#3382c7}

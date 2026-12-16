@@ -34,6 +34,11 @@
         el("input", { class: "ols-search-input", type: "search", placeholder: t("搜尋收件匣"), "aria-label": t("搜尋收件匣"), autocomplete: "off" })
       ]),
       el("div", { class: "ols-header-right" }, [
+        el("button", { class: "ols-more-btn ols-full-btn", title: t("全螢幕"), "aria-label": t("全螢幕"), onclick: (e) => {
+          e.stopPropagation();
+          if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+          else document.documentElement.requestFullscreen().catch(() => {});
+        } }, [el("span")]),
         el("button", { class: "ols-more-btn", title: t("設定與更多"), text: "\u22ef", onclick: (e) => {
           e.stopPropagation();
           document.getElementById("ols-menu")?.classList.toggle("open");

@@ -21,6 +21,7 @@
   const HEADER_H = 48;
   const SIDE_W = 268;
   let inbox = null;
+  const videoFull = () => !!document.fullscreenElement && document.fullscreenElement !== document.documentElement;
 
   const under = (prefix) => () => location.pathname.startsWith(prefix);
   const home = () => location.pathname === "/";
@@ -249,7 +250,7 @@
   function scan() {
     topRow = [];
     sideNav = null;
-    if (document.fullscreenElement) return restoreShifts();
+    if (videoFull()) return restoreShifts();
     for (const e of shifted.keys()) if (!e.isConnected) shifted.delete(e);
     const w = innerWidth, h = innerHeight;
     for (const e of document.body.querySelectorAll("*")) {
@@ -447,7 +448,7 @@
       setMode("frame");
       return;
     }
-    if (!document.fullscreenElement) {
+    if (!videoFull()) {
       const t0 = performance.now();
       try {
         items = parse(document, location.href);
@@ -461,12 +462,12 @@
       setMode("inbox");
       inbox.sync(false);
       inbox.update(items);
-    } else if (!document.fullscreenElement && isList() && performance.now() - pendingSince < SYNC_MS) {
+    } else if (!videoFull() && isList() && performance.now() - pendingSince < SYNC_MS) {
       setMode("inbox");
       inbox.sync(true);
     } else if (mode === "pending" && performance.now() - pendingSince < PENDING_MS) {
       return;
-    } else if (mode !== "inbox" || document.fullscreenElement || !inbox.size()) {
+    } else if (mode !== "inbox" || videoFull() || !inbox.size()) {
       setMode("frame");
     }
   }

@@ -12,7 +12,7 @@
 - **Click an image to enlarge it**; click again or press `Esc` to close
 - **Boss key `Esc`**: one press swaps in a few fake work emails, press again to come back
 - **Cover screens**: buttons under the folder list open a full-screen fake "macOS update" or "Windows update" screen. Click the screen or press `Esc` to leave
-- **Comments**: on Reddit, X and Threads, press "View comments" in the reading pane and the thread opens as a list (post first, then comments or replies)
+- **Comments**: Reddit comments appear right under the post in the reading pane and load a bit more as you scroll. On X and Threads, press "View comments" to open the thread as a list (post first, then replies)
 - **Saved**: press the star while reading to keep an item in "Saved"; the popup lists them too
 - **Muted video preview**: click a YouTube thumbnail to play it silently, then click the speaker to turn the sound on
 - **English and Chinese UI**: switch in the popup and the whole interface follows
@@ -27,7 +27,7 @@ Sites change often, so the layout may break at times. Pages that cannot be turne
 ## What it does NOT do
 
 - **It is not a scraper**: it never collects, stores or exports site data
-- **It sends nothing**: no server, no tracking, no network requests. The code contains no data-sending calls at all
+- **It sends nothing**: no server, no tracking, nothing is uploaded. The only request it ever makes is a read-only GET to Reddit itself for the comments of a post you opened in the reading pane (the same data the Reddit page loads); nothing is posted or sent anywhere else
 - **It does not act for you**: no auto-liking, commenting, following, messaging, applying or buying. It only navigates and scrolls
 - **It does not change site content**: it only uses CSS and a few page markers to change the look. Turn the extension off and the page returns to normal at once
 - It only reads text and images **already shown on the page** and lays them out again in your own browser. Leave the page and it is gone
@@ -107,7 +107,7 @@ MIT
 - **圖片點一下放大**，再點一下或按 `Esc` 關閉
 - **老闆鍵 `Esc`**：一鍵換成幾封假的工作郵件，再按一次回來
 - **偽裝畫面**：左邊資料夾下方有「macOS 更新」和「Windows 更新」按鈕，點了變成全螢幕的假更新畫面，點一下畫面或按 `Esc` 離開
-- **留言區**：Reddit、X、Threads 在讀取窗格按「查看留言」，貼文串會以清單顯示（先貼文，再留言或回覆）
+- **留言區**：Reddit 的留言會直接顯示在讀取窗格貼文下方，往下滑再多載入一段。X、Threads 按「查看留言」，貼文串會以清單顯示（先貼文，再回覆）
 - **收藏**：讀信時按右上角的星號，收進「收藏」，彈出視窗也找得到
 - **無聲影片預覽**：點 YouTube 縮圖會無聲開始播放，再點喇叭才有聲音
 - **中英文介面**：在彈出視窗切換 EN／中文，整個介面跟著換
@@ -122,7 +122,7 @@ Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104 人�
 ## 它不會做什麼
 
 - **不是爬蟲**：不會自己去抓、整理或蒐集網站的資料
-- **不傳送任何資料**：沒有伺服器、沒有追蹤、沒有網路請求，程式裡完全沒有送出資料的程式碼
+- **不傳送任何資料**：沒有伺服器、沒有追蹤、不上傳任何東西。唯一的請求，是你在讀取窗格打開一則 Reddit 貼文時，向 Reddit 本身唯讀取得那則貼文的留言（和 Reddit 網頁自己載入的資料相同）；不會發文，也不會傳給任何其他地方
 - **不替你操作**：不會自動按讚、留言、追蹤、私訊、應徵或購買，只會導頁和捲動
 - **不改網站內容**：只用 CSS 和少量畫面標記換外觀；關掉擴充功能，網頁馬上變回原樣
 - 只讀取**頁面上已經顯示出來**的文字和圖片，在你自己的瀏覽器裡重新排版，離開頁面就沒了

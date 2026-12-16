@@ -83,6 +83,7 @@
         "src/parsers/bahamut.js",
         "src/parsers/x.js",
         "src/parsers/reddit.js",
+        "src/comments.js",
         "src/inbox-ui.js",
         "src/sites/social.js"
       ],

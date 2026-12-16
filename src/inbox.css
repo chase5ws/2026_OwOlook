@@ -65,3 +65,11 @@ html.ols-on #ols-lightbox img{max-width:94vw;max-height:94vh;object-fit:contain;
 #ols-inbox .ols-unmute{position:absolute;right:10px;bottom:52px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:18px;line-height:40px;cursor:pointer;z-index:2}
 #ols-inbox .ols-unmute:hover{background:var(--ols-blue)}
 #ols-inbox .ols-comments{margin-right:8px}
+html.ols-on #ols-inbox #ols-lightbox{position:absolute;inset:0;z-index:50;background:rgba(255,255,255,.97);border-radius:8px}
+html.ols-on #ols-inbox #ols-lightbox img{max-width:96%;max-height:96%}
+#ols-inbox .ols-cbox{margin-top:20px;padding-top:12px;border-top:1px solid var(--ols-line)}
+#ols-inbox .ols-cbox-head{font:600 15px var(--ols-font);margin-bottom:8px}
+#ols-inbox .ols-cbox-body{color:var(--ols-sub)}
+#ols-inbox .ols-cmt{padding:8px 0;border-bottom:1px solid #f0f0f0;color:var(--ols-text)}
+#ols-inbox .ols-cmt-head{font-size:12px;color:var(--ols-sub);margin-bottom:2px}
+#ols-inbox .ols-cmt p{margin:0 0 6px;line-height:1.5;white-space:pre-wrap;word-break:break-word}

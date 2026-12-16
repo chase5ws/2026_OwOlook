@@ -85,7 +85,15 @@
     };
     box.addEventListener("click", close);
     addEventListener("keydown", onKey, true);
-    document.body.append(box);
+    (document.getElementById("ols-inbox") || document.body).append(box);
+  }
+
+  function ago(sec) {
+    const m = Math.max(1, Math.round((Date.now() / 1000 - sec) / 60));
+    const en = window.OfficeI18n.lang === "en";
+    if (m < 60) return en ? m + "m ago" : m + " 分鐘前";
+    if (m < 1440) return en ? Math.round(m / 60) + "h ago" : Math.round(m / 60) + " 小時前";
+    return en ? Math.round(m / 1440) + "d ago" : Math.round(m / 1440) + " 天前";
   }
 
   function view(cls, opts) {
@@ -122,7 +130,46 @@
       if (!selected) showEmpty();
     }
 
+    let moreComments = null;
+    let commentTimer = 0;
+
+    function commentsBox(it) {
+      const body = el("div", { class: "ols-cbox-body", text: t("載入留言中…") });
+      const box = el("div", { class: "ols-cbox" }, [el("div", { class: "ols-cbox-head", text: t("留言") }), body]);
+      const key = it.key;
+      commentTimer = setTimeout(async () => {
+        try {
+          const list = await window.OfficeComments.load(it.href);
+          if (selected !== key) return;
+          body.replaceChildren();
+          if (!list.length) {
+            body.textContent = t("沒有留言");
+            return;
+          }
+          let shown = 0;
+          const chunk = () => {
+            for (const c of list.slice(shown, shown + 12)) {
+              const row = el("div", { class: "ols-cmt" }, [
+                el("div", { class: "ols-cmt-head", text: ["u/" + c.author, c.time ? ago(c.time) : "", c.score != null ? c.score + " \u25b2" : ""].filter(Boolean).join(" · ") })
+              ]);
+              row.style.marginLeft = c.depth * 16 + "px";
+              for (const line of c.body.split("\n")) if (line.trim()) row.append(el("p", { text: line }));
+              body.append(row);
+            }
+            shown = Math.min(list.length, shown + 12);
+            moreComments = shown < list.length ? chunk : null;
+          };
+          chunk();
+        } catch {
+          if (selected === key) body.textContent = t("無法載入留言");
+        }
+      }, 500);
+      return box;
+    }
+
     function renderPane(it) {
+      clearTimeout(commentTimer);
+      moreComments = null;
       const head = el("div", { class: "ols-read-head" }, [
         el("div", { class: "ols-avatar ols-avatar-lg", text: initial(it.from) }),
         el("div", { class: "ols-read-meta" }, [
@@ -190,12 +237,13 @@
         }
         parts.push(imgs);
       }
-      if (it.href && /^https:\/\//.test(it.href) && /\/comments\/|\/status\/\d+|\/post\/[\w-]+/.test(it.href) && it.href.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0]) {
+      if (it.href && /^https:\/\//.test(it.href) && /\/comments\/|\/status\/\d+|\/post\/[\w-]+/.test(it.href) && !window.OfficeComments?.supports(it.href) && it.href.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0]) {
         parts.push(el("button", { class: "ols-open ols-comments", text: t("查看留言"), onclick: () => opts.open(it.href) }));
       }
       if (it.href && /^https:\/\//.test(it.href)) {
         parts.push(el("button", { class: "ols-open", text: t("在新分頁開啟"), onclick: () => window.open(it.href, "_blank", "noopener") }));
       }
+      if (it.href && window.OfficeComments?.supports(it.href)) parts.push(commentsBox(it));
       pane.replaceChildren(...parts);
       pane.scrollTop = 0;
     }
@@ -339,7 +387,7 @@
         if (e.ctrlKey || !selected) return;
         const now = performance.now();
         if (locked) {
-          const quiet = now - lastWheel > 250 && now - lastNav > 500;
+          const quiet = now - lastWheel > 150 && now - lastNav > 350;
           lastWheel = now;
           if (!quiet) return;
           locked = false;
@@ -348,18 +396,31 @@
         lastWheel = now;
         const atTop = pane.scrollTop <= 0;
         const atBottom = pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 2;
+        if (e.deltaY > 0 && moreComments) {
+          if (atBottom) moreComments();
+          acc = 0;
+          return;
+        }
         if (e.deltaY > 0 && atBottom) acc = acc > 0 ? acc + e.deltaY : e.deltaY;
         else if (e.deltaY < 0 && atTop) acc = acc < 0 ? acc + e.deltaY : e.deltaY;
         else {
           acc = 0;
           return;
         }
-        if (Math.abs(acc) < 120) return;
+        if (Math.abs(acc) < 60) return;
         const dir = acc > 0 ? 1 : -1;
         acc = 0;
         locked = true;
         lastNav = now;
         step(dir);
+      },
+      { passive: true }
+    );
+
+    pane.addEventListener(
+      "scroll",
+      () => {
+        if (moreComments && pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 120) moreComments();
       },
       { passive: true }
     );

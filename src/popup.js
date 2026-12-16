@@ -124,4 +124,5 @@ document.querySelectorAll("a[data-ext]").forEach((a) =>
   })
 );
 
-document.getElementById("ver").textContent = "v" + chrome.runtime.getManifest().version;
+const mf = chrome.runtime.getManifest();
+document.getElementById("ver").textContent = "v" + mf.version + (mf.version_name ? " \u00b7 " + mf.version_name : "");

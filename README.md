@@ -90,7 +90,7 @@ To add a site: add its domain, folders and a parser in `src/sites/social.js`, th
 
 ## Versioning
 
-The version is `0.9.N`, where N is the number of GitHub commits. A git hook (`.githooks/pre-commit`, enabled with `npm run setup`) updates `manifest.json` and `package.json` on every commit, and the popup shows it at the bottom.
+The version is `0.9.N`, where N is the number of GitHub commits, and the short commit hash is shown next to it (for example `0.9.58 · b9a6344`). The hash is the commit this build is based on, because a commit cannot contain its own hash. A git hook (`.githooks/pre-commit`, enabled with `npm run setup`) updates `manifest.json` and `package.json` on every commit, and the popup shows it at the bottom.
 
 ## License
 
@@ -180,7 +180,7 @@ npm run icons     # 重新產生圖示
 
 ## 版本號
 
-版本號是 `0.9.N`，N 是 GitHub 的提交次數。每次提交時，git hook（`.githooks/pre-commit`，用 `npm run setup` 啟用）會自動更新 `manifest.json` 和 `package.json`，彈出視窗最下面也會顯示。
+版本號是 `0.9.N`，N 是 GitHub 的提交次數，旁邊會顯示提交代號（例如 `0.9.58 · b9a6344`）。這個代號是這個版本所根據的上一個提交，因為提交沒辦法把自己的代號寫進自己裡面。每次提交時，git hook（`.githooks/pre-commit`，用 `npm run setup` 啟用）會自動更新 `manifest.json` 和 `package.json`，彈出視窗最下面也會顯示。
 
 ## License
 

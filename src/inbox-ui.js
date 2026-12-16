@@ -141,18 +141,19 @@
 
     let moreComments = null;
     let commentTimer = 0;
-    let commentsShown = false;
+    let commentsPending = false;
 
     function commentsBox(it, loader, delay) {
       const body = el("div", { class: "ols-cbox-body", text: t("載入留言中…") });
       const box = el("div", { class: "ols-cbox" }, [el("div", { class: "ols-cbox-head", text: t("留言") }), body]);
       const key = it.key;
+      commentsPending = true;
       commentTimer = setTimeout(async () => {
         try {
           const list = await (loader || (() => window.OfficeComments.load(it.href)))();
           if (selected !== key) return;
+          commentsPending = false;
           body.replaceChildren();
-          commentsShown = list.length > 0;
           if (!list.length) {
             body.textContent = t("沒有留言");
             return;
@@ -172,7 +173,9 @@
           };
           chunk();
         } catch {
-          if (selected === key) body.textContent = t("無法載入留言");
+          if (selected !== key) return;
+          commentsPending = false;
+          body.textContent = t("無法載入留言");
         }
       }, delay == null ? 500 : delay);
       return box;
@@ -249,7 +252,7 @@
     function renderPane(it) {
       clearTimeout(commentTimer);
       moreComments = null;
-      commentsShown = false;
+      commentsPending = false;
       const head = el("div", { class: "ols-read-head" }, [
         el("div", { class: "ols-avatar ols-avatar-lg", text: initial(it.from) }),
         el("div", { class: "ols-read-meta" }, [
@@ -483,8 +486,7 @@
         lastWheel = now;
         const atTop = pane.scrollTop <= 0;
         const atBottom = pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 2;
-        if (commentsShown) {
-          if (e.deltaY > 0 && moreComments && atBottom) moreComments();
+        if (commentsPending) {
           acc = 0;
           return;
         }

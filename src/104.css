@@ -72,3 +72,28 @@ html.ols-on .chat-mainContent textarea,html.ols-on .chat-mainContent input[type=
 html.ols-on .chat-mainContent textarea:focus,html.ols-on .chat-mainContent input[type="text"]:focus{border-color:var(--ols-blue) !important;border-bottom-width:2px !important;outline:none !important;}
 html.ols-on .chat-mainContent [class*="footer"],html.ols-on .chat-mainContent [class*="Footer"],html.ols-on .chat-mainContent [class*="input"],html.ols-on .chat-mainContent [class*="Input"]{background:var(--ols-panel) !important;background-image:none !important;}
 html.ols-on input[type="checkbox"],html.ols-on input[type="radio"]{accent-color:#0f6cbd}
+html.ols-on .rc-footer,html.ols-on .chatRiver-tips,html.ols-on .chatResume-notification,html.ols-on .chatRiver-expand-btn,html.ols-on .chatRiver-full-screen-btn,html.ols-on .chatRiver-video-btn,html.ols-on .chatRiver-voice-btn,html.ols-on .subTitleBox > div{display:none !important;}
+html.ols-on body{overflow-x:hidden !important;}
+html.ols-on #recordList .avatar-btnBox .btn{white-space:nowrap !important;}
+html.ols-on .chat-mainContent{display:flex !important;gap:0;border-radius:8px;overflow:hidden;background:var(--ols-panel) !important;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+html.ols-on .chatProgress{flex:0 0 300px !important;width:300px !important;max-width:none !important;background:var(--ols-panel) !important;border-right:1px solid var(--ols-line) !important;}
+html.ols-on .chatProgress-title{height:auto !important;padding:14px 16px 10px !important;border-bottom:1px solid var(--ols-line) !important;font-size:0 !important;background:var(--ols-panel) !important;}
+html.ols-on .chatProgress-title::before{content:"收件匣";font:600 16px var(--ols-font);color:var(--ols-text);}
+html.ols-on .chatProgress-item{display:flex !important;align-items:center !important;gap:12px;padding:10px 12px !important;border:0 !important;border-bottom:1px solid #f0f0f0 !important;border-left:3px solid transparent !important;background:var(--ols-panel) !important;text-decoration:none !important;}
+html.ols-on .chatProgress-item:hover{background:#f5f5f5 !important;}
+html.ols-on .chatProgress-item.nuxt-link-exact-active{background:#cfe4fa !important;border-left-color:var(--ols-blue) !important;}
+html.ols-on .chatProgress-avatar{width:32px !important;height:32px !important;flex:none;}
+html.ols-on .chatProgress-avatar img{display:none !important;}
+html.ols-on .chatProgress-avatar::before{content:attr(data-ols-initial);display:block;width:32px;height:32px;border-radius:50%;background:#0f548c;color:#fff;font:600 13px/32px var(--ols-font);text-align:center;}
+html.ols-on .chatProgress-avatar *:not(img){display:none !important;}
+html.ols-on .chatProgress-name{font:600 14px var(--ols-font) !important;color:var(--ols-text) !important;}
+html.ols-on .chatProgress .topic-tag{padding:0 !important;border:0 !important;background:none !important;}
+html.ols-on .chatProgress .topic-tag span{padding:0 !important;background:none !important;color:var(--ols-blue) !important;font:400 13px var(--ols-font) !important;}
+html.ols-on .chatProgress .topic-tag span::before{content:"RE: ";}
+html.ols-on .chatRiver{flex:1 1 auto !important;border-radius:0 !important;box-shadow:none !important;}
+html.ols-on .chatResume{display:none !important;}
+html.ols-on.ols-show-resume .chatResume{display:block !important;flex:0 0 420px;border-left:1px solid var(--ols-line);}
+html.ols-on .ols-attach{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:1px solid #d1d1d1;border-radius:4px;background:#fff;color:var(--ols-text);font:400 13px var(--ols-font);cursor:pointer;margin-left:8px}
+html.ols-on .ols-attach::before{content:"";width:8px;height:12px;border:1.5px solid #616161;border-radius:4px;box-sizing:border-box}
+html.ols-on .ols-attach:hover{background:#f5f5f5}
+html.ols-on.ols-show-resume .ols-attach{border-color:var(--ols-blue);color:var(--ols-blue)}

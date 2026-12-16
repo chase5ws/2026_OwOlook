@@ -266,3 +266,11 @@ test("bahamut: forum home board cards become rows", () => {
   assert.equal(items[0].href, "https://forum.gamer.com.tw/C.php?bsn=9&snA=5");
   assert.match(items[0].preview, /板主：某人/);
 });
+
+test("x: ads skipped, video time and attribution dropped", () => {
+  const html = `<article><a href="/ad/status/1">x</a><div>品牌</div><div>@brand</div><div>買買買</div><div>來自 brand.com 的廣告</div></article>
+    <article><a href="/cat/status/2">x</a><div>貓</div><div>@cat</div><time>20 小時</time><div>明天見喵</div><div>Jon Doe</div><div>Jon Doe</div><div>00:00</div><div>42</div></article>`;
+  const items = P.x(parseHTML(html), "https://x.com/home");
+  assert.equal(items.length, 1);
+  assert.equal(items[0].body, "明天見喵");
+});

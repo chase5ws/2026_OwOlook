@@ -39,6 +39,22 @@
     });
   }
 
+  function attachButton() {
+    document.querySelectorAll(".chatProgress-item").forEach((it) => {
+      const av = it.querySelector(".chatProgress-avatar");
+      const first = it.querySelector(".chatProgress-name")?.textContent.trim().slice(0, 1) || "";
+      if (av && av.dataset.olsInitial !== first) av.dataset.olsInitial = first;
+    });
+    const fn = document.querySelector(".chatRiver-personalData .function-btn");
+    if (!fn || !document.querySelector(".chatResume") || fn.querySelector(".ols-attach")) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ols-attach";
+    b.textContent = "履歷.pdf";
+    b.addEventListener("click", () => document.documentElement.classList.toggle("ols-show-resume"));
+    fn.append(b);
+  }
+
   function labelRows() {
     document.querySelectorAll("#recordList .avatar .avatar-name").forEach((n) => {
       const first = n.querySelector("span")?.textContent.trim().slice(0, 1) || "";
@@ -81,7 +97,10 @@
       { name: "寄件備份", icon: "sent" },
       { name: "刪除的郵件", icon: "trash" }
     ]);
-    if (pg === "chat" || pg === "record") labelMessages();
+    if (pg === "chat" || pg === "record") {
+      labelMessages();
+      attachButton();
+    }
     if (pg === "list") labelRows();
     tameAccents(document.getElementById("__nuxt") || document.body, { covers: pg === "chat" || pg === "record" });
     if (document.documentElement.classList.contains("ols-boot") && !uncoverTimer) {

@@ -64,7 +64,7 @@
     "購物車": "Cart",
     "訂單": "Orders",
     "哈啦區": "Forums",
-    "收藏": "Saved",
+    "收藏": "Starred",
     "封存": "Archive",
     "已標幟": "Flagged",
     "草稿": "Drafts",

@@ -1,16 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "OwOlook",
-  "short_name": "OwOlook",
+  "name": "__MSG_extName__",
+  "short_name": "__MSG_extName__",
+  "default_locale": "en",
   "version": "0.8.0",
-  "description": "把網頁變成郵件收件匣的外觀，只改畫面、不傳送資料。作者 Chase Tseng：github.com/chase5ws",
+  "description": "__MSG_extDescription__",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "OwOlook：外觀開關",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "src/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -28,7 +29,7 @@
       "suggested_key": {
         "default": "Alt+Shift+M"
       },
-      "description": "開關 OwOlook"
+      "description": "__MSG_cmdToggle__"
     }
   },
   "content_scripts": [

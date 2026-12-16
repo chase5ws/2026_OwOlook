@@ -11,7 +11,7 @@
 - **Turns sites into an inbox**: feeds, posts, videos, articles, jobs and products become a mail list (sender, subject, preview, time). Click a message to read the full text and see the images in the reading pane
 - **Click an image to enlarge it** inside the reading pane; click it again to shrink it back
 - **Boss key `Esc`**: one press swaps in a few fake work emails, press again to come back
-- **Cover screens**: buttons under the folder list open a full-screen fake "macOS update" or "Windows update" screen. Click the screen or press `Esc` to leave
+- **Cover screens**: the "Folders" group under the folder list looks like ordinary mail folders. Meeting notes = macOS update (1 hour), Project files = macOS update (3 hours), Reports = Windows update (1 hour), Clients = Windows update (3 hours). Click the screen or press `Esc` to leave
 - **Comments**: Reddit comments appear right under the post in the reading pane and load a bit more as you scroll. On Facebook, X and Threads, press "View comments" and the comments load in the same place while the rest of the screen stays put
 - **Saved**: press the star while reading to keep an item in "Saved"; the popup lists them too
 - **Muted video preview**: click a YouTube thumbnail to play it silently, then click the speaker to turn the sound on
@@ -111,7 +111,7 @@ MIT
 - **把網站變成收件匣**：動態、貼文、影片、文章、職缺、商品，會排成郵件清單（寄件者、主旨、預覽、時間），點一封在右邊讀全文和看圖片
 - **圖片點一下放大**（在讀取窗格內展開，不會超出框），再點一下縮回
 - **老闆鍵 `Esc`**：一鍵換成幾封假的工作郵件，再按一次回來
-- **偽裝畫面**：左邊資料夾下方有「macOS 更新」和「Windows 更新」按鈕，點了變成全螢幕的假更新畫面，點一下畫面或按 `Esc` 離開
+- **偽裝畫面**：左邊「資料夾」群組看起來是一般郵件資料夾，點了變成全螢幕的假更新畫面：會議紀錄＝macOS 更新 1 小時、專案文件＝macOS 更新 3 小時、報表＝Windows 更新 1 小時、客戶往來＝Windows 更新 3 小時。點一下畫面或按 `Esc` 離開
 - **留言區**：Reddit 的留言會直接顯示在讀取窗格貼文下方，往下滑再多載入一段。Facebook、X、Threads 按「查看留言」，留言會載入在同一個位置，其餘畫面保持不動
 - **收藏**：讀信時按右上角的星號，收進「收藏」，彈出視窗也找得到
 - **無聲影片預覽**：點 YouTube 縮圖會無聲開始播放，再點喇叭才有聲音

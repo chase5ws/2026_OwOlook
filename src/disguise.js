@@ -1,10 +1,10 @@
 (() => {
   const t = window.OfficeI18n.t;
   const VARIANTS = [
-    { id: "mac-1", os: "mac", hours: 1, label: t("macOS 更新 · 1 小時") },
-    { id: "mac-3", os: "mac", hours: 3, label: t("macOS 更新 · 3 小時") },
-    { id: "win-1", os: "win", hours: 1, label: t("Windows 更新 · 1 小時") },
-    { id: "win-3", os: "win", hours: 3, label: t("Windows 更新 · 3 小時") }
+    { id: "mac-1", os: "mac", hours: 1, label: t("macOS 更新 · 1 小時"), folder: t("會議紀錄") },
+    { id: "mac-3", os: "mac", hours: 3, label: t("macOS 更新 · 3 小時"), folder: t("專案文件") },
+    { id: "win-1", os: "win", hours: 1, label: t("Windows 更新 · 1 小時"), folder: t("報表") },
+    { id: "win-3", os: "win", hours: 3, label: t("Windows 更新 · 3 小時"), folder: t("客戶往來") }
   ];
   let node = null;
   let timer = 0;
@@ -79,7 +79,7 @@
   }
 
   function buttons(el) {
-    return VARIANTS.map((v) => el("button", { class: "ols-folder ols-dg-btn", title: t("點畫面或按 Esc 離開"), onclick: () => show(v.id) }, [el("span", { class: "ols-folder-icon ols-fi-" + (v.os === "mac" ? "archive" : "draft") }), el("span", { class: "ols-folder-name", text: v.label })]));
+    return VARIANTS.map((v) => el("button", { class: "ols-folder ols-dg-btn", onclick: () => show(v.id) }, [el("span", { class: "ols-folder-icon ols-fi-folder" }), el("span", { class: "ols-folder-name", text: v.folder })]));
   }
 
   window.OfficeDisguise = { VARIANTS, show, hide, buttons };

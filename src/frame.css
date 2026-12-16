@@ -97,4 +97,4 @@ html.ols-on #ols-author-menu{display:none;position:absolute;right:12px;top:44px;
 html.ols-on #ols-author-menu.open{display:block}
 html.ols-on .ols-author-name{padding:8px 12px 4px;font:600 14px var(--ols-font);color:var(--ols-text)}
 html.ols-on #ols-author-menu .ols-menu-item{display:block;box-sizing:border-box;line-height:32px;text-decoration:none}
-html.ols-on #ols-disguise .ols-dg-logo{width:84px;height:100px;margin-bottom:18px}
+html.ols-on #ols-disguise .ols-dg-logo{width:50px;height:60px;margin-bottom:14px}

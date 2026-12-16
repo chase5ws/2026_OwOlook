@@ -53,7 +53,7 @@
         logo.append(n);
       };
       shape("path", { d: "M50 32C32 16 6 30 6 66C6 98 30 116 50 106C70 116 94 98 94 66C94 30 68 16 50 32Z", fill: "#fff" });
-      shape("circle", { cx: "5", cy: "76", r: "16", fill: "#000" });
+      shape("circle", { cx: "97", cy: "50", r: "15", fill: "#000" });
       shape("path", { d: "M52 24C52 10 62 2 77 2C77 16 67 24 52 24Z", fill: "#fff" });
       shape("path", { d: "M55 22C61 15 67 9 74 5M60 17L60.5 10M64.5 13L72 13.5M58 19.5L64 20", fill: "none", stroke: "#000", "stroke-width": "1.4", "stroke-linecap": "round" });
       node.append(logo);

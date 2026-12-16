@@ -60,3 +60,7 @@ html.ols-on.ols-inbox #ols-inbox,html.ols-on.ols-boss #ols-inbox,html.ols-on.ols
 #ols-inbox .ols-row{padding:10px 12px}
 html.ols-on #ols-lightbox{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);cursor:zoom-out}
 html.ols-on #ols-lightbox img{max-width:94vw;max-height:94vh;object-fit:contain;filter:none!important;border-radius:4px}
+#ols-inbox .ols-player-wrap{position:relative;display:block;max-width:720px;margin:12px 0}
+#ols-inbox .ols-player-wrap .ols-player{margin:0}
+#ols-inbox .ols-unmute{position:absolute;right:10px;bottom:52px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:18px;line-height:40px;cursor:pointer;z-index:2}
+#ols-inbox .ols-unmute:hover{background:var(--ols-blue)}

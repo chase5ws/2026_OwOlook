@@ -29,7 +29,7 @@
       if (u.protocol !== "https:") return null;
       if (u.hostname === "www.youtube.com") {
         const id = u.searchParams.get("v") || (/^\/shorts\/([\w-]{6,})/.exec(u.pathname) || [])[1];
-        if (id && /^[\w-]{6,}$/.test(id)) return { src: "https://www.youtube.com/embed/" + id + "?autoplay=1", ratio: "16 / 9" };
+        if (id && /^[\w-]{6,}$/.test(id)) return { src: "https://www.youtube.com/embed/" + id + "?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1", ratio: "16 / 9", yt: true };
       }
       if (u.hostname === "www.instagram.com") {
         const m = /^\/(p|reel)\/([\w-]+)\/?$/.exec(u.pathname);
@@ -174,7 +174,18 @@
               allowfullscreen: "",
               style: "aspect-ratio:" + player.ratio
             });
-            imgs.replaceWith(frame);
+            if (!player.yt) {
+              imgs.replaceWith(frame);
+              return;
+            }
+            const sound = el("button", { class: "ols-unmute", type: "button", title: t("開啟聲音"), "aria-label": t("開啟聲音"), text: "\u{1F507}" });
+            sound.addEventListener("click", () => {
+              const send = (func, args) => frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "https://www.youtube.com");
+              send("unMute", []);
+              send("setVolume", [100]);
+              sound.remove();
+            });
+            imgs.replaceWith(el("div", { class: "ols-player-wrap" }, [frame, sound]));
           });
         }
         parts.push(imgs);

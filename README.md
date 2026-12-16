@@ -1,5 +1,15 @@
 # OwOlook
 
+## 快速安裝 Quick install
+
+1. **下載 Download**：[Download ZIP](https://github.com/chase5ws/2026_OwOlook/archive/refs/heads/main.zip)
+2. **解壓縮 Unzip**：解開 ZIP，資料夾留著別刪 / unzip it and keep the folder
+3. **擴充功能網址 Extensions page**：Chrome 網址列輸入 `chrome://extensions`
+4. **開發人員模式 Developer mode**：打開右上角的「開發人員模式」開關
+5. **載入 Load**：按「載入未封裝項目 Load unpacked」，選有 `manifest.json` 的資料夾
+6. **右上角顯示 Pin**：點右上角拼圖圖示，把 OwOlook 釘選到工具列
+7. **完成 Done**：打開 YouTube 等網站重新整理，`Alt+Shift+M` 開關外觀
+
 **English** | [繁體中文](#繁體中文)
 
 **A just-for-fun browser filter that makes your favorite sites look like a mail inbox.** Scroll social media, watch videos, or browse a shop, and it all looks like you are working through email.

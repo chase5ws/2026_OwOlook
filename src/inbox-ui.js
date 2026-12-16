@@ -205,7 +205,7 @@
             star.setAttribute("aria-pressed", String(now));
           }
         });
-        top.push(star);
+        top.unshift(star);
       }
       const parts = [el("div", { class: "ols-read-top" }, top), head, body];
       const player = it.href ? playerOf(it.href) : null;
@@ -215,7 +215,11 @@
           const im = el("img", { src, alt: "", referrerpolicy: "no-referrer" });
           if (!player) {
             im.style.cursor = "zoom-in";
-            im.addEventListener("click", () => zoom(src));
+            im.addEventListener("click", () => {
+              const big = im.classList.toggle("zoomed");
+              im.style.cursor = big ? "zoom-out" : "zoom-in";
+              if (big) im.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            });
           }
           imgs.append(im);
         }

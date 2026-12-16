@@ -88,3 +88,4 @@ html.ols-on #ols-inbox #ols-lightbox img{max-width:96%;max-height:96%}
 #ols-inbox .ols-compose-btns .ols-open{margin-top:0}
 #ols-inbox .ols-compose-btns .ols-tb{height:32px;padding:0 12px;border:1px solid #d1d1d1;border-radius:4px;background:#fff;cursor:pointer}
 #ols-inbox .ols-note{margin:0 0 12px;padding:8px 12px;border-radius:4px;background:#ebf3fc;color:#0f548c;font:400 13px var(--ols-font)}
+#ols-inbox .ols-row-thumb{flex:none;width:96px;height:54px;align-self:center;border-radius:4px;object-fit:cover;background:#eee}

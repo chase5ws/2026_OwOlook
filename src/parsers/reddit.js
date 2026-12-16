@@ -29,7 +29,7 @@
         .map((i) => i.getAttribute("src"));
       const thumb = p.getAttribute("content-href");
       if (!imgs.length && thumb && /\.(jpe?g|png|gif|webp)(\?|$)/i.test(thumb) && /^https:/.test(thumb)) imgs.push(thumb);
-      add(href, [sub, author && "u/" + author].filter(Boolean).join(" · "), clean(p.getAttribute("post-title")), lines, clean(p.getAttribute("created-timestamp")).slice(0, 10), [...new Set(imgs)].slice(0, 4));
+      add(href, [sub, author && "u/" + author].filter(Boolean).join(" · "), clean(p.getAttribute("post-title")), lines, when(p.getAttribute("created-timestamp")), [...new Set(imgs)].slice(0, 4));
     }
     for (const t of root.querySelectorAll("div.thing.link")) {
       if (!visible(t)) continue;
@@ -45,6 +45,15 @@
     }
     return out;
   };
+
+  function when(ts) {
+    const d = new Date(clean(ts));
+    if (isNaN(d)) return "";
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    if (d.toDateString() === now.toDateString()) return pad(d.getHours()) + ":" + pad(d.getMinutes());
+    return (d.getFullYear() === now.getFullYear() ? "" : d.getFullYear() + "/") + (d.getMonth() + 1) + "/" + d.getDate();
+  }
 
   function thread(root, base) {
     const out = [];

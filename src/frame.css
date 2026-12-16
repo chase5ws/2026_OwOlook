@@ -12,11 +12,6 @@ html.ols-on .ols-native-btn{height:28px;padding:0 12px;border:1px solid rgba(255
 html.ols-on .ols-native-btn:hover{background:rgba(255,255,255,.15)}
 html.ols-on .ols-search-input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--ols-text);font:400 14px var(--ols-font)}
 html.ols-on #ols-rail{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;top:var(--ols-header-h);left:0;bottom:0;width:var(--ols-rail-w);padding-top:12px;background:var(--ols-bg);z-index:2147482999;box-sizing:border-box;}
-html.ols-on .ols-rail-btn{width:20px;height:18px;margin:7px 0;border:2px solid #616161;border-radius:3px;box-sizing:border-box;}
-html.ols-on .ols-rail-btn.active{border-color:var(--ols-blue);box-shadow:-14px 0 0 -9px var(--ols-blue);}
-html.ols-on .ols-rail-cal{border-top-width:5px;}
-html.ols-on .ols-rail-people{border-radius:50%;}
-html.ols-on .ols-rail-todo{border-radius:50%;border-style:dotted;}
 html.ols-on #ols-folders{display:block;position:fixed;top:var(--ols-header-h);left:var(--ols-rail-w);bottom:0;width:var(--ols-folders-w);padding:12px 8px;background:var(--ols-bg);font:400 14px var(--ols-font);color:var(--ols-text);overflow-y:auto;z-index:2147482999;box-sizing:border-box;}
 html.ols-on .ols-folder-group{padding:6px 8px;font-weight:600;}
 html.ols-on .ols-folder{display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 8px 0 24px;border:0;border-radius:4px;background:transparent;color:var(--ols-text);font:400 14px var(--ols-font);text-align:left;cursor:pointer;}
@@ -24,10 +19,6 @@ html.ols-on .ols-folder:hover{background:#e6e6e6;}
 html.ols-on .ols-folder.active{background:#d6d6d6;font-weight:600;}
 html.ols-on .ols-folder.ols-sub{padding-left:44px;height:28px;font-size:13px;}
 html.ols-on .ols-folder.ols-sub .ols-folder-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-html.ols-on .ols-folder-icon{width:14px;height:11px;border:1.5px solid #616161;border-radius:2px;box-sizing:border-box;flex:none;}
-html.ols-on .ols-fi-inbox{border-top-color:transparent;}
-html.ols-on .ols-fi-flag{border-radius:0 2px 2px 0;border-left-width:3px;}
-html.ols-on .ols-fi-trash{border-top-width:3px;}
 html.ols-on .ols-folder-name{flex:1;}
 html.ols-on .ols-folder-count{color:var(--ols-blue);font-weight:600;}
 html.ols-on .ols-folder-refresh{display:grid;place-items:center;width:22px;height:22px;border-radius:4px;color:var(--ols-sub);font-size:15px;opacity:1;}
@@ -74,10 +65,6 @@ html.ols-on #ols-menu.open{display:block}
 html.ols-on .ols-menu-item{display:block;width:100%;height:32px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:var(--ols-text);font:400 14px var(--ols-font);text-align:left;cursor:pointer}
 html.ols-on .ols-menu-item:hover{background:#f0f0f0}
 html.ols-on .ols-native-btn{display:none}
-html.ols-on .ols-rail-mail{border-color:#0f6cbd}
-html.ols-on .ols-rail-cal{border-color:#1a7fd8;border-top-color:#1a7fd8}
-html.ols-on .ols-rail-people{border-color:#5c6bc0}
-html.ols-on .ols-rail-todo{border-color:#2a7ad6}
 #ols-ribbon{display:none}
 html.ols-on.ols-inbox #ols-ribbon,html.ols-on.ols-boss #ols-ribbon,html.ols-on.ols-show-saved #ols-ribbon{display:block;position:fixed;top:var(--ols-header-h);left:var(--ols-rail-w);right:0;height:var(--ols-ribbon-h);background:var(--ols-bg);z-index:2147482999;box-sizing:border-box;padding:0 8px 0 8px}
 html.ols-on .ols-tabs{display:flex;gap:4px;height:36px;align-items:flex-end}
@@ -100,3 +87,19 @@ html.ols-on .ols-full-btn::after{content:"";position:absolute;left:7px;top:13px;
 html.ols-on .ols-full-btn:hover::after{background:#3382c7}
 html.ols-on .ols-full-btn span{position:absolute;left:13px;top:7px;width:6px;height:18px;background:var(--ols-blue)}
 html.ols-on .ols-full-btn:hover span{background:#3382c7}
+html.ols-on .ols-rail-btn,html.ols-on .ols-folder-icon{border:0 !important;border-radius:0 !important;box-shadow:none;background:#424242;-webkit-mask:var(--ols-ic) center/contain no-repeat;mask:var(--ols-ic) center/contain no-repeat}
+html.ols-on .ols-rail-btn{width:22px;height:22px;margin:8px 0}
+html.ols-on .ols-rail-btn.active{background:var(--ols-blue);box-shadow:none}
+html.ols-on .ols-folder-icon{width:16px;height:16px}
+html.ols-on .ols-rail-mail{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='2.5' y='4.5' width='15' height='11' rx='1.5'/%3E%3Cpath d='M3 5.5l7 5 7-5'/%3E%3C/svg%3E")}
+html.ols-on .ols-rail-cal{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='2.5' y='3.5' width='15' height='13' rx='1.5'/%3E%3Cpath d='M2.5 7.5h15M6.5 2v3M13.5 2v3M6 11h2M9 11h2M12 11h2M6 13.5h2M9 13.5h2'/%3E%3C/svg%3E")}
+html.ols-on .ols-rail-people{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='7.5' cy='7' r='2.8'/%3E%3Cpath d='M2.5 16c.4-3 2.4-4.6 5-4.6s4.6 1.6 5 4.6'/%3E%3Ccircle cx='14' cy='7.5' r='2.2'/%3E%3Cpath d='M13.5 11.6c2.2 0 3.6 1.4 4 3.9'/%3E%3C/svg%3E")}
+html.ols-on .ols-rail-todo{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='M6.5 10.2l2.4 2.4 4.6-4.8'/%3E%3C/svg%3E")}
+html.ols-on .ols-fi-inbox{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 11.5V5a1.5 1.5 0 011.5-1.5h11A1.5 1.5 0 0117 5v6.5M3 11.5V15a1.5 1.5 0 001.5 1.5h11A1.5 1.5 0 0017 15v-3.5M3 11.5h4l1 2h4l1-2h4'/%3E%3C/svg%3E")}
+html.ols-on .ols-fi-folder{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2.5 6V14.5A1.5 1.5 0 004 16h12a1.5 1.5 0 001.5-1.5V7.5A1.5 1.5 0 0016 6H9.5L8 4H4A1.5 1.5 0 002.5 5.5z'/%3E%3C/svg%3E")}
+html.ols-on .ols-fi-flag{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4.5 17.5V3.5h10l-2.5 4 2.5 4h-10'/%3E%3C/svg%3E")}
+html.ols-on .ols-fi-trash{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.5 5.5h13M8 5.5V3.5h4v2M5 5.5l.8 11h8.4l.8-11M8.5 8.5v5M11.5 8.5v5'/%3E%3C/svg%3E")}
+html.ols-on .ols-fi-archive{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='2.5' y='3.5' width='15' height='4' rx='1'/%3E%3Cpath d='M3.5 7.5v8a1 1 0 001 1h11a1 1 0 001-1v-8M8 10.5h4'/%3E%3C/svg%3E")}
+html.ols-on .ols-fi-draft{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12.5 3.5l4 4-9 9h-4v-4z'/%3E%3Cpath d='M10.5 5.5l4 4'/%3E%3C/svg%3E")}
+html.ols-on .ols-fi-sent{--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2.5 3.5l15 6.5-15 6.5 2.5-6.5z'/%3E%3Cpath d='M5 10h6'/%3E%3C/svg%3E")}
+html.ols-on .ols-folder-icon:not([class*="ols-fi-"]){--ols-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2.5 6V14.5A1.5 1.5 0 004 16h12a1.5 1.5 0 001.5-1.5V7.5A1.5 1.5 0 0016 6H9.5L8 4H4A1.5 1.5 0 002.5 5.5z'/%3E%3C/svg%3E")}

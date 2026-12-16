@@ -141,6 +141,7 @@
 
     let moreComments = null;
     let commentTimer = 0;
+    let commentsShown = false;
 
     function commentsBox(it, loader, delay) {
       const body = el("div", { class: "ols-cbox-body", text: t("載入留言中…") });
@@ -151,6 +152,7 @@
           const list = await (loader || (() => window.OfficeComments.load(it.href)))();
           if (selected !== key) return;
           body.replaceChildren();
+          commentsShown = list.length > 0;
           if (!list.length) {
             body.textContent = t("沒有留言");
             return;
@@ -179,6 +181,7 @@
     function renderPane(it) {
       clearTimeout(commentTimer);
       moreComments = null;
+      commentsShown = false;
       const head = el("div", { class: "ols-read-head" }, [
         el("div", { class: "ols-avatar ols-avatar-lg", text: initial(it.from) }),
         el("div", { class: "ols-read-meta" }, [
@@ -250,7 +253,7 @@
         }
         parts.push(imgs);
       }
-      if (opts.thread && it.href && /^https:\/\//.test(it.href) && /\/status\/\d+|\/post\/[\w-]+/.test(it.href) && !window.OfficeComments?.supports(it.href) && it.href.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0]) {
+      if (opts.thread && it.href && /^https:\/\//.test(it.href) && /\/status\/\d+|\/post\/[\w-]+|\/posts\/|\/permalink|story_fbid|\/videos\//.test(it.href) && !window.OfficeComments?.supports(it.href) && it.href.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0]) {
         const btn = el("button", { class: "ols-open ols-comments", text: t("查看留言") });
         btn.addEventListener("click", () => btn.replaceWith(commentsBox(it, () => opts.thread(it), 0)));
         parts.push(btn);
@@ -412,6 +415,11 @@
         lastWheel = now;
         const atTop = pane.scrollTop <= 0;
         const atBottom = pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 2;
+        if (commentsShown) {
+          if (e.deltaY > 0 && moreComments && atBottom) moreComments();
+          acc = 0;
+          return;
+        }
         if (e.deltaY > 0 && moreComments) {
           if (atBottom) moreComments();
           acc = 0;

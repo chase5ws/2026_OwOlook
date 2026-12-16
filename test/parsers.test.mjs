@@ -212,3 +212,13 @@ test("reddit: thread page shows the post then its comments", () => {
   assert.equal(items[2].from, "\u21b3 u/bob");
 });
 
+
+test("facebook: comments are read from comment articles, deduped, post body skipped", () => {
+  const items = P.facebookComments(load("facebook-comments"), "https://www.facebook.com/groups/1/permalink/2/");
+  shape(items);
+  assert.equal(items.length, 2);
+  assert.equal(items[0].from, "游景翔");
+  assert.equal(items[0].subject, "這個價格很合理");
+  assert.equal(items[0].time, "21分鐘");
+  assert.equal(items[1].from, "李預");
+});

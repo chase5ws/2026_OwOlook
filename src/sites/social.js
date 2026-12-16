@@ -338,11 +338,14 @@
   let threadAt = 0;
   const pathOf = (h) => {
     try {
-      return new URL(h, location.href).pathname;
+      const u = new URL(h, location.href);
+      const keep = ["story_fbid", "id", "fbid", "v"].filter((k) => u.searchParams.has(k));
+      return u.pathname + (keep.length ? "?" + keep.map((k) => k + "=" + u.searchParams.get(k)).join("&") : "");
     } catch {
       return "";
     }
   };
+  const threadParse = () => (known === "Facebook" ? window.OfficeParsers.facebookComments : parse);
   const waitFor = (fn, ms, step) =>
     new Promise((res) => {
       const t0 = performance.now();
@@ -379,13 +382,13 @@
     listUrl = location.href;
     window.OfficeSkin.hold(true);
     a.click();
-    const ok = await waitFor(() => pathOf(location.href) === want && parse(document, location.href).length > 0, 7000, 400);
+    const ok = await waitFor(() => pathOf(location.href) === want && threadParse()(document, location.href).length > 0, 8000, 400);
     if (!ok) {
       await leaveThread();
       throw new Error("timeout");
     }
     await waitFor(() => false, 1500, 500);
-    const items = parse(document, location.href).filter((x) => x.key !== it.key);
+    const items = threadParse()(document, location.href).filter((x) => x.key !== it.key);
     return items.map((x) => ({ author: x.from, body: x.body, depth: 0, timeText: x.time }));
   }
 

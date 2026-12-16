@@ -100,4 +100,28 @@
     }
     return out;
   };
+
+  const CMT = /(的留言|^Comment by |^Reply by |的回覆)/;
+  const DATE = /^\d{4}\s*年|^\d{1,2}\/\d{1,2}|^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)/;
+  const REL = /^(\d+\s?(秒|分鐘?|小時|天|週|周|個月|年|s|m|h|d|w)|剛剛|昨天|Just now|Yesterday|大約.*前|about .*ago)$/i;
+
+  P.facebookComments = (root) => {
+    const out = [];
+    const seen = new Set();
+    for (const c of root.querySelectorAll('[role="article"][aria-label]')) {
+      const label = c.getAttribute("aria-label") || "";
+      if (!CMT.test(label) || !visible(c)) continue;
+      const lines = textLines(c);
+      if (!lines.length) continue;
+      const from = person(lines[0]);
+      const body = lines.slice(1).filter((l) => l !== "\u00b7" && !DATE.test(l) && !REL.test(l) && !NOISE.test(l) && l !== from);
+      if (!body.length) continue;
+      const key = from + " " + body.join(" ").slice(0, 60);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const rel = lines.find((l) => REL.test(l)) || "";
+      out.push(item({ key, href: "", from, lines: body, time: rel }));
+    }
+    return out;
+  };
 })();

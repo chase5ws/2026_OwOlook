@@ -1,6 +1,7 @@
 (() => {
   const ROOT = document.documentElement;
-  const FAKE_TITLE = "收件匣 - 郵件";
+  const FAKE_TITLE = window.OfficeI18n.t("收件匣 - 郵件");
+  const t = window.OfficeI18n.t;
   const FAVICON =
     "data:image/svg+xml," +
     encodeURIComponent(
@@ -30,25 +31,25 @@
       el("div", { class: "ols-app", text: "OwOlook" }),
       el("div", { class: "ols-search" }, [
         el("span", { class: "ols-search-icon" }),
-        el("input", { class: "ols-search-input", type: "search", placeholder: "搜尋收件匣", "aria-label": "搜尋收件匣", autocomplete: "off" })
+        el("input", { class: "ols-search-input", type: "search", placeholder: t("搜尋收件匣"), "aria-label": t("搜尋收件匣"), autocomplete: "off" })
       ]),
       el("div", { class: "ols-header-right" }, [
-        el("button", { class: "ols-more-btn", title: "設定與更多", text: "\u22ef", onclick: (e) => {
+        el("button", { class: "ols-more-btn", title: t("設定與更多"), text: "\u22ef", onclick: (e) => {
           e.stopPropagation();
           document.getElementById("ols-menu")?.classList.toggle("open");
         } }),
         el("span", { class: "ols-avatar-me", "aria-hidden": "true" }),
         el("div", { id: "ols-menu" }, [
-          el("button", { class: "ols-menu-item", text: "顯示原網頁", title: "Alt+Shift+M 可再打開", onclick: () => chrome.storage.local.set({ enabled: false }) })
+          el("button", { class: "ols-menu-item", text: t("顯示原網頁"), title: t("Alt+Shift+M 可再打開"), onclick: () => chrome.storage.local.set({ enabled: false }) })
         ])
       ])
     ]);
     const ribbon = el("div", { id: "ols-ribbon" }, [
-      el("div", { class: "ols-tabs" }, ["檔案", "首頁", "檢視", "說明"].map((t) => el("span", { class: "ols-tab" + (t === "首頁" ? " active" : ""), text: t }))),
+      el("div", { class: "ols-tabs" }, ["檔案", "首頁", "檢視", "說明"].map((w) => el("span", { class: "ols-tab" + (w === "首頁" ? " active" : ""), text: t(w) }))),
       el("div", { class: "ols-toolbar" }, [
-        el("button", { class: "ols-tb-new", text: "新郵件", onclick: () => state.site?.onNew?.() }),
-        el("button", { class: "ols-tb", text: "刪除", title: "從清單移除所選項目（只在這個畫面）", onclick: () => document.dispatchEvent(new CustomEvent("ols-delete")) }),
-        el("button", { class: "ols-tb", text: "全部標記為已讀", onclick: () => document.dispatchEvent(new CustomEvent("ols-markread")) })
+        el("button", { class: "ols-tb-new", text: t("新郵件"), onclick: () => state.site?.onNew?.() }),
+        el("button", { class: "ols-tb", text: t("刪除"), title: t("從清單移除所選項目（只在這個畫面）"), onclick: () => document.dispatchEvent(new CustomEvent("ols-delete")) }),
+        el("button", { class: "ols-tb", text: t("全部標記為已讀"), onclick: () => document.dispatchEvent(new CustomEvent("ols-markread")) })
       ])
     ]);
     const rail = el("div", { id: "ols-rail" }, [
@@ -58,10 +59,10 @@
       el("span", { class: "ols-rail-btn ols-rail-todo" })
     ]);
     const folders = el("nav", { id: "ols-folders" }, [
-      el("button", { class: "ols-new", text: "新增郵件", onclick: () => state.site?.onNew?.() }),
-      el("div", { class: "ols-folder-group", text: "我的最愛" }),
+      el("button", { class: "ols-new", text: t("新增郵件"), onclick: () => state.site?.onNew?.() }),
+      el("div", { class: "ols-folder-group", text: t("我的最愛") }),
       el("div", { id: "ols-folder-list" }),
-      el("div", { class: "ols-folder-group ols-folder-group-sp", text: "偽裝畫面" }),
+      el("div", { class: "ols-folder-group ols-folder-group-sp", text: t("偽裝畫面") }),
       el("div", { id: "ols-disguise-list" }, window.OfficeDisguise ? window.OfficeDisguise.buttons(el) : [])
     ]);
     const q = header.querySelector(".ols-search-input");
@@ -82,12 +83,12 @@
       ...items.map((f) =>
         el("button", { class: "ols-folder" + (f.sub ? " ols-sub" : "") + (f.active ? " active" : ""), title: f.sub ? f.name : "", onclick: f.onclick }, [
           el("span", { class: "ols-folder-icon ols-fi-" + (f.icon || "folder") }),
-          el("span", { class: "ols-folder-name", text: f.name }),
+          el("span", { class: "ols-folder-name", text: t(f.name) }),
           f.active && f.onrefresh
             ? el("span", {
                 class: "ols-folder-refresh",
                 role: "button",
-                title: "重新整理",
+                title: t("重新整理"),
                 text: "\u21bb",
                 onclick: (ev) => {
                   ev.stopPropagation();

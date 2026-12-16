@@ -1,7 +1,6 @@
 const TEXT = {
   en: {
     skin: "OwOlook style",
-    dim: "Fade images",
     hint: "Alt+Shift+M toggles the skin; Esc is the boss key.",
     author: "Author",
     saved: "Saved",
@@ -10,7 +9,6 @@ const TEXT = {
   },
   zh: {
     skin: "OwOlook 外觀",
-    dim: "圖片淡化",
     hint: "快捷鍵 Alt+Shift+M 可以一鍵開關；Esc 是老闆鍵。",
     author: "作者",
     saved: "收藏",
@@ -26,14 +24,13 @@ const SITES = [
   { label: "YouTube", url: "https://www.youtube.com/" },
   { label: "X", url: "https://x.com/" },
   { label: "Reddit", url: "https://www.reddit.com/" },
-  { label: "巴哈", en: "Bahamut", url: "https://www.gamer.com.tw/" },
-  { label: "104", url: "https://www.104.com.tw/" },
-  { label: "104 診療室", en: "104 Clinic", url: "https://resume-clinic.104.com.tw/" },
-  { label: "蝦皮", en: "Shopee", url: "https://shopee.tw/" }
+  { zh: true, label: "巴哈", en: "Bahamut", url: "https://www.gamer.com.tw/" },
+  { zh: true, label: "104", url: "https://www.104.com.tw/" },
+  { zh: true, label: "104 診療室", en: "104 Clinic", url: "https://resume-clinic.104.com.tw/" },
+  { zh: true, label: "蝦皮", en: "Shopee", url: "https://shopee.tw/" }
 ];
 
 const skin = document.getElementById("skin");
-const dim = document.getElementById("dim");
 const sites = document.getElementById("sites");
 const langButtons = document.querySelectorAll("button[data-lang]");
 const flip = (b, on) => b.setAttribute("aria-checked", String(on));
@@ -96,17 +93,15 @@ function render(lang) {
   const t = TEXT[lang];
   document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
   document.getElementById("t-skin").textContent = t.skin;
-  document.getElementById("t-dim").textContent = t.dim;
   document.getElementById("t-hint").textContent = t.hint;
   document.getElementById("t-author").textContent = t.author;
   langButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  sites.replaceChildren(...SITES.map((x) => link(x, lang)));
+  sites.replaceChildren(...SITES.filter((x) => !x.zh || lang === "zh").map((x) => link(x, lang)));
 }
 
-chrome.storage.local.get(["enabled", "dimImages", "lang", "saved"], ({ enabled = true, dimImages = false, lang = navigator.language.startsWith("zh") ? "zh" : "en", saved = [] }) => {
+chrome.storage.local.get(["enabled", "lang", "saved"], ({ enabled = true, lang = navigator.language.startsWith("zh") ? "zh" : "en", saved = [] }) => {
   savedList = Array.isArray(saved) ? saved.slice().sort((a, b) => (b.at || 0) - (a.at || 0)) : [];
   flip(skin, enabled);
-  flip(dim, dimImages);
   render(lang === "zh" ? "zh" : "en");
 });
 
@@ -114,12 +109,6 @@ skin.addEventListener("click", async () => {
   const next = skin.getAttribute("aria-checked") !== "true";
   await chrome.storage.local.set({ enabled: next });
   flip(skin, next);
-});
-
-dim.addEventListener("click", async () => {
-  const next = dim.getAttribute("aria-checked") !== "true";
-  await chrome.storage.local.set({ dimImages: next });
-  flip(dim, next);
 });
 
 langButtons.forEach((b) =>

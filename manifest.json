@@ -42,6 +42,7 @@
       ],
       "js": [
         "src/boot.js",
+        "src/i18n.js",
         "src/disguise.js",
         "src/shell.js",
         "src/sites/104-clinic.js"
@@ -70,6 +71,7 @@
       ],
       "js": [
         "src/boot.js",
+        "src/i18n.js",
         "src/disguise.js",
         "src/shell.js",
         "src/parsers/common.js",

@@ -17,7 +17,7 @@
   .sw:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 2px; }
   p { margin: 4px 16px 12px; font-size: 12px; color: #616161; }
   footer { padding: 12px 16px 14px; border-top: 1px solid #e1dfdd; }
-  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .links { min-height: 154px; align-content: start; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   footer a { display: block; padding: 6px 4px; border: 1px solid #e1dfdd; border-radius: 4px; text-align: center; font-size: 13px; color: #0f6cbd; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   footer a.plain { color: #616161; border-style: dashed; }
   footer a:hover { background: #ebf3fc; border-color: #0f6cbd; }
@@ -46,7 +46,6 @@
     </div>
   </header>
   <div class="row"><span id="t-skin">OwOlook style</span><button id="skin" class="sw" role="switch" aria-checked="true" aria-labelledby="t-skin"></button></div>
-  <div class="row"><span id="t-dim">Fade images</span><button id="dim" class="sw" role="switch" aria-checked="true" aria-labelledby="t-dim"></button></div>
   <p id="t-hint"></p>
   <section id="saved"></section>
   <footer><span id="sites" class="links"></span></footer>

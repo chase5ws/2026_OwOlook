@@ -1,5 +1,6 @@
 (() => {
   const { el } = window.OfficeSkin;
+  const t = window.OfficeI18n.t;
 
   const FAKE = [
     ["王經理", "Q4 預算檢討", "各部門請於週五前回覆預算調整建議。", "09:12", "附件是第四季預算表，請各部門確認金額後回覆，若有調整請附上說明。\n\n謝謝。"],
@@ -8,6 +9,15 @@
     ["資訊室", "系統維護通知", "本週六 22:00 至 24:00 進行例行維護。", "週一", "維護期間內部系統將暫停服務，請提前儲存工作。"],
     ["財務部", "差旅費用報支提醒", "11 月份差旅單據請於 12/20 前送件。", "12/10", "請依公司規定檢附發票與行程說明，逾期將併入下月處理。"],
     ["採購組", "辦公用品叫貨", "新一輪叫貨清單，請確認需求數量。", "12/09", "附上叫貨清單，需要補充的品項請直接回覆。"]
+  ].map(([from, subject, preview, time, body], i) => ({ key: "fake-" + i, href: "", from, subject, preview, body, time, images: [] }));
+
+  const FAKE_EN = [
+    ["Manager Wang", "Q4 budget review", "Please reply with budget adjustments by Friday.", "09:12", "Attached is the Q4 budget sheet. Please confirm the amounts and reply, with notes for any change.\n\nThanks."],
+    ["Admin", "Weekly meeting notes (12/14)", "Notes are uploaded. Please check the action items.", "Yesterday", "This week's notes:\n1. Project schedule unchanged\n2. Test report due before next Wednesday\n3. New hire training on next Thursday"],
+    ["HR team", "Annual health check sign-up", "Please sign up online before the end of the month.", "Mon", "Annual health check sign-up is open. Please register online before the end of the month."],
+    ["IT desk", "System maintenance notice", "Routine maintenance Saturday 22:00 to 24:00.", "Mon", "Internal systems will be unavailable during maintenance. Please save your work beforehand."],
+    ["Finance", "Travel expense reminder", "Submit November receipts by 12/20.", "12/10", "Please attach receipts and trip notes per policy. Late items move to next month."],
+    ["Procurement", "Office supplies order", "New order list. Please confirm quantities.", "12/09", "The order list is attached. Reply with any items to add."]
   ].map(([from, subject, preview, time, body], i) => ({ key: "fake-" + i, href: "", from, subject, preview, body, time, images: [] }));
 
   const initial = (s) => (s || "?").replace(/^[@\s]+/, "").slice(0, 1).toUpperCase() || "?";
@@ -91,7 +101,7 @@
     const pane = el("div", { class: "ols-reading" });
     const root = el("div", { class: "ols-view " + cls }, [
       el("div", { class: "ols-list-col" }, [
-        el("div", { class: "ols-list-head" }, [el("span", { class: "ols-chk" }), el("span", { class: "ols-list-title", text: opts.title || "焦點" }), count]),
+        el("div", { class: "ols-list-head" }, [el("span", { class: "ols-chk" }), el("span", { class: "ols-list-title", text: opts.title || t("焦點") }), count]),
         list
       ]),
       pane
@@ -100,7 +110,7 @@
     let syncing = false;
 
     function showEmpty() {
-      const text = syncing && !rows.size ? "正在同步收件匣…" : opts.empty && !rows.size ? opts.empty : "選取要讀取的項目";
+      const text = syncing && !rows.size ? t("正在同步收件匣…") : opts.empty && !rows.size ? opts.empty : t("選取要讀取的項目");
       const cur = pane.firstChild;
       if (cur && pane.childNodes.length === 1 && cur.className === "ols-empty" && cur.textContent === text) return;
       pane.replaceChildren(el("div", { class: "ols-empty", text }));
@@ -116,18 +126,18 @@
       const head = el("div", { class: "ols-read-head" }, [
         el("div", { class: "ols-avatar ols-avatar-lg", text: initial(it.from) }),
         el("div", { class: "ols-read-meta" }, [
-          el("div", { class: "ols-read-from", text: it.from || "(未知寄件者)" }),
+          el("div", { class: "ols-read-from", text: it.from || t("(未知寄件者)") }),
           el("div", { class: "ols-read-time", text: it.time })
         ])
       ]);
       const body = el("div", { class: "ols-read-body" });
       for (const line of it.body.split("\n")) body.append(el("p", { text: line }));
-      const top = [el("h1", { class: "ols-read-subject", text: it.subject || "(無主旨)" })];
+      const top = [el("h1", { class: "ols-read-subject", text: it.subject || t("(無主旨)") })];
       if (it.href && /^https:\/\//.test(it.href)) {
         const on = saved.has(it.key);
         const star = el("button", {
           class: "ols-star" + (on ? " on" : ""),
-          title: on ? "取消收藏" : "收藏",
+          title: on ? t("取消收藏") : t("收藏"),
           "aria-pressed": String(on),
           text: on ? "\u2605" : "\u2606",
           onclick: () => {
@@ -135,7 +145,7 @@
             const now = saved.has(it.key);
             star.classList.toggle("on", now);
             star.textContent = now ? "\u2605" : "\u2606";
-            star.title = now ? "取消收藏" : "收藏";
+            star.title = now ? t("取消收藏") : t("收藏");
             star.setAttribute("aria-pressed", String(now));
           }
         });
@@ -154,7 +164,7 @@
           imgs.append(im);
         }
         if (player) {
-          imgs.setAttribute("title", "點一下播放");
+          imgs.setAttribute("title", t("點一下播放"));
           imgs.append(el("span", { class: "ols-play-btn" }));
           imgs.addEventListener("click", () => {
             const frame = el("iframe", {
@@ -170,7 +180,7 @@
         parts.push(imgs);
       }
       if (it.href && /^https:\/\//.test(it.href)) {
-        parts.push(el("button", { class: "ols-open", text: "在新分頁開啟", onclick: () => window.open(it.href, "_blank", "noopener") }));
+        parts.push(el("button", { class: "ols-open", text: t("在新分頁開啟"), onclick: () => window.open(it.href, "_blank", "noopener") }));
       }
       pane.replaceChildren(...parts);
       pane.scrollTop = 0;
@@ -194,9 +204,9 @@
       for (const ch of it.from || "?") h = (h * 31 + ch.charCodeAt(0)) % 360;
       av.style.background = `hsl(${h} 65% 85%)`;
       av.style.color = `hsl(${h} 45% 28%)`;
-      node.querySelector(".ols-from").textContent = it.from || "(未知寄件者)";
+      node.querySelector(".ols-from").textContent = it.from || t("(未知寄件者)");
       node.querySelector(".ols-time").textContent = it.time;
-      node.querySelector(".ols-subject-text").textContent = it.subject || "(無主旨)";
+      node.querySelector(".ols-subject-text").textContent = it.subject || t("(無主旨)");
       node.querySelector(".ols-clip").style.display = it.images.length ? "inline-block" : "none";
       node.querySelector(".ols-preview").textContent = it.preview;
     }
@@ -385,7 +395,7 @@
       const boss = document.documentElement.classList.contains("ols-boss");
       if (boss && !fake) {
         fake = view("ols-fake", { open: opts.open });
-        fake.update(FAKE);
+        fake.update(window.OfficeI18n.lang === "en" ? FAKE_EN : FAKE);
         root.append(fake.root);
       } else if (!boss && fake) {
         fake.root.remove();
@@ -394,7 +404,7 @@
     };
     new MutationObserver(syncFake).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     syncFake();
-    const keep = view("ols-saved", { title: "收藏", empty: "還沒有收藏。讀信時按右上角的 \u2606 就會收進這裡。" });
+    const keep = view("ols-saved", { title: t("收藏"), empty: t("還沒有收藏。讀信時按右上角的 \u2606 就會收進這裡。") });
     const refreshSaved = () => {
       keep.replace(savedItems());
       if (opts.onSaved) opts.onSaved(saved.size);

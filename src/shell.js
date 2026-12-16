@@ -21,19 +21,34 @@
   }
 
   function buildShell() {
-    const ids = ["ols-header", "ols-rail", "ols-folders"];
+    const ids = ["ols-header", "ols-ribbon", "ols-rail", "ols-folders"];
     const have = ids.filter((id) => document.getElementById(id)).length;
-    if (have === 3) return;
+    if (have === 4) return;
     for (const id of ids) document.getElementById(id)?.remove();
     const header = el("div", { id: "ols-header" }, [
       el("div", { class: "ols-waffle", "aria-hidden": "true" }, [el("span"), el("span"), el("span")]),
-      el("div", { class: "ols-app", text: "郵件" }),
+      el("div", { class: "ols-app", text: "Outlook" }),
       el("div", { class: "ols-search" }, [
         el("span", { class: "ols-search-icon" }),
         el("input", { class: "ols-search-input", type: "search", placeholder: "搜尋收件匣", "aria-label": "搜尋收件匣", autocomplete: "off" })
       ]),
       el("div", { class: "ols-header-right" }, [
-        el("button", { class: "ols-native-btn", title: "關閉 Outlook 外觀（Alt+Shift+M 可再打開）", text: "顯示原網頁", onclick: () => chrome.storage.local.set({ enabled: false }) })
+        el("button", { class: "ols-more-btn", title: "設定與更多", text: "\u22ef", onclick: (e) => {
+          e.stopPropagation();
+          document.getElementById("ols-menu")?.classList.toggle("open");
+        } }),
+        el("span", { class: "ols-avatar-me", "aria-hidden": "true" }),
+        el("div", { id: "ols-menu" }, [
+          el("button", { class: "ols-menu-item", text: "顯示原網頁", title: "Alt+Shift+M 可再打開", onclick: () => chrome.storage.local.set({ enabled: false }) })
+        ])
+      ])
+    ]);
+    const ribbon = el("div", { id: "ols-ribbon" }, [
+      el("div", { class: "ols-tabs" }, ["檔案", "首頁", "檢視", "說明"].map((t) => el("span", { class: "ols-tab" + (t === "首頁" ? " active" : ""), text: t }))),
+      el("div", { class: "ols-toolbar" }, [
+        el("button", { class: "ols-tb-new", text: "新郵件", onclick: () => state.site?.onNew?.() }),
+        el("button", { class: "ols-tb", text: "刪除", title: "從清單移除所選項目（只在這個畫面）", onclick: () => document.dispatchEvent(new CustomEvent("ols-delete")) }),
+        el("button", { class: "ols-tb", text: "全部標記為已讀", onclick: () => document.dispatchEvent(new CustomEvent("ols-markread")) })
       ])
     ]);
     const rail = el("div", { id: "ols-rail" }, [
@@ -52,8 +67,10 @@
     const q = header.querySelector(".ols-search-input");
     q.addEventListener("input", () => document.dispatchEvent(new CustomEvent("ols-search", { detail: q.value })));
     q.addEventListener("keydown", (e) => e.stopPropagation());
-    document.body.prepend(header, rail, folders);
+    document.body.prepend(header, ribbon, rail, folders);
   }
+
+  document.addEventListener("click", () => document.getElementById("ols-menu")?.classList.remove("open"));
 
   function setFolders(items) {
     const list = document.getElementById("ols-folder-list");
@@ -90,6 +107,16 @@
       state.realTitle = document.title;
       document.title = FAKE_TITLE;
     }
+  }
+
+  let titleWatch = null;
+  function watchTitle() {
+    const t = document.querySelector("head > title");
+    if (!t || titleWatch?.node === t) return;
+    titleWatch?.mo.disconnect();
+    const mo = new MutationObserver(() => state.on && keepTitle());
+    mo.observe(t, { childList: true, characterData: true, subtree: true });
+    titleWatch = { node: t, mo };
   }
 
   function swapIcon(on) {
@@ -138,6 +165,7 @@
     if (state.on) {
       if (state.site?.frame !== false) buildShell();
       keepTitle();
+      watchTitle();
       swapIcon(true);
       state.site?.refresh?.();
     } else {

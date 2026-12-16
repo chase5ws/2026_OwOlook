@@ -88,7 +88,7 @@
     "104": under("/jobs/search"),
     X: () => ["/", "/home", "/explore"].includes(location.pathname) || (/^\/[^/]+\/?$/.test(location.pathname) && !under("/i/")()),
     Reddit: () => home() || /^\/r\/[^/]+\/?(hot|new|top|best|rising)?\/?$/.test(location.pathname) || under("/r/popular")() || under("/r/all")(),
-    "蝦皮": () => home() || under("/search")() || /^\/[^/]+-cat\./.test(location.pathname),
+    "蝦皮": () => under("/search")() || /^\/[^/]+-cat\./.test(location.pathname),
     "巴哈姆特": () => (host === "forum.gamer.com.tw" ? location.pathname.startsWith("/B.php") : home())
   };
   const isList = LIST[known];
@@ -332,7 +332,8 @@
   const parse = window.OfficeParsers?.[PARSER[known]];
   const PENDING_MS = 2500;
   const SYNC_MS = 8000;
-  const NATIVE = new Set(["X", "Reddit", "104"]);
+  const NATIVE = new Set(["X", "Reddit", "104", "蝦皮", "巴哈姆特", "Threads", "Instagram", "YouTube", "Facebook"]);
+  const AUTH = /\/(login|accounts|challenge|checkpoint|verify|auth|signin|two_step|recover|i\/flow)/i;
   let mode = "pending";
   let pageUrl = location.href;
   let pendingSince = performance.now();
@@ -354,8 +355,9 @@
     mode = m;
     ROOT.classList.remove("ols-boot");
     ROOT.classList.toggle("ols-inbox", m === "inbox");
-    ROOT.classList.toggle("ols-native", m === "frame" && NATIVE.has(known));
-    if (m === "frame" && NATIVE.has(known)) restoreShifts();
+    const nat = m === "frame" && NATIVE.has(known);
+    ROOT.classList.toggle("ols-native", nat);
+    if (nat) restoreShifts();
     if (m === "inbox") restoreShifts();
     else schedule();
   }
@@ -374,6 +376,10 @@
       pendingSince = performance.now();
     }
     let items = [];
+    if (AUTH.test(location.pathname)) {
+      setMode("frame");
+      return;
+    }
     if (!document.fullscreenElement) {
       try {
         items = parse(document, location.href);

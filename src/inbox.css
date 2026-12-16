@@ -53,3 +53,8 @@ html.ols-on #ols-inbox img,html.ols-on #ols-inbox img:hover{filter:none!importan
 #ols-inbox .ols-star{flex:none;width:32px;height:32px;border:0;border-radius:4px;background:transparent;color:var(--ols-sub);font-size:20px;line-height:32px;cursor:pointer}
 #ols-inbox .ols-star:hover{background:#f0f0f0}
 #ols-inbox .ols-star.on{color:#c19c00}
+html.ols-on.ols-inbox #ols-inbox,html.ols-on.ols-boss #ols-inbox,html.ols-on.ols-show-saved #ols-inbox{top:calc(var(--ols-header-h) + var(--ols-ribbon-h))}
+#ols-inbox .ols-list-head{align-items:center;padding:10px 16px 8px 12px}
+#ols-inbox .ols-chk{flex:none;width:14px;height:14px;border:1.5px solid #616161;border-radius:3px;box-sizing:border-box}
+#ols-inbox .ols-list-title{font:600 14px var(--ols-font);color:var(--ols-blue);padding-bottom:3px;border-bottom:2px solid var(--ols-blue)}
+#ols-inbox .ols-row{padding:10px 12px}

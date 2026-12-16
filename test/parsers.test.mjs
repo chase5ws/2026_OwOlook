@@ -155,7 +155,12 @@ test("social manifest group loads boot first and inbox files", () => {
 test("x: tweets with /status/ links, deduped, status page skipped", () => {
   const items = P.x(load("x"), "https://x.com/home");
   shape(items);
-  assert.deepEqual(items.map((i) => i.key), ["https://x.com/demo/status/111"]);
+  assert.deepEqual(items.map((i) => i.key), ["https://x.com/demo/status/111", "https://x.com/newdemo/status/999"]);
+  const n = items[1];
+  assert.equal(n.from, "新版用戶");
+  assert.equal(n.time, "23 小時");
+  assert.equal(n.subject, "新版推文內容第一行");
+  assert.deepEqual(n.images, ["https://pbs.twimg.com/media/abc.jpg"]);
   const [a] = items;
   assert.equal(a.from, "範例用戶");
   assert.equal(a.time, "3小時");
@@ -198,4 +203,12 @@ test("shopee: product cards, query stripped, deduped", () => {
   assert.deepEqual(a.images, ["https://img.example.com/sp1.jpg"]);
   assert.equal(b.subject, "示範保溫杯 500ml");
   assert.equal(b.from, "$299");
+});
+
+test("bahamut: home page news links become rows", () => {
+  const items = P.bahamut(load("bahamut-home"), "https://www.gamer.com.tw/");
+  shape(items);
+  assert.deepEqual(items.map((i) => i.key), ["https://gnn.gamer.com.tw/detail.php?sn=316858", "https://gnn.gamer.com.tw/detail.php?sn=316843"]);
+  assert.equal(items[0].from, "巴哈 GNN · 手機");
+  assert.equal(items[0].subject, "《鬼滅之刃》手遊釋出宣傳影片");
 });

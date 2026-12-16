@@ -73,7 +73,7 @@
     const pane = el("div", { class: "ols-reading" });
     const root = el("div", { class: "ols-view " + cls }, [
       el("div", { class: "ols-list-col" }, [
-        el("div", { class: "ols-list-head" }, [el("span", { class: "ols-list-title", text: opts.title || "收件匣" }), count]),
+        el("div", { class: "ols-list-head" }, [el("span", { class: "ols-chk" }), el("span", { class: "ols-list-title", text: opts.title || "焦點" }), count]),
         list
       ]),
       pane
@@ -163,7 +163,12 @@
     }
 
     function fill(node, it) {
-      node.querySelector(".ols-avatar").textContent = initial(it.from);
+      const av = node.querySelector(".ols-avatar");
+      av.textContent = initial(it.from);
+      let h = 0;
+      for (const ch of it.from || "?") h = (h * 31 + ch.charCodeAt(0)) % 360;
+      av.style.background = `hsl(${h} 65% 85%)`;
+      av.style.color = `hsl(${h} 45% 28%)`;
       node.querySelector(".ols-from").textContent = it.from || "(未知寄件者)";
       node.querySelector(".ols-time").textContent = it.time;
       node.querySelector(".ols-subject-text").textContent = it.subject || "(無主旨)";
@@ -308,6 +313,25 @@
       showEmpty();
     }
 
+    if (cls === "ols-real") {
+      document.addEventListener("ols-markread", () => {
+        for (const [k, r] of rows) {
+          read.add(k);
+          r.node.classList.remove("unread");
+        }
+      });
+      document.addEventListener("ols-delete", () => {
+        const r = selected && rows.get(selected);
+        if (!r) return;
+        const next = r.node.nextElementSibling || r.node.previousElementSibling;
+        r.node.remove();
+        rows.delete(selected);
+        selected = null;
+        count.textContent = rows.size ? String(rows.size) : "";
+        if (next?.dataset.key) select(next.dataset.key);
+        else showEmpty();
+      });
+    }
     let query = "";
     function applyFilter() {
       const q = query.trim().toLowerCase();

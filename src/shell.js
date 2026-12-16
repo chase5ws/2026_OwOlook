@@ -27,7 +27,7 @@
     for (const id of ids) document.getElementById(id)?.remove();
     const header = el("div", { id: "ols-header" }, [
       el("div", { class: "ols-waffle", "aria-hidden": "true" }, [el("span"), el("span"), el("span")]),
-      el("div", { class: "ols-app", text: "Outlook" }),
+      el("div", { class: "ols-app", text: "OwOlook" }),
       el("div", { class: "ols-search" }, [
         el("span", { class: "ols-search-icon" }),
         el("input", { class: "ols-search-input", type: "search", placeholder: "搜尋收件匣", "aria-label": "搜尋收件匣", autocomplete: "off" })

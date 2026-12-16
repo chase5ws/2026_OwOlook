@@ -1,4 +1,4 @@
-html.ols-on.ols-boot body>*:not(#ols-header):not(#ols-rail):not(#ols-folders):not(#ols-inbox):not(#ols-disguise),html.ols-on.ols-show-saved body>*:not(#ols-header):not(#ols-rail):not(#ols-folders):not(#ols-inbox):not(#ols-disguise),html.ols-on.ols-inbox body>*:not(#ols-header):not(#ols-rail):not(#ols-folders):not(#ols-inbox):not(#ols-disguise){opacity:0!important;pointer-events:none!important}
+html.ols-on.ols-boot body>*:not(#ols-header):not(#ols-rail):not(#ols-folders):not(#ols-inbox):not(#ols-disguise):not(#ols-lightbox),html.ols-on.ols-show-saved body>*:not(#ols-header):not(#ols-rail):not(#ols-folders):not(#ols-inbox):not(#ols-disguise):not(#ols-lightbox),html.ols-on.ols-inbox body>*:not(#ols-header):not(#ols-rail):not(#ols-folders):not(#ols-inbox):not(#ols-disguise):not(#ols-lightbox){opacity:0!important;pointer-events:none!important}
 html.ols-on.ols-boot{background:#f0f0f0!important}
 #ols-inbox{display:none}
 html.ols-on.ols-inbox #ols-inbox,html.ols-on.ols-boss #ols-inbox,html.ols-on.ols-show-saved #ols-inbox{display:flex;position:fixed;top:var(--ols-header-h);left:calc(var(--ols-rail-w) + var(--ols-folders-w));right:0;bottom:0;margin:0 8px 8px 0;background:var(--ols-panel);border-radius:8px;overflow:hidden;box-shadow:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14);z-index:2147482998;font:400 14px var(--ols-font);color:var(--ols-text);box-sizing:border-box}
@@ -58,3 +58,5 @@ html.ols-on.ols-inbox #ols-inbox,html.ols-on.ols-boss #ols-inbox,html.ols-on.ols
 #ols-inbox .ols-chk{flex:none;width:14px;height:14px;border:1.5px solid #616161;border-radius:3px;box-sizing:border-box}
 #ols-inbox .ols-list-title{font:600 14px var(--ols-font);color:var(--ols-blue);padding-bottom:3px;border-bottom:2px solid var(--ols-blue)}
 #ols-inbox .ols-row{padding:10px 12px}
+html.ols-on #ols-lightbox{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);cursor:zoom-out}
+html.ols-on #ols-lightbox img{max-width:94vw;max-height:94vh;object-fit:contain;filter:none!important;border-radius:4px}

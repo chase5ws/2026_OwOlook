@@ -60,6 +60,24 @@
   const savedItems = () =>
     [...saved.values()].sort((a, b) => b.at - a.at).map((s) => ({ ...s, body: [s.preview, s.href].filter(Boolean).join("\n"), images: [] }));
 
+  function zoom(src) {
+    document.getElementById("ols-lightbox")?.remove();
+    const box = el("div", { id: "ols-lightbox", role: "dialog" }, [el("img", { src, alt: "", referrerpolicy: "no-referrer" })]);
+    const close = () => {
+      box.remove();
+      removeEventListener("keydown", onKey, true);
+    };
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      close();
+    };
+    box.addEventListener("click", close);
+    addEventListener("keydown", onKey, true);
+    document.body.append(box);
+  }
+
   function view(cls, opts) {
     const rows = new Map();
     const read = new Set();
@@ -127,7 +145,14 @@
       const player = it.href ? playerOf(it.href) : null;
       if (it.images.length || player) {
         const imgs = el("div", { class: "ols-read-images" + (player ? " ols-playable" : "") });
-        for (const src of it.images) imgs.append(el("img", { src, alt: "", referrerpolicy: "no-referrer" }));
+        for (const src of it.images) {
+          const im = el("img", { src, alt: "", referrerpolicy: "no-referrer" });
+          if (!player) {
+            im.style.cursor = "zoom-in";
+            im.addEventListener("click", () => zoom(src));
+          }
+          imgs.append(im);
+        }
         if (player) {
           imgs.setAttribute("title", "點一下播放");
           imgs.append(el("span", { class: "ols-play-btn" }));

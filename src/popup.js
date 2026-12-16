@@ -1,16 +1,18 @@
 const TEXT = {
   en: {
-    skin: "Outlook look",
+    skin: "OwOlook style",
     dim: "Fade images",
     hint: "Alt+Shift+M toggles the skin; Esc is the boss key.",
+    author: "Author",
     saved: "Saved",
     none: "Nothing saved yet. Press \u2606 while reading.",
     remove: "Remove"
   },
   zh: {
-    skin: "Outlook 外觀",
+    skin: "OwOlook 外觀",
     dim: "圖片淡化",
     hint: "快捷鍵 Alt+Shift+M 可以一鍵開關；Esc 是老闆鍵。",
+    author: "作者",
     saved: "收藏",
     none: "還沒有收藏。讀信時按右上角的 \u2606。",
     remove: "移除"
@@ -41,7 +43,7 @@ function link(s, lang) {
   a.href = s.url;
   if (s.plain) {
     a.className = "plain";
-    a.title = lang === "zh" ? "只是捷徑，尚未套用 Outlook 外觀" : "Shortcut only, skin not applied";
+    a.title = lang === "zh" ? "只是捷徑，尚未套用 OwOlook 外觀" : "Shortcut only, skin not applied";
   }
   a.textContent = lang === "zh" ? s.label : s.en || s.label;
   a.addEventListener("click", (e) => {
@@ -96,6 +98,7 @@ function render(lang) {
   document.getElementById("t-skin").textContent = t.skin;
   document.getElementById("t-dim").textContent = t.dim;
   document.getElementById("t-hint").textContent = t.hint;
+  document.getElementById("t-author").textContent = t.author;
   langButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   sites.replaceChildren(...SITES.map((x) => link(x, lang)));
 }
@@ -123,5 +126,12 @@ langButtons.forEach((b) =>
   b.addEventListener("click", async () => {
     await chrome.storage.local.set({ lang: b.dataset.lang });
     render(b.dataset.lang);
+  })
+);
+
+document.querySelectorAll("a[data-ext]").forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    chrome.tabs.create({ url: a.href });
   })
 );

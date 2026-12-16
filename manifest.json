@@ -1,16 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "Mail Skin",
-  "short_name": "Mail Skin",
+  "name": "OwOlook",
+  "short_name": "OwOlook",
   "version": "0.8.0",
-  "description": "把 104 履歷診療室、104 主站、Facebook、Instagram、Threads、YouTube、巴哈姆特、X、Reddit、蝦皮換成像 Outlook 的外觀，只改畫面，不讀取也不傳送任何資料。",
+  "description": "把網頁變成郵件收件匣的外觀，只改畫面、不傳送資料。作者 Chase Tseng：github.com/chase5ws",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Mail Skin：Outlook 外觀開關",
+    "default_title": "OwOlook：外觀開關",
     "default_popup": "src/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -28,7 +28,7 @@
       "suggested_key": {
         "default": "Alt+Shift+M"
       },
-      "description": "開關 Mail Skin"
+      "description": "開關 OwOlook"
     }
   },
   "content_scripts": [

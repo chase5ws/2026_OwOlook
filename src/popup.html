@@ -32,21 +32,25 @@
   .saved-none { color: #8a8886; font-size: 12px; }
   .saved-x { flex: none; border: 0; background: none; color: #8a8886; font-size: 15px; cursor: pointer; padding: 0 4px; }
   .saved-x:hover { color: #242424; }
+  .author { padding: 10px 16px 14px; border-top: 1px solid #e1dfdd; font-size: 12px; color: #616161; line-height: 1.7; }
+  .author a { color: #0f6cbd; text-decoration: none; }
+  .author a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
   <header>
-    <h1>Mail Skin</h1>
+    <h1>OwOlook</h1>
     <div class="langs" role="group">
       <button data-lang="en" aria-pressed="true">EN</button>
       <button data-lang="zh" aria-pressed="false">中文</button>
     </div>
   </header>
-  <div class="row"><span id="t-skin">Outlook look</span><button id="skin" class="sw" role="switch" aria-checked="true" aria-labelledby="t-skin"></button></div>
+  <div class="row"><span id="t-skin">OwOlook style</span><button id="skin" class="sw" role="switch" aria-checked="true" aria-labelledby="t-skin"></button></div>
   <div class="row"><span id="t-dim">Fade images</span><button id="dim" class="sw" role="switch" aria-checked="true" aria-labelledby="t-dim"></button></div>
   <p id="t-hint"></p>
   <section id="saved"></section>
   <footer><span id="sites" class="links"></span></footer>
+  <div class="author"><span id="t-author">Author</span> Chase Tseng · <a href="https://github.com/chase5ws" data-ext>GitHub</a> · <a href="https://chase5ws.com" data-ext>chase5ws.com</a> · <a href="https://www.linkedin.com/in/chase5ws/" data-ext>LinkedIn</a> · <a href="mailto:support@chase5ws.com" data-ext>support@chase5ws.com</a></div>
   <script src="popup.js"></script>
 </body>
 </html>

@@ -42,17 +42,6 @@
     node.id = "ols-disguise";
     let paint = () => {};
     if (v.os === "mac") {
-      const NS = "http://www.w3.org/2000/svg";
-      const logo = document.createElementNS(NS, "svg");
-      logo.setAttribute("viewBox", "0 0 100 120");
-      logo.setAttribute("class", "ols-dg-logo");
-      for (const d of ["M50 32C32 16 6 30 6 66C6 98 30 116 50 106C70 116 94 98 94 66C94 30 68 16 50 32Z", "M52 24C52 10 62 2 76 2C76 16 66 24 52 24Z"]) {
-        const path = document.createElementNS(NS, "path");
-        path.setAttribute("d", d);
-        path.setAttribute("fill", "#fff");
-        logo.append(path);
-      }
-      node.append(logo);
       const bar = mk("div", "ols-dg-bar");
       const fill = mk("div", "ols-dg-fill");
       bar.append(fill);

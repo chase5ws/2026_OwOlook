@@ -45,4 +45,3 @@ html.ols-on #ols-disguise .ols-dg-spin i:nth-child(3){animation-delay:.3s}
 html.ols-on #ols-disguise .ols-dg-spin i:nth-child(4){animation-delay:.45s}
 html.ols-on #ols-disguise .ols-dg-spin i:nth-child(5){animation-delay:.6s}
 @keyframes ols-dg-rot{0%{transform:rotate(0);opacity:1}70%{transform:rotate(360deg);opacity:1}100%{transform:rotate(360deg);opacity:0}}
-html.ols-on #ols-disguise .ols-dg-logo{width:84px;height:100px;margin-bottom:18px}

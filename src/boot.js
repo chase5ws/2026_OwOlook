@@ -5,5 +5,5 @@
     const k = localStorage.getItem("ols-k");
     if (k) ROOT.style.setProperty("--ols-k", k);
   } catch {}
-  ROOT.classList.add("ols-on", "ols-frame");
+  ROOT.classList.add("ols-on");
 })();

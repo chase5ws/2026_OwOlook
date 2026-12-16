@@ -49,6 +49,7 @@
 
   function apply() {
     ROOT.classList.toggle("ols-on", state.on);
+    window.OfficeFrame.set(state.on);
     ROOT.style.setProperty("--ols-k", String(state.k));
     remember();
     if (!state.on) window.OfficeBoss?.off();

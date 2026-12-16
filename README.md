@@ -8,9 +8,10 @@
 
 ## What it does
 
-- **Filter**: tones down the colors of the page and shifts the brand color toward a mail-client blue. Photos and videos keep their real colors. Everything on the site keeps working, because the page itself is never rebuilt
+- **Outlook frame**: the real site is shown inside a mail-client frame (blue top bar, ribbon, folder pane on the left with shortcuts for that site and a working search box). The page itself is never rebuilt, so everything on the site keeps working
+- **Filter**: also tones down the page colors and shifts the brand color toward mail-client blue. Photos and videos keep their real colors
 - **Boss key `Esc`**: one press shows a fake inbox with a few work emails, press again to go back
-- **Cover screens**: a full-screen fake "macOS update" or "Windows update" screen. Open the toolbar popup and press a button; click the screen or press `Esc` to leave
+- **Cover screens**: a full-screen fake "macOS update" (black screen, an original apple-style drawing and a progress bar) or "Windows update" screen. Use the buttons in the left folder pane or in the toolbar popup; click the screen or press `Esc` to leave
 - The tab title and icon become "Inbox - Mail"
 - **Strength slider** in the popup, English and Chinese interface
 
@@ -54,7 +55,7 @@ Chase Tseng
 
 ## Why it was rebuilt (v1.0)
 
-Earlier versions read each site's page and redrew it as an inbox. That meant every site redesign broke it, and fighting with the sites' own scripts could freeze the browser. v1.0 is a real filter: pure CSS plus a few lines of script, so it is simple, fast and hard to break.
+Earlier versions read each site's page and redrew it as an inbox. v1.0 keeps the Outlook look but puts the real page inside the frame. That meant every site redesign broke it, and fighting with the sites' own scripts could freeze the browser. v1.0 is a real filter: pure CSS plus a few lines of script, so it is simple, fast and hard to break.
 
 ## Copyright and trademarks
 
@@ -73,7 +74,7 @@ npm test          # manifest, syntax, style scope, "no network, no scraping" che
 npm run icons     # regenerate the icons
 ```
 
-- `src/skin.css`: the filter. `src/sites/*.css`: one hue per site
+- `src/frame.js`, `src/frame.css`: the Outlook frame, per-site folders and search. `src/skin.css`: the filter. `src/sites/*.css`: one hue per site
 - `src/skin.js`: on/off, strength, tab title and icon, boss key. `src/boot.js`: applies the look before the page paints
 - `src/boss.js`, `src/disguise.js`, `src/boss.css`: fake inbox and cover screens. `src/i18n.js`: texts
 - `src/popup.*`, `src/background.js`: popup, shortcut and the `off` badge
@@ -96,9 +97,10 @@ MIT
 
 ## 它能做什麼
 
-- **濾鏡**：把網頁的顏色調淡，並把網站的品牌色轉向郵件軟體的藍色；照片和影片保持原本的顏色。網站的所有功能都照常運作，因為頁面本身完全沒有被重做
+- **Outlook 外框**：真正的網站放在郵件軟體的外框裡（藍色頂欄、工具列、左側資料夾有該網站的捷徑和可用的搜尋框）。頁面本身完全沒有被重做，所以網站的所有功能都照常運作
+- **濾鏡**：同時把網頁顏色調淡，並把品牌色轉向郵件藍；照片和影片保持原本的顏色
 - **老闆鍵 `Esc`**：一鍵顯示有幾封工作郵件的假收件匣，再按一次回來
-- **偽裝畫面**：全螢幕的假「macOS 更新」或「Windows 更新」畫面。打開工具列的彈出視窗按按鈕，點一下畫面或按 `Esc` 離開
+- **偽裝畫面**：全螢幕的假「macOS 更新」（黑畫面、自己畫的蘋果風格圖形加進度條）或「Windows 更新」畫面。用左側資料夾或彈出視窗的按鈕，點一下畫面或按 `Esc` 離開
 - 分頁標題和圖示換成「收件匣 - 郵件」
 - 彈出視窗有**強度滑桿**，介面可切換中英文
 

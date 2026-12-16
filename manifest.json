@@ -39,14 +39,17 @@
       ],
       "css": [
         "src/skin.css",
+        "src/frame.css",
         "src/boss.css",
         "src/sites/facebook.css"
       ],
       "js": [
         "src/boot.js",
         "src/i18n.js",
+        "src/author-img.js",
         "src/boss.js",
         "src/disguise.js",
+        "src/frame.js",
         "src/skin.js"
       ],
       "run_at": "document_start"
@@ -57,14 +60,17 @@
       ],
       "css": [
         "src/skin.css",
+        "src/frame.css",
         "src/boss.css",
         "src/sites/instagram.css"
       ],
       "js": [
         "src/boot.js",
         "src/i18n.js",
+        "src/author-img.js",
         "src/boss.js",
         "src/disguise.js",
+        "src/frame.js",
         "src/skin.js"
       ],
       "run_at": "document_start"
@@ -76,14 +82,17 @@
       ],
       "css": [
         "src/skin.css",
+        "src/frame.css",
         "src/boss.css",
         "src/sites/threads.css"
       ],
       "js": [
         "src/boot.js",
         "src/i18n.js",
+        "src/author-img.js",
         "src/boss.js",
         "src/disguise.js",
+        "src/frame.js",
         "src/skin.js"
       ],
       "run_at": "document_start"
@@ -94,14 +103,17 @@
       ],
       "css": [
         "src/skin.css",
+        "src/frame.css",
         "src/boss.css",
         "src/sites/youtube.css"
       ],
       "js": [
         "src/boot.js",
         "src/i18n.js",
+        "src/author-img.js",
         "src/boss.js",
         "src/disguise.js",
+        "src/frame.js",
         "src/skin.js"
       ],
       "run_at": "document_start"
@@ -113,14 +125,17 @@
       ],
       "css": [
         "src/skin.css",
+        "src/frame.css",
         "src/boss.css",
         "src/sites/x.css"
       ],
       "js": [
         "src/boot.js",
         "src/i18n.js",
+        "src/author-img.js",
         "src/boss.js",
         "src/disguise.js",
+        "src/frame.js",
         "src/skin.js"
       ],
       "run_at": "document_start"
@@ -132,14 +147,17 @@
       ],
       "css": [
         "src/skin.css",
+        "src/frame.css",
         "src/boss.css",
         "src/sites/reddit.css"
       ],
       "js": [
         "src/boot.js",
         "src/i18n.js",
+        "src/author-img.js",
         "src/boss.js",
         "src/disguise.js",
+        "src/frame.js",
         "src/skin.js"
       ],
       "run_at": "document_start"
@@ -150,14 +168,17 @@
       ],
       "css": [
         "src/skin.css",
+        "src/frame.css",
         "src/boss.css",
         "src/sites/bahamut.css"
       ],
       "js": [
         "src/boot.js",
         "src/i18n.js",
+        "src/author-img.js",
         "src/boss.js",
         "src/disguise.js",
+        "src/frame.js",
         "src/skin.js"
       ],
       "run_at": "document_start"
@@ -169,14 +190,17 @@
       ],
       "css": [
         "src/skin.css",
+        "src/frame.css",
         "src/boss.css",
         "src/sites/104.css"
       ],
       "js": [
         "src/boot.js",
         "src/i18n.js",
+        "src/author-img.js",
         "src/boss.js",
         "src/disguise.js",
+        "src/frame.js",
         "src/skin.js"
       ],
       "run_at": "document_start"

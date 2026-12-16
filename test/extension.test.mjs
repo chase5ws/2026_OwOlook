@@ -59,7 +59,6 @@ test("v0.6: boot cover on every site, popup text links, no header placeholder ic
   for (const c of manifest.content_scripts) assert.equal(c.js.indexOf("src/boot.js"), 0);
   assert.doesNotMatch(read("src/shell.js"), /ols-hicon/);
   const popup = read("src/popup.js");
-  assert.match(popup, /https:\/\/shopee\.tw\//);
   assert.doesNotMatch(popup, /outlook\.live\.com\/mail/);
   assert.match(read("src/frame.css"), /html\.ols-on\.ols-boot::before/);
 });

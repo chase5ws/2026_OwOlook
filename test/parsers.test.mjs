@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseHTML } from "./helpers/mini-dom.mjs";
 
 const root = new URL("../", import.meta.url);
-for (const f of ["common", "threads", "youtube", "facebook", "instagram", "bahamut", "job104", "x", "reddit", "shopee"]) await import(new URL(`src/parsers/${f}.js`, root));
+for (const f of ["common", "threads", "youtube", "facebook", "instagram", "bahamut", "job104", "x", "reddit"]) await import(new URL(`src/parsers/${f}.js`, root));
 const P = globalThis.OfficeParsers;
 const load = (n) => parseHTML(readFileSync(new URL(`test/fixtures/${n}.html`, root), "utf8"));
 const FIELDS = ["key", "href", "from", "subject", "preview", "body", "time", "images"];
@@ -191,19 +191,6 @@ test("noise: follow/join buttons, sender suffix and trailing 0 are cleaned", () 
   assert.equal(item({ key: "k", href: "", from: "a", lines: ["標題 0", "內文"] }).subject, "標題");
 });
 
-test("shopee: product cards, query stripped, deduped", () => {
-  const items = P.shopee(load("shopee"), "https://shopee.tw/search?keyword=demo");
-  shape(items);
-  assert.equal(items.length, 2);
-  const [a, b] = items;
-  assert.equal(a.href, "https://shopee.tw/" + encodeURI("範例藍牙耳機") + "-i.111.2222");
-  assert.equal(a.subject, "範例藍牙耳機 無線 降噪");
-  assert.equal(a.from, "$1,299");
-  assert.equal(a.preview, "$1,299・已售出 52");
-  assert.deepEqual(a.images, ["https://img.example.com/sp1.jpg"]);
-  assert.equal(b.subject, "示範保溫杯 500ml");
-  assert.equal(b.from, "$299");
-});
 
 test("bahamut: home page news links become rows", () => {
   const items = P.bahamut(load("bahamut-home"), "https://www.gamer.com.tw/");
@@ -213,9 +200,6 @@ test("bahamut: home page news links become rows", () => {
   assert.equal(items[0].subject, "《鬼滅之刃》手遊釋出宣傳影片");
 });
 
-test("shopee: product pages are not turned into a list", () => {
-  assert.deepEqual(P.shopee(load("shopee"), "https://shopee.tw/" + encodeURI("範例商品") + "-i.111.2222"), []);
-});
 
 test("reddit: thread page shows the post then its comments", () => {
   const items = P.reddit(load("reddit-thread"), "https://www.reddit.com/r/test/comments/abc/hello/");
@@ -228,11 +212,3 @@ test("reddit: thread page shows the post then its comments", () => {
   assert.equal(items[2].from, "\u21b3 u/bob");
 });
 
-test("shopee: home page without products lists hot searches and categories", () => {
-  const items = P.shopee(load("shopee-home"), "https://shopee.tw/");
-  shape(items);
-  assert.equal(items.length, 2);
-  assert.equal(items[0].subject, "無線耳機");
-  assert.equal(items[0].from, "蝦皮 · 熱門搜尋");
-  assert.equal(items[1].from, "蝦皮 · 分類");
-});

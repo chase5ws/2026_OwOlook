@@ -62,8 +62,7 @@
         "https://x.com/*",
         "https://twitter.com/*",
         "https://www.reddit.com/*",
-        "https://old.reddit.com/*",
-        "https://shopee.tw/*"
+        "https://old.reddit.com/*"
       ],
       "css": [
         "src/frame.css",
@@ -84,7 +83,6 @@
         "src/parsers/bahamut.js",
         "src/parsers/x.js",
         "src/parsers/reddit.js",
-        "src/parsers/shopee.js",
         "src/inbox-ui.js",
         "src/sites/social.js"
       ],

@@ -20,7 +20,7 @@
 
 ## Supported sites
 
-Facebook, Instagram, Threads, YouTube, X, Reddit, Bahamut (gamer.com.tw), Shopee, 104 (job board) and the 104 Resume Clinic.
+Facebook, Instagram, Threads, YouTube, X, Reddit, Bahamut (gamer.com.tw), 104 (job board) and the 104 Resume Clinic.
 
 Sites change often, so the layout may break at times. Pages that cannot be turned into an inbox (login and verification pages, a single product page, and so on) simply show the original page, so nothing gets in your way.
 
@@ -66,7 +66,7 @@ Chase Tseng
 
 ## Disclaimer
 
-This project is not affiliated with, authorized or endorsed by Microsoft, Apple, 104 Corporation, Meta, Google, X Corp., Reddit, Shopee or Bahamut. Outlook and Windows are trademarks of Microsoft, macOS is a trademark of Apple, and every site name belongs to its owner. They are mentioned only to describe a visual style. This project is free and non-commercial: it is not used to make money, and it is not used for scraping or collecting data. It is only a visual filter. Please follow each site's terms of service. Use this tool for fun, and only in ways that do not get in the way of your work.
+This project is not affiliated with, authorized or endorsed by Microsoft, Apple, 104 Corporation, Meta, Google, X Corp., Reddit or Bahamut. Outlook and Windows are trademarks of Microsoft, macOS is a trademark of Apple, and every site name belongs to its owner. They are mentioned only to describe a visual style. This project is free and non-commercial: it is not used to make money, and it is not used for scraping or collecting data. It is only a visual filter. Please follow each site's terms of service. Use this tool for fun, and only in ways that do not get in the way of your work.
 
 ## Development
 
@@ -115,7 +115,7 @@ MIT
 
 ## 支援的網站
 
-Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、蝦皮、104 人力銀行、104 履歷診療室。
+Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104 人力銀行、104 履歷診療室。
 
 網站改版時畫面可能跑掉；遇到沒辦法轉成收件匣的頁面（例如登入、驗證頁、單一商品頁），會直接顯示原本的網頁，不會擋住你。
 
@@ -161,7 +161,7 @@ Chase Tseng
 
 ## 免責聲明
 
-本專案與 Microsoft、Apple、104 人力銀行、Meta、Google、X Corp.、Reddit、蝦皮、巴哈姆特無關，也未經其授權或背書。Outlook、Windows 是 Microsoft 的商標，macOS 是 Apple 的商標，各網站名稱屬於其所有者，這裡只是描述風格。本專案為免費、非商業用途，沒有拿來營利，也沒有用於爬蟲或蒐集資料，只是一個畫面濾鏡。使用各網站時請自行遵守其服務條款。本工具請在不影響工作的前提下當作娛樂使用。
+本專案與 Microsoft、Apple、104 人力銀行、Meta、Google、X Corp.、Reddit、巴哈姆特無關，也未經其授權或背書。Outlook、Windows 是 Microsoft 的商標，macOS 是 Apple 的商標，各網站名稱屬於其所有者，這裡只是描述風格。本專案為免費、非商業用途，沒有拿來營利，也沒有用於爬蟲或蒐集資料，只是一個畫面濾鏡。使用各網站時請自行遵守其服務條款。本工具請在不影響工作的前提下當作娛樂使用。
 
 ## 開發
 

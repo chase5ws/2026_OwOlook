@@ -26,8 +26,7 @@ const SITES = [
   { label: "Reddit", url: "https://www.reddit.com/" },
   { zh: true, label: "巴哈", en: "Bahamut", url: "https://www.gamer.com.tw/" },
   { zh: true, label: "104", url: "https://www.104.com.tw/" },
-  { zh: true, label: "104 診療室", en: "104 Clinic", url: "https://resume-clinic.104.com.tw/" },
-  { zh: true, label: "蝦皮", en: "Shopee", url: "https://shopee.tw/" }
+  { zh: true, label: "104 診療室", en: "104 Clinic", url: "https://resume-clinic.104.com.tw/" }
 ];
 
 const skin = document.getElementById("skin");

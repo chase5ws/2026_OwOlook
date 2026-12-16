@@ -9,10 +9,9 @@
     "x.com": "X",
     "twitter.com": "X",
     "www.reddit.com": "Reddit",
-    "old.reddit.com": "Reddit",
-    "shopee.tw": "蝦皮"
+    "old.reddit.com": "Reddit"
   };
-  const SLUG = { Facebook: "fb", Instagram: "ig", Threads: "th", YouTube: "yt", "104": "104", "巴哈姆特": "bh", X: "x", Reddit: "rd", "蝦皮": "sp" };
+  const SLUG = { Facebook: "fb", Instagram: "ig", Threads: "th", YouTube: "yt", "104": "104", "巴哈姆特": "bh", X: "x", Reddit: "rd" };
   const host = location.hostname;
   const known = SITES[host] || (host.endsWith(".gamer.com.tw") || host === "gamer.com.tw" ? "巴哈姆特" : null);
   if (!known) return;
@@ -68,12 +67,6 @@
       ["全部", "folder", "/r/all/", under("/r/all")],
       ["已儲存", "flag", "/user/me/saved/", () => /\/saved\/?$/.test(location.pathname)]
     ],
-    "蝦皮": [
-      ["收件匣", "inbox", "/", home],
-      ["搜尋結果", "folder", "/search", under("/search")],
-      ["購物車", "folder", "/cart", under("/cart")],
-      ["訂單", "flag", "/user/purchase", under("/user/purchase")]
-    ],
     "巴哈姆特": [
       ["收件匣", "inbox", "https://www.gamer.com.tw/", () => host !== "forum.gamer.com.tw" && home()],
       ["哈啦區", "folder", "https://forum.gamer.com.tw/", () => host === "forum.gamer.com.tw"]
@@ -88,7 +81,6 @@
     "104": under("/jobs/search"),
     X: () => ["/", "/home", "/explore"].includes(location.pathname) || /\/status\/\d+/.test(location.pathname) || (/^\/[^/]+\/?$/.test(location.pathname) && !under("/i/")()),
     Reddit: () => home() || /\/comments\//.test(location.pathname) || /^\/r\/[^/]+\/?(hot|new|top|best|rising)?\/?$/.test(location.pathname) || under("/r/popular")() || under("/r/all")(),
-    "蝦皮": () => home() || under("/search")() || /^\/[^/]+-cat\./.test(location.pathname),
     "巴哈姆特": () => (host === "forum.gamer.com.tw" ? location.pathname.startsWith("/B.php") : home())
   };
   const isList = LIST[known];
@@ -328,11 +320,11 @@
   let last = 0;
   let timer = 0;
 
-  const PARSER = { Facebook: "facebook", Instagram: "instagram", Threads: "threads", YouTube: "youtube", "104": "job104", "巴哈姆特": "bahamut", X: "x", Reddit: "reddit", "蝦皮": "shopee" };
+  const PARSER = { Facebook: "facebook", Instagram: "instagram", Threads: "threads", YouTube: "youtube", "104": "job104", "巴哈姆特": "bahamut", X: "x", Reddit: "reddit" };
   const parse = window.OfficeParsers?.[PARSER[known]];
   const PENDING_MS = 2500;
   const SYNC_MS = 8000;
-  const NATIVE = new Set(["X", "Reddit", "104", "蝦皮", "巴哈姆特", "Threads", "Instagram", "YouTube", "Facebook"]);
+  const NATIVE = new Set(["X", "Reddit", "104", "巴哈姆特", "Threads", "Instagram", "YouTube", "Facebook"]);
   const AUTH = /\/(login|accounts|challenge|checkpoint|verify|auth|signin|two_step|recover|i\/flow)/i;
   let mode = "pending";
   let pageUrl = location.href;

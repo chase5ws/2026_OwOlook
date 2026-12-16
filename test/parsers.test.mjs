@@ -212,3 +212,7 @@ test("bahamut: home page news links become rows", () => {
   assert.equal(items[0].from, "巴哈 GNN · 手機");
   assert.equal(items[0].subject, "《鬼滅之刃》手遊釋出宣傳影片");
 });
+
+test("shopee: product pages are not turned into a list", () => {
+  assert.deepEqual(P.shopee(load("shopee"), "https://shopee.tw/" + encodeURI("範例商品") + "-i.111.2222"), []);
+});

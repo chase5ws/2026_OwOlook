@@ -10,6 +10,7 @@
 
   P.shopee = (root, base) => {
     const out = [];
+    if (PRODUCT.test(decodeURIComponent(new URL(base).pathname))) return out;
     const seen = new Set();
     for (const link of root.querySelectorAll("a[href]")) {
       const m = PRODUCT.exec(link.getAttribute("href") || "");

@@ -124,8 +124,12 @@
     const head = document.head;
     if (!head) return;
     if (on) {
-      if (!state.realIcons) state.realIcons = [...head.querySelectorAll('link[rel~="icon"]')];
-      state.realIcons.forEach((l) => l.remove());
+      const found = [...document.querySelectorAll('link[rel*="icon" i], link[rel="mask-icon"]')].filter((l) => l.id !== "ols-favicon");
+      if (!state.realIcons) state.realIcons = [];
+      for (const l of found) {
+        state.realIcons.push(l);
+        l.remove();
+      }
       if (!document.getElementById("ols-favicon")) {
         head.append(el("link", { id: "ols-favicon", rel: "icon", href: FAVICON }));
       }

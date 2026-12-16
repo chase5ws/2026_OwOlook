@@ -52,10 +52,9 @@
         for (const [k, val] of Object.entries(attrs)) n.setAttribute(k, val);
         logo.append(n);
       };
-      shape("path", { d: "M50 34C44 28 34 24 24 28C8 34 2 52 6 72C10 94 24 114 38 114C44 114 47 110 50 110C53 110 56 114 62 114C76 114 90 94 94 72C98 52 92 34 76 28C66 24 56 28 50 34Z", fill: "#fff" });
+      shape("path", { d: "M50 34C44 28 34 24 24 28C8 34 2 52 6 72C10 94 24 114 38 114C44 114 47 110 50 110C53 110 56 114 62 114C76 114 90 94 94 72C98 52 92 34 76 28C66 24 56 28 50 34Z", fill: "#f6e9a6" });
       shape("circle", { cx: "98", cy: "56", r: "14", fill: "#000" });
-      shape("path", { d: "M52 26C50 12 58 2 74 0C76 14 66 26 52 26Z", fill: "#fff" });
-      shape("path", { d: "M54 24C60 16 66 8 72 3M59 18L59.5 10M63.5 13L71 12M57 21L63 22", fill: "none", stroke: "#000", "stroke-width": "1.3", "stroke-linecap": "round" });
+      shape("path", { d: "M52 26C50 12 58 2 74 0C76 14 66 26 52 26Z", fill: "#f6e9a6" });
       node.append(logo);
       const bar = mk("div", "ols-dg-bar");
       bar.append(fill);

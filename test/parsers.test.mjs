@@ -167,7 +167,7 @@ test("x: tweets with /status/ links, deduped, status page skipped", () => {
   assert.equal(a.subject, "推文第一行");
   assert.equal(a.preview, "第二行內容");
   assert.deepEqual(a.images, ["https://pbs.example.com/m1.jpg"]);
-  assert.deepEqual(P.x(load("x"), "https://x.com/demo/status/111"), []);
+  assert.equal(P.x(load("x"), "https://x.com/demo/status/111").length, 2);
 });
 
 test("reddit: shreddit-post and old.reddit rows, comment pages skipped", () => {
@@ -181,7 +181,7 @@ test("reddit: shreddit-post and old.reddit rows, comment pages skipped", () => {
   assert.deepEqual(a.images, ["https://preview.example.com/p.jpg"]);
   assert.equal(b.subject, "舊版貼文");
   assert.equal(b.time, "5 小時前");
-  assert.deepEqual(P.reddit(load("reddit"), "https://www.reddit.com/r/test/comments/abc/hello/"), []);
+  assert.deepEqual(P.reddit(load("reddit"), "https://www.reddit.com/r/test/comments/abc/hello/").length, 1);
 });
 
 test("noise: follow/join buttons, sender suffix and trailing 0 are cleaned", () => {
@@ -215,4 +215,15 @@ test("bahamut: home page news links become rows", () => {
 
 test("shopee: product pages are not turned into a list", () => {
   assert.deepEqual(P.shopee(load("shopee"), "https://shopee.tw/" + encodeURI("範例商品") + "-i.111.2222"), []);
+});
+
+test("reddit: thread page shows the post then its comments", () => {
+  const items = P.reddit(load("reddit-thread"), "https://www.reddit.com/r/test/comments/abc/hello/");
+  shape(items);
+  assert.deepEqual(items.map((i) => i.key), ["post", "t1_a", "t1_b"]);
+  assert.equal(items[0].subject, "討論串標題");
+  assert.equal(items[1].from, "u/alice");
+  assert.equal(items[1].subject, "第一則留言");
+  assert.equal(items[1].time, "2 小時前");
+  assert.equal(items[2].from, "\u21b3 u/bob");
 });

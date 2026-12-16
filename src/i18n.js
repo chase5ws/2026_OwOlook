@@ -54,6 +54,7 @@
     "(無主旨)": "(No subject)",
     "取消收藏": "Remove from saved",
     "點一下播放": "Click to play",
+    "查看留言": "View comments",
     "開啟聲音": "Turn sound on",
     "在新分頁開啟": "Open in new tab",
     "還沒有收藏。讀信時按右上角的 ☆ 就會收進這裡。": "Nothing saved yet. Press ☆ while reading.",

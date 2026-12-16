@@ -86,8 +86,8 @@
     Instagram: home,
     Threads: home,
     "104": under("/jobs/search"),
-    X: () => ["/", "/home", "/explore"].includes(location.pathname) || (/^\/[^/]+\/?$/.test(location.pathname) && !under("/i/")()),
-    Reddit: () => home() || /^\/r\/[^/]+\/?(hot|new|top|best|rising)?\/?$/.test(location.pathname) || under("/r/popular")() || under("/r/all")(),
+    X: () => ["/", "/home", "/explore"].includes(location.pathname) || /\/status\/\d+/.test(location.pathname) || (/^\/[^/]+\/?$/.test(location.pathname) && !under("/i/")()),
+    Reddit: () => home() || /\/comments\//.test(location.pathname) || /^\/r\/[^/]+\/?(hot|new|top|best|rising)?\/?$/.test(location.pathname) || under("/r/popular")() || under("/r/all")(),
     "蝦皮": () => under("/search")() || /^\/[^/]+-cat\./.test(location.pathname),
     "巴哈姆特": () => (host === "forum.gamer.com.tw" ? location.pathname.startsWith("/B.php") : home())
   };
@@ -496,7 +496,14 @@
     schedule();
   }
 
-  new MutationObserver(() => isOn() && forceLight()).observe(ROOT, { attributes: true, attributeFilter: ["class", "dark"] });
+  let lightTimer = 0;
+  new MutationObserver(() => {
+    if (lightTimer) return;
+    lightTimer = setTimeout(() => {
+      lightTimer = 0;
+      if (isOn()) forceLight();
+    }, 200);
+  }).observe(ROOT, { attributes: true, attributeFilter: ["class", "dark"] });
   addEventListener("resize", relayout);
   addEventListener("scroll", schedule, { passive: true });
   document.addEventListener("fullscreenchange", relayout);

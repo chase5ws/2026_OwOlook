@@ -4,8 +4,8 @@
 
   P.reddit = (root, base) => {
     const out = [];
-    if (/\/comments\//.test(new URL(base).pathname)) return out;
     const seen = new Set();
+    if (/\/comments\//.test(new URL(base).pathname)) return thread(root, base);
     const add = (href, from, subject, lines, time, imgs) => {
       if (!href || seen.has(href) || !subject) return;
       seen.add(href);
@@ -45,4 +45,29 @@
     }
     return out;
   };
+
+  function thread(root, base) {
+    const out = [];
+    const post = root.querySelector("shreddit-post");
+    if (post) {
+      const body = post.querySelector('[slot="text-body"]');
+      const sub = post.getAttribute("subreddit-prefixed-name") || "";
+      const author = post.getAttribute("author") || "";
+      out.push(item({ key: "post", href: abs(post.getAttribute("permalink") || "", base) || base, from: [sub, author && "u/" + author].filter(Boolean).join(" · "), subject: clean(post.getAttribute("post-title")), lines: body ? textLines(body) : [], images: images(post, 4) }));
+    }
+    const seen = new Set();
+    for (const c of root.querySelectorAll("shreddit-comment")) {
+      if (!visible(c)) continue;
+      const id = c.getAttribute("thingid") || c.getAttribute("permalink") || "";
+      if (!id || seen.has(id)) continue;
+      const box = c.querySelector('[slot="comment"]');
+      const lines = box ? textLines(box) : [];
+      if (!lines.length) continue;
+      seen.add(id);
+      const depth = Number(c.getAttribute("depth") || 0);
+      const tm = c.querySelector("time");
+      out.push(item({ key: id, href: abs(c.getAttribute("permalink") || "", base), from: (depth > 0 ? "\u21b3 ".repeat(1) : "") + "u/" + (c.getAttribute("author") || "?"), lines, time: tm ? clean(tm.textContent) : "" }));
+    }
+    return out;
+  }
 })();

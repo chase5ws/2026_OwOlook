@@ -306,18 +306,23 @@
   } catch {}
   setInterval(onNav, 150);
 
+  let rootTimer = 0;
   new MutationObserver(() => {
-    if (state.on && !ROOT.classList.contains("ols-on")) apply();
+    if (rootTimer) return;
+    rootTimer = setTimeout(() => {
+      rootTimer = 0;
+      if (state.on && !ROOT.classList.contains("ols-on")) apply();
+    }, 200);
   }).observe(ROOT, { attributes: true, attributeFilter: ["class"] });
 
   let queued = false;
   const observer = new MutationObserver(() => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => {
+    setTimeout(() => {
       queued = false;
       if (state.on) apply();
-    });
+    }, 300);
   });
   const start = () => {
     apply();

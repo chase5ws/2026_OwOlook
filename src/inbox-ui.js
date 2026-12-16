@@ -190,6 +190,9 @@
         }
         parts.push(imgs);
       }
+      if (it.href && /^https:\/\//.test(it.href) && /\/comments\/|\/status\/\d+|\/post\/[\w-]+/.test(it.href) && it.href.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0]) {
+        parts.push(el("button", { class: "ols-open ols-comments", text: t("查看留言"), onclick: () => opts.open(it.href) }));
+      }
       if (it.href && /^https:\/\//.test(it.href)) {
         parts.push(el("button", { class: "ols-open", text: t("在新分頁開啟"), onclick: () => window.open(it.href, "_blank", "noopener") }));
       }

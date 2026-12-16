@@ -6,7 +6,6 @@
 
   P.x = (root, base) => {
     const out = [];
-    if (/\/status\/\d+/.test(new URL(base).pathname)) return out;
     const seen = new Set();
     for (const box of root.querySelectorAll("article")) {
       if (!visible(box)) continue;

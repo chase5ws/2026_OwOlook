@@ -3,8 +3,8 @@
   "name": "__MSG_extName__",
   "short_name": "__MSG_extName__",
   "default_locale": "en",
-  "version": "0.9.60",
-  "version_name": "95ee60d",
+  "version": "0.9.61",
+  "version_name": "c9e6dc2",
   "description": "__MSG_extDescription__",
   "icons": {
     "16": "icons/icon16.png",
@@ -45,7 +45,6 @@
       "js": [
         "src/boot.js",
         "src/i18n.js",
-        "src/author-img.js",
         "src/disguise.js",
         "src/shell.js",
         "src/sites/104-clinic.js"
@@ -74,7 +73,6 @@
       "js": [
         "src/boot.js",
         "src/i18n.js",
-        "src/author-img.js",
         "src/disguise.js",
         "src/shell.js",
         "src/parsers/common.js",

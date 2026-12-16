@@ -38,17 +38,7 @@
           e.stopPropagation();
           document.getElementById("ols-menu")?.classList.toggle("open");
         } }),
-        el("button", { class: "ols-avatar-me", title: "Chase Tseng", "aria-label": "Chase Tseng", onclick: (e) => {
-          e.stopPropagation();
-          document.getElementById("ols-author-menu")?.classList.toggle("open");
-        } }, window.OfficeAuthorImg ? [el("img", { src: window.OfficeAuthorImg, alt: "" })] : []),
-        el("div", { id: "ols-author-menu" }, [
-          el("div", { class: "ols-author-name", text: "Chase Tseng" }),
-          el("a", { class: "ols-menu-item", href: "https://chase5ws.com", target: "_blank", rel: "noopener", text: t("個人網站") }),
-          el("a", { class: "ols-menu-item", href: "https://github.com/chase5ws/2026_OwOlook", target: "_blank", rel: "noopener", text: t("專案（GitHub）") }),
-          el("a", { class: "ols-menu-item", href: "https://github.com/chase5ws", target: "_blank", rel: "noopener", text: "GitHub" }),
-          el("a", { class: "ols-menu-item", href: "https://www.linkedin.com/in/chase5ws/", target: "_blank", rel: "noopener", text: "LinkedIn" })
-        ]),
+        el("span", { class: "ols-avatar-me", "aria-hidden": "true" }),
         el("div", { id: "ols-menu" }, [
           el("button", { class: "ols-menu-item", text: t("顯示原網頁"), title: t("Alt+Shift+M 可再打開"), onclick: () => chrome.storage.local.set({ enabled: false }) })
         ])
@@ -117,7 +107,6 @@
 
   document.addEventListener("click", () => {
     document.getElementById("ols-menu")?.classList.remove("open");
-    document.getElementById("ols-author-menu")?.classList.remove("open");
   });
 
   function setFolders(items) {

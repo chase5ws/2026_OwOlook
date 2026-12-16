@@ -58,12 +58,12 @@
   function setFolders(items) {
     const list = document.getElementById("ols-folder-list");
     if (!list) return;
-    const sig = JSON.stringify(items.map((f) => [f.name, f.count, f.active, f.icon, !!f.onrefresh]));
+    const sig = JSON.stringify(items.map((f) => [f.name, f.count, f.active, f.icon, !!f.onrefresh, !!f.sub]));
     if (list.dataset.sig === sig) return;
     list.dataset.sig = sig;
     list.replaceChildren(
       ...items.map((f) =>
-        el("button", { class: "ols-folder" + (f.active ? " active" : ""), onclick: f.onclick }, [
+        el("button", { class: "ols-folder" + (f.sub ? " ols-sub" : "") + (f.active ? " active" : ""), title: f.sub ? f.name : "", onclick: f.onclick }, [
           el("span", { class: "ols-folder-icon ols-fi-" + (f.icon || "folder") }),
           el("span", { class: "ols-folder-name", text: f.name }),
           f.active && f.onrefresh

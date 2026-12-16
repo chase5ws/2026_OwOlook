@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Mail Skin",
   "short_name": "Mail Skin",
-  "version": "0.7.0",
-  "description": "把 104 履歷診療室、104 主站、Facebook、Instagram、Threads、YouTube、巴哈姆特、X、Reddit 換成像 Outlook 的外觀，只改畫面，不讀取也不傳送任何資料。",
+  "version": "0.8.0",
+  "description": "把 104 履歷診療室、104 主站、Facebook、Instagram、Threads、YouTube、巴哈姆特、X、Reddit、蝦皮換成像 Outlook 的外觀，只改畫面，不讀取也不傳送任何資料。",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -60,7 +60,8 @@
         "https://x.com/*",
         "https://twitter.com/*",
         "https://www.reddit.com/*",
-        "https://old.reddit.com/*"
+        "https://old.reddit.com/*",
+        "https://shopee.tw/*"
       ],
       "css": [
         "src/frame.css",
@@ -80,6 +81,7 @@
         "src/parsers/bahamut.js",
         "src/parsers/x.js",
         "src/parsers/reddit.js",
+        "src/parsers/shopee.js",
         "src/inbox-ui.js",
         "src/sites/social.js"
       ],

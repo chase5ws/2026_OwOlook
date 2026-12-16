@@ -338,6 +338,8 @@
   let pageUrl = location.href;
   let pendingSince = performance.now();
   let lastTick = 0;
+  let lastParse = 0;
+  let parseCost = 0;
 
   function ensureInbox() {
     if (!inbox) {
@@ -375,17 +377,22 @@
       ROOT.classList.remove("ols-inbox", "ols-native");
       pendingSince = performance.now();
     }
+    if (document.hidden) return;
+    if (mode === "inbox" && performance.now() - lastParse < Math.max(1500, parseCost * 8)) return;
     let items = [];
     if (AUTH.test(location.pathname)) {
       setMode("frame");
       return;
     }
     if (!document.fullscreenElement) {
+      const t0 = performance.now();
       try {
         items = parse(document, location.href);
       } catch {
         items = [];
       }
+      lastParse = performance.now();
+      parseCost = lastParse - t0;
     }
     if (items.length) {
       setMode("inbox");
@@ -433,9 +440,9 @@
     dim(dimOn);
     forceLight();
     folders();
-    if (performance.now() - lastTick > 300) tick();
+    if (performance.now() - lastTick > 1000) tick();
     schedule();
-    if (mode !== "inbox") tameAccents(document.body, { hues: [[340, 360], [0, 50]], textOnly: true });
+    if (mode !== "inbox" && !ROOT.classList.contains("ols-native")) tameAccents(document.body, { hues: [[340, 360], [0, 50]], textOnly: true });
   }
 
   function restoreAll() {

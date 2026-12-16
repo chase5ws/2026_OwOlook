@@ -247,11 +247,29 @@
       return node;
     }
 
+    const PAGE = 40;
+    const paged = cls === "ols-real";
+    let limit = PAGE;
+    let hidden = 0;
+    let lastItems = [];
+    function showMore() {
+      if (!hidden) return false;
+      limit += PAGE;
+      update(lastItems);
+      return true;
+    }
+
     let update = function (items) {
       let prev = null;
+      lastItems = items;
+      hidden = 0;
       for (const it of items) {
         let r = rows.get(it.key);
         if (!r) {
+          if (paged && rows.size >= limit) {
+            hidden++;
+            continue;
+          }
           r = { node: make(it), item: it, sig: sigOf(it) };
           rows.set(it.key, r);
           if (prev) prev.node.after(r.node);
@@ -267,9 +285,9 @@
         }
         prev = r;
       }
-      count.textContent = rows.size ? String(rows.size) : "";
+      count.textContent = rows.size ? String(rows.size) + (hidden ? "+" : "") : "";
       if (!selected) showEmpty();
-      moreIfShort();
+      if (!hidden) moreIfShort();
     };
 
     function moreIfShort() {
@@ -295,6 +313,11 @@
       if (next?.dataset.key) {
         select(next.dataset.key);
         next.scrollIntoView({ block: "nearest" });
+      }
+      if (dir > 0 && !next?.dataset.key && showMore()) {
+        const again = cur.nextElementSibling;
+        if (again?.dataset.key) select(again.dataset.key);
+        return;
       }
       if (dir > 0 && opts.more) {
         let left = 0;
@@ -343,7 +366,7 @@
       () => {
         if (list.scrollTop + list.clientHeight >= list.scrollHeight - 60) {
           stale = 0;
-          if (opts.more) maybeMore(false);
+          if (!showMore() && opts.more) maybeMore(false);
         }
       },
       { passive: true }
@@ -351,6 +374,9 @@
 
     function reset() {
       rows.clear();
+      limit = PAGE;
+      hidden = 0;
+      lastItems = [];
       selected = null;
       list.replaceChildren();
       count.textContent = "";

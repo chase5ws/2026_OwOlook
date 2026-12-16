@@ -39,13 +39,24 @@
           .map((s) => clean(s.textContent))
           .filter((t) => t && !/^[·•]$/.test(t));
         const VIEWS = /(次觀看|次收看|views?|watching|觀看)/i;
+        const COUNT = (t) => VIEWS.test(t) || /^[\d.,]+\s*[萬万億KkMmBb]?\+?$/.test(t);
+        const ch = [...box.querySelectorAll('a[href^="/@"], a[href^="/channel/"], a[href^="/c/"]')].map((a) => clean(a.textContent)).find(Boolean) || "";
         let rest = leaves;
-        if (leaves.length && VIEWS.test(leaves[0])) {
-          const ch = box.querySelector('a[href^="/@"], a[href^="/channel/"], a[href^="/c/"]');
-          from = ch ? clean(ch.textContent) : "";
-        } else {
-          from = leaves[0] || "";
+        if (ch) {
+          from = ch;
+          rest = leaves.filter((t) => t !== ch);
+        } else if (leaves.length && !COUNT(leaves[0])) {
+          from = leaves[0];
           rest = leaves.slice(1);
+        }
+        if (!from) {
+          for (const n of lk.querySelectorAll("[aria-label]")) {
+            const m = /^(?:前往頻道|Go to channel)[:：]?\s*(.+)$/i.exec(clean(n.getAttribute("aria-label")));
+            if (m) {
+              from = m[1];
+              break;
+            }
+          }
         }
         time = rest.length > 1 ? rest[rest.length - 1] : "";
         lines = [rest.slice(0, time ? -1 : undefined).join(" · ")].filter(Boolean);

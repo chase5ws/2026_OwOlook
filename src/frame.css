@@ -18,8 +18,6 @@ html.ols-on .ols-rail-cal{border-top-width:5px;}
 html.ols-on .ols-rail-people{border-radius:50%;}
 html.ols-on .ols-rail-todo{border-radius:50%;border-style:dotted;}
 html.ols-on #ols-folders{display:block;position:fixed;top:var(--ols-header-h);left:var(--ols-rail-w);bottom:0;width:var(--ols-folders-w);padding:12px 8px;background:var(--ols-bg);font:400 14px var(--ols-font);color:var(--ols-text);overflow-y:auto;z-index:2147482999;box-sizing:border-box;}
-html.ols-on .ols-new{width:100%;height:32px;margin-bottom:16px;border:0;border-radius:4px;background:var(--ols-blue);color:#fff;font:600 14px var(--ols-font);cursor:pointer;}
-html.ols-on .ols-new:hover{background:var(--ols-blue-dark);}
 html.ols-on .ols-folder-group{padding:6px 8px;font-weight:600;}
 html.ols-on .ols-folder{display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 8px 0 24px;border:0;border-radius:4px;background:transparent;color:var(--ols-text);font:400 14px var(--ols-font);text-align:left;cursor:pointer;}
 html.ols-on .ols-folder:hover{background:#e6e6e6;}
@@ -98,3 +96,7 @@ html.ols-on #ols-author-menu.open{display:block}
 html.ols-on .ols-author-name{padding:8px 12px 4px;font:600 14px var(--ols-font);color:var(--ols-text)}
 html.ols-on #ols-author-menu .ols-menu-item{display:block;box-sizing:border-box;line-height:32px;text-decoration:none}
 html.ols-on #ols-disguise .ols-dg-logo{width:50px;height:60px;margin-bottom:14px}
+html.ols-on button.ols-tab{border:0;border-bottom:2px solid transparent;background:transparent;cursor:pointer;border-radius:4px 4px 0 0}
+html.ols-on button.ols-tab:hover{background:#e6e6e6}
+html.ols-on button.ols-tab.active{border-bottom-color:var(--ols-blue)}
+html.ols-on .ols-tb-note{padding:0 10px;color:var(--ols-sub);font:400 13px var(--ols-font)}

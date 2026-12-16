@@ -178,6 +178,74 @@
       return box;
     }
 
+    let current = null;
+
+    function note(text) {
+      pane.querySelector(".ols-note")?.remove();
+      const n = el("div", { class: "ols-note", text });
+      pane.querySelector(".ols-actions")?.after(n);
+      setTimeout(() => n.remove(), 4000);
+    }
+
+    function copy(text) {
+      try {
+        return navigator.clipboard.writeText(text).then(() => true, () => false);
+      } catch {
+        return Promise.resolve(false);
+      }
+    }
+
+    function reply(all) {
+      const it = current;
+      if (!it) return;
+      pane.querySelector(".ols-compose")?.remove();
+      const box = el("textarea", { class: "ols-compose-text", rows: "6", "aria-label": t("回覆") });
+      const real = it.href && /^https:\/\//.test(it.href);
+      const compose = el("div", { class: "ols-compose" }, [
+        el("div", { class: "ols-compose-row", text: t("收件者：") + (it.from || t("(未知寄件者)")) + (all ? t("；其他收件者") : "") }),
+        el("div", { class: "ols-compose-row", text: t("主旨：") + "RE: " + (it.subject || "") }),
+        box,
+        el("div", { class: "ols-compose-btns" }, [
+          el("button", {
+            class: "ols-open",
+            text: t("傳送"),
+            title: real ? t("複製內容並開啟原文，貼上即可回覆") : "",
+            onclick: async () => {
+              const text = box.value.trim();
+              compose.remove();
+              if (!real) return note(t("已傳送"));
+              const ok = text ? await copy(text) : false;
+              window.open(it.href, "_blank", "noopener");
+              note(ok ? t("已複製回覆內容，在原文貼上即可送出") : t("已開啟原文"));
+            }
+          }),
+          el("button", { class: "ols-tb", text: t("捨棄"), onclick: () => compose.remove() })
+        ])
+      ]);
+      pane.querySelector(".ols-actions")?.after(compose);
+      box.addEventListener("keydown", (e) => e.stopPropagation());
+      box.focus();
+    }
+
+    async function forward() {
+      const it = current;
+      if (!it) return;
+      if (!it.href) return note(t("已轉寄"));
+      note((await copy(it.href)) ? t("已複製連結，可貼到任何地方轉寄") : it.href);
+    }
+
+    function actions(it) {
+      current = it;
+      const b = (text, fn) => el("button", { class: "ols-act", type: "button", text: t(text), onclick: fn });
+      return el("div", { class: "ols-actions" }, [b("回覆", () => reply(false)), b("全部回覆", () => reply(true)), b("轉寄", forward)]);
+    }
+
+    if (cls !== "ols-saved") {
+      const mine = () => root.isConnected && root.offsetParent !== null;
+      document.addEventListener("ols-reply", () => mine() && reply(false));
+      document.addEventListener("ols-forward", () => mine() && forward());
+    }
+
     function renderPane(it) {
       clearTimeout(commentTimer);
       moreComments = null;
@@ -210,7 +278,7 @@
         });
         top.unshift(star);
       }
-      const parts = [el("div", { class: "ols-read-top" }, top), head, body];
+      const parts = [el("div", { class: "ols-read-top" }, top), head, actions(it), body];
       const player = it.href ? playerOf(it.href) : null;
       if (it.images.length || player) {
         const imgs = el("div", { class: "ols-read-images" + (player ? " ols-playable" : "") });

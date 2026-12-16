@@ -75,3 +75,16 @@ html.ols-on #ols-inbox #ols-lightbox img{max-width:96%;max-height:96%}
 #ols-inbox .ols-cmt p{margin:0 0 6px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 #ols-inbox .ols-player-reel{max-width:300px;max-height:70vh}
 #ols-inbox .ols-read-images img.zoomed{max-width:100%;width:100%;max-height:none;flex:1 0 100%}
+#ols-inbox .ols-actions{display:flex;gap:4px;margin:-8px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--ols-line,#e0e0e0)}
+#ols-inbox .ols-act{height:30px;padding:0 12px;border:1px solid #d1d1d1;border-radius:4px;background:#fff;color:var(--ols-text,#242424);font:400 13px var(--ols-font);cursor:pointer}
+#ols-inbox .ols-act:hover{background:#f5f5f5;border-color:#c7c7c7}
+#ols-inbox .ols-act:first-child::before{content:"\21A9  "}
+#ols-inbox .ols-act:last-child::before{content:"\21AA  "}
+#ols-inbox .ols-compose{margin:0 0 16px;padding:12px;border:1px solid #d1d1d1;border-radius:6px;background:#fff}
+#ols-inbox .ols-compose-row{padding:4px 0;border-bottom:1px solid #f0f0f0;color:var(--ols-sub,#616161);font:400 13px var(--ols-font)}
+#ols-inbox .ols-compose-text{display:block;box-sizing:border-box;width:100%;margin:8px 0;padding:8px;border:1px solid #d1d1d1;border-radius:4px;font:14px/20px var(--ols-font);resize:vertical}
+#ols-inbox .ols-compose-text:focus{outline:none;border-color:var(--ols-blue,#0f6cbd)}
+#ols-inbox .ols-compose-btns{display:flex;gap:8px;align-items:center}
+#ols-inbox .ols-compose-btns .ols-open{margin-top:0}
+#ols-inbox .ols-compose-btns .ols-tb{height:32px;padding:0 12px;border:1px solid #d1d1d1;border-radius:4px;background:#fff;cursor:pointer}
+#ols-inbox .ols-note{margin:0 0 12px;padding:8px 12px;border-radius:4px;background:#ebf3fc;color:#0f548c;font:400 13px var(--ols-font)}

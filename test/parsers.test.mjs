@@ -222,3 +222,47 @@ test("facebook: comments are read from comment articles, deduped, post body skip
   assert.equal(items[0].time, "21分鐘");
   assert.equal(items[1].from, "李預");
 });
+
+test("youtube: view count is never the sender", () => {
+  const html = `<ytd-rich-item-renderer><yt-lockup-view-model>
+    <a href="/watch?v=cnt111"><img src="https://i.example.com/c.jpg"></a>
+    <yt-lockup-metadata-view-model><h3><a href="/watch?v=cnt111"><span>數字影片</span></a></h3>
+      <button aria-label="前往頻道：真頻道"></button>
+      <yt-content-metadata-view-model><div><span>13萬</span><span>次觀看</span><span>2 天前</span></div></yt-content-metadata-view-model>
+    </yt-lockup-metadata-view-model></yt-lockup-view-model></ytd-rich-item-renderer>`;
+  const [a] = P.youtube(parseHTML(html), "https://www.youtube.com/");
+  assert.equal(a.from, "真頻道");
+  assert.equal(a.time, "2 天前");
+});
+
+test("bahamut: thread page posts become rows", () => {
+  const html = `<h1 class="c-post__header__title">【問題】範例討論</h1>
+    <section class="c-section" id="post_1"><div class="c-post__header__author"><a class="floor">樓主</a><a class="username">甲</a></div>
+      <div class="c-post__header__info"><a class="edittime" data-mtime="x">3 小時前 編輯</a></div>
+      <div class="c-article__content"><div>第一段</div><img class="lazyload" data-src="https://p2.bahamut.com.tw/a.jpg"></div></section>
+    <section class="c-section" id="post_2"><div class="c-post__header__author"><a class="floor">2 樓</a><a class="username">乙</a></div>
+      <div class="c-article__content"><div>回應內容</div></div></section>`;
+  const items = P.bahamut(parseHTML(html), "https://forum.gamer.com.tw/C.php?bsn=1&snA=2");
+  shape(items);
+  assert.equal(items.length, 2);
+  assert.equal(items[0].from, "甲");
+  assert.equal(items[0].subject, "【問題】範例討論");
+  assert.equal(items[0].time, "3 小時前");
+  assert.deepEqual(items[0].images, ["https://p2.bahamut.com.tw/a.jpg"]);
+  assert.equal(items[1].subject, "RE: 【問題】範例討論");
+  assert.equal(items[1].key, "https://forum.gamer.com.tw/C.php?bsn=1&snA=2#post_2");
+});
+
+test("bahamut: forum home board cards become rows", () => {
+  const html = `<div data-rank="1"><a href="https://forum.gamer.com.tw/B.php?bsn=9"><img src="https://p2.bahamut.com.tw/b.jpg"></a>
+    <a href="https://forum.gamer.com.tw/B.php?bsn=9"><h3>白銀之城</h3></a>
+    <div><span><data value="475834">48萬</data></span><span>板主：某人</span></div>
+    <a href="https://forum.gamer.com.tw/C.php?bsn=9&amp;snA=5"><h5>熱門文章標題</h5></a></div>`;
+  const items = P.bahamut(parseHTML(html), "https://forum.gamer.com.tw/");
+  shape(items);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].from, "白銀之城");
+  assert.equal(items[0].subject, "熱門文章標題");
+  assert.equal(items[0].href, "https://forum.gamer.com.tw/C.php?bsn=9&snA=5");
+  assert.match(items[0].preview, /板主：某人/);
+});

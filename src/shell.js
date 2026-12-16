@@ -28,7 +28,7 @@
     for (const id of ids) document.getElementById(id)?.remove();
     const header = el("div", { id: "ols-header" }, [
       el("div", { class: "ols-waffle", "aria-hidden": "true" }, [el("span"), el("span"), el("span")]),
-      el("div", { class: "ols-app", text: "OwOlook" }),
+      el("div", { class: "ols-app", text: t("郵件") }),
       el("div", { class: "ols-search" }, [
         el("span", { class: "ols-search-icon" }),
         el("input", { class: "ols-search-input", type: "search", placeholder: t("搜尋收件匣"), "aria-label": t("搜尋收件匣"), autocomplete: "off" })
@@ -54,14 +54,38 @@
         ])
       ])
     ]);
-    const ribbon = el("div", { id: "ols-ribbon" }, [
-      el("div", { class: "ols-tabs" }, ["檔案", "首頁", "檢視", "說明"].map((w) => el("span", { class: "ols-tab" + (w === "首頁" ? " active" : ""), text: t(w) }))),
-      el("div", { class: "ols-toolbar" }, [
+    const toolbar = el("div", { class: "ols-toolbar" });
+    const tb = (text, onclick, title) => el("button", { class: "ols-tb", text: t(text), title: title ? t(title) : "", onclick });
+    const send = (name) => () => document.dispatchEvent(new CustomEvent(name));
+    const TOOLS = {
+      檔案: () => [tb("顯示原網頁", () => chrome.storage.local.set({ enabled: false }), "Alt+Shift+M 可再打開"), tb("重新整理", () => location.reload())],
+      首頁: () => [
         el("button", { class: "ols-tb-new", text: t("新郵件"), onclick: () => state.site?.onNew?.() }),
-        el("button", { class: "ols-tb", text: t("刪除"), title: t("從清單移除所選項目（只在這個畫面）"), onclick: () => document.dispatchEvent(new CustomEvent("ols-delete")) }),
-        el("button", { class: "ols-tb", text: t("全部標記為已讀"), onclick: () => document.dispatchEvent(new CustomEvent("ols-markread")) })
-      ])
-    ]);
+        tb("刪除", send("ols-delete"), "從清單移除所選項目（只在這個畫面）"),
+        tb("全部標記為已讀", send("ols-markread")),
+        tb("回覆", send("ols-reply")),
+        tb("轉寄", send("ols-forward"))
+      ],
+      檢視: () => [
+        tb("隱藏／顯示圖片", () => chrome.storage.local.get("dimImages", (v) => chrome.storage.local.set({ dimImages: v.dimImages !== true }))),
+        tb("重新整理", () => location.reload())
+      ],
+      說明: () => [
+        el("span", { class: "ols-tb-note", text: t("Esc：切換假收件匣　Alt+Shift+M：開關外觀　↑↓：上一封／下一封") })
+      ]
+    };
+    const tabs = el("div", { class: "ols-tabs" });
+    const pick = (w) => {
+      for (const n of tabs.children) n.classList.toggle("active", n.dataset.tab === w);
+      toolbar.replaceChildren(...TOOLS[w]());
+    };
+    for (const w of Object.keys(TOOLS)) {
+      const tab = el("button", { class: "ols-tab", type: "button", text: t(w), onclick: () => pick(w) });
+      tab.dataset.tab = w;
+      tabs.append(tab);
+    }
+    pick("首頁");
+    const ribbon = el("div", { id: "ols-ribbon" }, [tabs, toolbar]);
     const rail = el("div", { id: "ols-rail" }, [
       el("span", { class: "ols-rail-btn ols-rail-mail active" }),
       el("span", { class: "ols-rail-btn ols-rail-cal" }),
@@ -69,7 +93,6 @@
       el("span", { class: "ols-rail-btn ols-rail-todo" })
     ]);
     const folders = el("nav", { id: "ols-folders" }, [
-      el("button", { class: "ols-new", text: t("新增郵件"), onclick: () => state.site?.onNew?.() }),
       el("div", { class: "ols-folder-group", text: t("我的最愛") }),
       el("div", { id: "ols-folder-list" }),
       el("div", { class: "ols-folder-group ols-folder-group-sp", text: t("偽裝畫面") }),
@@ -80,6 +103,17 @@
     q.addEventListener("keydown", (e) => e.stopPropagation());
     document.body.prepend(header, ribbon, rail, folders);
   }
+
+  addEventListener(
+    "keydown",
+    (e) => {
+      if (!e.altKey || !e.shiftKey || e.ctrlKey || e.metaKey || e.code !== "KeyM") return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      chrome.runtime.sendMessage({ type: "toggle-skin" }).catch(() => {});
+    },
+    true
+  );
 
   document.addEventListener("click", () => {
     document.getElementById("ols-menu")?.classList.remove("open");

@@ -81,7 +81,7 @@
     "104": under("/jobs/search"),
     X: () => ["/", "/home", "/explore"].includes(location.pathname) || /\/status\/\d+/.test(location.pathname) || (/^\/[^/]+\/?$/.test(location.pathname) && !under("/i/")()),
     Reddit: () => home() || /\/comments\//.test(location.pathname) || /^\/r\/[^/]+\/?(hot|new|top|best|rising)?\/?$/.test(location.pathname) || under("/r/popular")() || under("/r/all")(),
-    "巴哈姆特": () => (host === "forum.gamer.com.tw" ? location.pathname.startsWith("/B.php") : home())
+    "巴哈姆特": () => (host === "forum.gamer.com.tw" ? home() || /^\/[BC]\.php/.test(location.pathname) : home())
   };
   const isList = LIST[known];
 

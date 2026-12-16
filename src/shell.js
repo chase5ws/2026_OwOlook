@@ -155,8 +155,10 @@
     ROOT.classList.remove("ols-boot");
   }
 
+  let holdCover = false;
+
   function cover() {
-    if (!state.on) return;
+    if (!state.on || holdCover) return;
     ROOT.classList.add("ols-on", "ols-boot");
     clearTimeout(window.__olsBootTimer);
     window.__olsBootTimer = setTimeout(uncover, COVER_MS);
@@ -276,6 +278,9 @@
     },
     setFolders,
     cover,
+    hold: (v) => {
+      holdCover = !!v;
+    },
     uncover,
     isOn: () => state.on,
     tameAccents,

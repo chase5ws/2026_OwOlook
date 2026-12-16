@@ -133,13 +133,13 @@
     let moreComments = null;
     let commentTimer = 0;
 
-    function commentsBox(it) {
+    function commentsBox(it, loader, delay) {
       const body = el("div", { class: "ols-cbox-body", text: t("載入留言中…") });
       const box = el("div", { class: "ols-cbox" }, [el("div", { class: "ols-cbox-head", text: t("留言") }), body]);
       const key = it.key;
       commentTimer = setTimeout(async () => {
         try {
-          const list = await window.OfficeComments.load(it.href);
+          const list = await (loader || (() => window.OfficeComments.load(it.href)))();
           if (selected !== key) return;
           body.replaceChildren();
           if (!list.length) {
@@ -150,7 +150,7 @@
           const chunk = () => {
             for (const c of list.slice(shown, shown + 12)) {
               const row = el("div", { class: "ols-cmt" }, [
-                el("div", { class: "ols-cmt-head", text: ["u/" + c.author, c.time ? ago(c.time) : "", c.score != null ? c.score + " \u25b2" : ""].filter(Boolean).join(" · ") })
+                el("div", { class: "ols-cmt-head", text: [c.timeText ? c.author : "u/" + c.author, c.timeText || (c.time ? ago(c.time) : ""), c.score != null ? c.score + " \u25b2" : ""].filter(Boolean).join(" · ") })
               ]);
               row.style.marginLeft = c.depth * 16 + "px";
               for (const line of c.body.split("\n")) if (line.trim()) row.append(el("p", { text: line }));
@@ -163,7 +163,7 @@
         } catch {
           if (selected === key) body.textContent = t("無法載入留言");
         }
-      }, 500);
+      }, delay == null ? 500 : delay);
       return box;
     }
 
@@ -237,8 +237,10 @@
         }
         parts.push(imgs);
       }
-      if (it.href && /^https:\/\//.test(it.href) && /\/comments\/|\/status\/\d+|\/post\/[\w-]+/.test(it.href) && !window.OfficeComments?.supports(it.href) && it.href.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0]) {
-        parts.push(el("button", { class: "ols-open ols-comments", text: t("查看留言"), onclick: () => opts.open(it.href) }));
+      if (opts.thread && it.href && /^https:\/\//.test(it.href) && /\/status\/\d+|\/post\/[\w-]+/.test(it.href) && !window.OfficeComments?.supports(it.href) && it.href.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0]) {
+        const btn = el("button", { class: "ols-open ols-comments", text: t("查看留言") });
+        btn.addEventListener("click", () => btn.replaceWith(commentsBox(it, () => opts.thread(it), 0)));
+        parts.push(btn);
       }
       if (it.href && /^https:\/\//.test(it.href)) {
         parts.push(el("button", { class: "ols-open", text: t("在新分頁開啟"), onclick: () => window.open(it.href, "_blank", "noopener") }));
@@ -251,6 +253,7 @@
     function select(key) {
       const r = rows.get(key);
       if (!r) return;
+      if (selected !== key) opts.leave?.();
       if (selected && rows.get(selected)) rows.get(selected).node.classList.remove("selected");
       selected = key;
       read.add(key);
@@ -489,7 +492,7 @@
   }
 
   function create(opts) {
-    const real = view("ols-real", { open: opts.open, more: opts.more });
+    const real = view("ols-real", { open: opts.open, more: opts.more, thread: opts.thread, leave: opts.leave });
     const root = el("div", { id: "ols-inbox" }, [real.root]);
     let fake = null;
     const syncFake = () => {

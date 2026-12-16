@@ -333,12 +333,72 @@
   let lastParse = 0;
   let parseCost = 0;
 
+  let threadMode = false;
+  let listUrl = "";
+  let threadAt = 0;
+  const pathOf = (h) => {
+    try {
+      return new URL(h, location.href).pathname;
+    } catch {
+      return "";
+    }
+  };
+  const waitFor = (fn, ms, step) =>
+    new Promise((res) => {
+      const t0 = performance.now();
+      const id = setInterval(() => {
+        let v = null;
+        try {
+          v = fn();
+        } catch {}
+        if (v || performance.now() - t0 > ms) {
+          clearInterval(id);
+          res(v || null);
+        }
+      }, step);
+    });
+
+  async function leaveThread() {
+    if (!threadMode) return;
+    if (location.href !== listUrl) {
+      history.back();
+      await waitFor(() => location.href === listUrl, 3000, 150);
+    }
+    threadMode = false;
+    pageUrl = location.href;
+    window.OfficeSkin.hold(false);
+  }
+
+  async function openThread(it) {
+    if (threadMode || !parse) throw new Error("busy");
+    const want = pathOf(it.href);
+    const a = [...document.body.querySelectorAll("a[href]")].find((x) => !x.closest("#ols-inbox,#ols-header,#ols-ribbon,#ols-folders") && pathOf(x.getAttribute("href")) === want);
+    if (!a) throw new Error("no link");
+    threadMode = true;
+    threadAt = performance.now();
+    listUrl = location.href;
+    window.OfficeSkin.hold(true);
+    a.click();
+    const ok = await waitFor(() => pathOf(location.href) === want && parse(document, location.href).length > 0, 7000, 400);
+    if (!ok) {
+      await leaveThread();
+      throw new Error("timeout");
+    }
+    await waitFor(() => false, 1500, 500);
+    const items = parse(document, location.href).filter((x) => x.key !== it.key);
+    return items.map((x) => ({ author: x.from, body: x.body, depth: 0, timeText: x.time }));
+  }
+
   function ensureInbox() {
     if (!inbox) {
       inbox = window.OfficeInbox.create({
         open: (href) => location.assign(href),
         onSaved: () => folders(),
-        more: () => scrollTo(0, (document.scrollingElement || ROOT).scrollHeight)
+        thread: openThread,
+        leave: leaveThread,
+        more: () => {
+          if (!threadMode) scrollTo(0, (document.scrollingElement || ROOT).scrollHeight);
+        }
       });
     }
     if (document.body && !inbox.root.isConnected) document.body.append(inbox.root);
@@ -358,6 +418,14 @@
 
   function tick() {
     if (!isOn() || !document.body || !parse) return;
+    if (threadMode) {
+      if (location.href === listUrl && performance.now() - threadAt > 3000) {
+        threadMode = false;
+        window.OfficeSkin.hold(false);
+      }
+      pageUrl = location.href;
+      return;
+    }
     lastTick = performance.now();
     ensureInbox();
     if (location.href !== pageUrl) {

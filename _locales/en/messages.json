@@ -3,10 +3,10 @@
     "message": "OwOlook"
   },
   "extDescription": {
-    "message": "Restyle web pages as a mail inbox. Visual only, no data sent. By Chase Tseng: github.com/chase5ws/2026_OwOlook"
+    "message": "A fun mail-inbox look for your browser. Visual only, nothing sent. By Chase Tseng: github.com/chase5ws/2026_OwOlook"
   },
   "actionTitle": {
-    "message": "OwOlook: toggle the skin"
+    "message": "OwOlook: settings"
   },
   "cmdToggle": {
     "message": "Toggle OwOlook"

@@ -2,7 +2,8 @@
   const ROOT = document.documentElement;
   try {
     if (localStorage.getItem("ols-on") === "0") return;
+    const k = localStorage.getItem("ols-k");
+    if (k) ROOT.style.setProperty("--ols-k", k);
   } catch {}
-  ROOT.classList.add("ols-on", "ols-boot");
-  window.__olsBootTimer = setTimeout(() => ROOT.classList.remove("ols-boot"), 10000);
+  ROOT.classList.add("ols-on");
 })();

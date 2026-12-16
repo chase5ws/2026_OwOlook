@@ -1,0 +1,5 @@
+html.ols-on{--ols-k:.7;--ols-hue:0deg;filter:hue-rotate(calc(var(--ols-hue) * var(--ols-k))) saturate(calc(1 - .55 * var(--ols-k)))}
+html.ols-on.ols-cover,html.ols-on.ols-boss{filter:none}
+html.ols-on img,html.ols-on video,html.ols-on canvas,html.ols-on picture,html.ols-on svg image{filter:hue-rotate(calc(-1 * var(--ols-hue) * var(--ols-k))) saturate(calc(1 / (1 - .55 * var(--ols-k))))}
+html.ols-on body{font-family:"Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,"Microsoft JhengHei","PingFang TC",sans-serif}
+html.ols-on ::selection{background:#c7e0f4;color:#242424}

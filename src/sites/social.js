@@ -88,7 +88,7 @@
     "104": under("/jobs/search"),
     X: () => ["/", "/home", "/explore"].includes(location.pathname) || /\/status\/\d+/.test(location.pathname) || (/^\/[^/]+\/?$/.test(location.pathname) && !under("/i/")()),
     Reddit: () => home() || /\/comments\//.test(location.pathname) || /^\/r\/[^/]+\/?(hot|new|top|best|rising)?\/?$/.test(location.pathname) || under("/r/popular")() || under("/r/all")(),
-    "蝦皮": () => under("/search")() || /^\/[^/]+-cat\./.test(location.pathname),
+    "蝦皮": () => home() || under("/search")() || /^\/[^/]+-cat\./.test(location.pathname),
     "巴哈姆特": () => (host === "forum.gamer.com.tw" ? location.pathname.startsWith("/B.php") : home())
   };
   const isList = LIST[known];

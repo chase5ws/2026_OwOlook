@@ -1,6 +1,6 @@
 (() => {
   const P = globalThis.OfficeParsers;
-  const { textLines, visible, item, images, cut } = P.util;
+  const { textLines, visible, item, images, cut, clean } = P.util;
   const PRODUCT = /-i\.(\d+)\.(\d+)/;
   const PRICE = /^\$?\s*[\d,]+(?:\s*-\s*\$?\s*[\d,]+)?$/;
   const SOLD = /已售出|sold/i;
@@ -38,6 +38,28 @@
       it.preview = cut([price && "$" + price.replace(/^\$\s*/, ""), sold, ...rest].filter(Boolean).join("・"), 200);
       out.push(it);
     }
+    if (!out.length) hub(root, base, out);
     return out;
   };
+
+  function hub(root, base, out) {
+    const seen = new Set();
+    const add = (a, from) => {
+      const text = clean(a.textContent);
+      if (!text || text.length > 40 || !visible(a)) return;
+      let href = "";
+      try {
+        const u = new URL(a.getAttribute("href"), base);
+        if (u.protocol !== "https:" || u.hostname !== "shopee.tw") return;
+        href = u.href;
+      } catch {
+        return;
+      }
+      if (seen.has(href)) return;
+      seen.add(href);
+      out.push(item({ key: href, href, from, subject: text, lines: [] }));
+    };
+    for (const a of root.querySelectorAll('a[href*="/search?keyword="]')) add(a, "蝦皮 · 熱門搜尋");
+    for (const a of root.querySelectorAll('a[href*="-cat."]')) add(a, "蝦皮 · 分類");
+  }
 })();

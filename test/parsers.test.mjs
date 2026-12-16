@@ -227,3 +227,12 @@ test("reddit: thread page shows the post then its comments", () => {
   assert.equal(items[1].time, "2 小時前");
   assert.equal(items[2].from, "\u21b3 u/bob");
 });
+
+test("shopee: home page without products lists hot searches and categories", () => {
+  const items = P.shopee(load("shopee-home"), "https://shopee.tw/");
+  shape(items);
+  assert.equal(items.length, 2);
+  assert.equal(items[0].subject, "無線耳機");
+  assert.equal(items[0].from, "蝦皮 · 熱門搜尋");
+  assert.equal(items[1].from, "蝦皮 · 分類");
+});

@@ -92,10 +92,6 @@ To add a site: add its domain, folders and a parser in `src/sites/social.js`, th
 
 The version is `0.9.N`, where N is the number of GitHub commits. A git hook (`.githooks/pre-commit`, enabled with `npm run setup`) updates `manifest.json` and `package.json` on every commit, and the popup shows it at the bottom.
 
-## 版本號
-
-版本號是 `0.9.N`，N 是 GitHub 的提交次數。每次提交時，git hook（`.githooks/pre-commit`，用 `npm run setup` 啟用）會自動更新 `manifest.json` 和 `package.json`，彈出視窗最下面也會顯示。
-
 ## License
 
 MIT
@@ -181,6 +177,10 @@ npm run icons     # 重新產生圖示
 ```
 
 結構與新增網站的方法，請見上方英文的「Development」一節（檔案名稱相同）。
+
+## 版本號
+
+版本號是 `0.9.N`，N 是 GitHub 的提交次數。每次提交時，git hook（`.githooks/pre-commit`，用 `npm run setup` 啟用）會自動更新 `manifest.json` 和 `package.json`，彈出視窗最下面也會顯示。
 
 ## License
 

@@ -35,6 +35,8 @@
       ["社團", "folder", "/groups/feed/", under("/groups")],
       ["朋友", "folder", "/friends", under("/friends")],
       ["影片", "folder", "/watch/", under("/watch")],
+      ["通知", "folder", "/notifications/", under("/notifications")],
+      ["訊息", "folder", "/messages/", under("/messages")],
       ["已儲存", "flag", "/saved/", under("/saved")]
     ],
     Instagram: [
@@ -245,6 +247,7 @@
   const parse = window.OfficeParsers?.[PARSER[known]];
   const PENDING_MS = 2500;
   const SYNC_MS = 8000;
+  const NATIVE = new Set(["X", "Reddit", "104"]);
   let mode = "pending";
   let pageUrl = location.href;
   let pendingSince = performance.now();
@@ -266,6 +269,8 @@
     mode = m;
     ROOT.classList.remove("ols-boot");
     ROOT.classList.toggle("ols-inbox", m === "inbox");
+    ROOT.classList.toggle("ols-native", m === "frame" && NATIVE.has(known));
+    if (m === "frame" && NATIVE.has(known)) restoreShifts();
     if (m === "inbox") restoreShifts();
     else schedule();
   }
@@ -279,7 +284,7 @@
       cover();
       inbox.reset();
       mode = "pending";
-      ROOT.classList.remove("ols-inbox");
+      ROOT.classList.remove("ols-inbox", "ols-native");
       pendingSince = performance.now();
     }
     let items = [];
@@ -307,7 +312,7 @@
   function layout() {
     clearTimeout(timer);
     timer = 0;
-    if (!isOn() || !document.body || mode === "inbox") return;
+    if (!isOn() || !document.body || mode === "inbox" || ROOT.classList.contains("ols-native")) return;
     last = performance.now();
     scan();
     const top = topRow.find((t) => t.wide)?.e;
@@ -349,24 +354,24 @@
     restoreShifts();
     restoreTheme();
     mode = "pending";
-    ROOT.classList.remove("ols-inbox", "ols-boot", "ols-boss", "ols-dim");
+    ROOT.classList.remove("ols-inbox", "ols-boot", "ols-boss", "ols-dim", "ols-native");
     inbox?.root.remove();
     inbox = null;
   }
 
-  let dimOn = true;
+  let dimOn = false;
 
   function dim(on) {
     ROOT.classList.toggle("ols-dim", on && isOn());
   }
 
   chrome.storage.local.get("dimImages", (v) => {
-    dimOn = v.dimImages !== false;
+    dimOn = v.dimImages === true;
     dim(dimOn);
   });
   chrome.storage.onChanged.addListener((c) => {
     if (!("dimImages" in c)) return;
-    dimOn = c.dimImages.newValue !== false;
+    dimOn = c.dimImages.newValue === true;
     dim(dimOn);
   });
 

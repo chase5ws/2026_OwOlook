@@ -58,6 +58,7 @@
     return out;
   }
 
+  const person = (s) => clean(s).replace(/\s*[·•].*$/, "").trim();
   const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
   function item({ key, href, from, lines, time = "", images: imgs = [], subject = "" }) {
@@ -68,7 +69,7 @@
       key,
       href,
       from: from || "",
-      subject: cut(subj, 140),
+      subject: cut(subj.replace(/\s0$/, ""), 140),
       preview: cut(rest.join(" "), 200),
       body: ls.join("\n"),
       time,
@@ -76,7 +77,7 @@
     };
   }
 
-  const NOISE = /^(·|•|\d+([.,]\d+)?\s?[KkMm萬万]?|翻譯|翻译|Translate|See translation|查看翻譯|已驗證|Verified|讚|回覆|分享|Like|Reply|Share|Sponsored|贊助)$/;
+  const NOISE = /^(·|•|\d+([.,]\d+)?\s?[KkMm萬万]?|翻譯|翻译|Translate|See translation|查看翻譯|已驗證|Verified|讚|回覆|分享|Like|Reply|Share|Sponsored|贊助|追蹤|追蹤中|加入|已加入|Follow|Following|Join|Joined|0)$/;
 
-  P.util = { textLines, visible, abs, images, item, clean, cut, NOISE };
+  P.util = { person, textLines, visible, abs, images, item, clean, cut, NOISE };
 })();

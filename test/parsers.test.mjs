@@ -178,3 +178,10 @@ test("reddit: shreddit-post and old.reddit rows, comment pages skipped", () => {
   assert.equal(b.time, "5 小時前");
   assert.deepEqual(P.reddit(load("reddit"), "https://www.reddit.com/r/test/comments/abc/hello/"), []);
 });
+
+test("noise: follow/join buttons, sender suffix and trailing 0 are cleaned", () => {
+  const { person, NOISE, item } = P.util;
+  assert.equal(person("範例粉專 · 追蹤"), "範例粉專");
+  for (const w of ["追蹤", "加入", "Follow", "Join", "0"]) assert.ok(NOISE.test(w), w);
+  assert.equal(item({ key: "k", href: "", from: "a", lines: ["標題 0", "內文"] }).subject, "標題");
+});

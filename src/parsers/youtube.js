@@ -38,9 +38,17 @@
           .filter((s) => s.children.length === 0)
           .map((s) => clean(s.textContent))
           .filter((t) => t && !/^[·•]$/.test(t));
-        from = leaves[0] || "";
-        time = leaves.length > 1 ? leaves[leaves.length - 1] : "";
-        lines = [leaves.slice(1, time ? -1 : undefined).join(" · ")].filter(Boolean);
+        const VIEWS = /(次觀看|次收看|views?|watching|觀看)/i;
+        let rest = leaves;
+        if (leaves.length && VIEWS.test(leaves[0])) {
+          const ch = box.querySelector('a[href^="/@"], a[href^="/channel/"], a[href^="/c/"]');
+          from = ch ? clean(ch.textContent) : "";
+        } else {
+          from = leaves[0] || "";
+          rest = leaves.slice(1);
+        }
+        time = rest.length > 1 ? rest[rest.length - 1] : "";
+        lines = [rest.slice(0, time ? -1 : undefined).join(" · ")].filter(Boolean);
         thumb = lk.querySelector("yt-thumbnail-view-model");
       } else {
         const ch = box.querySelector("ytd-channel-name a") || box.querySelector("ytd-channel-name");
@@ -51,7 +59,9 @@
         lines = [spans.join(" · "), desc ? clean(desc.textContent) : ""].filter(Boolean);
         thumb = box.querySelector("ytd-thumbnail");
       }
-      out.push(item({ key: href, href, from, subject, lines, time, images: thumb ? images(thumb, 1) : [] }));
+      let imgs = thumb ? images(thumb, 1) : [];
+      if (!imgs.length) imgs = ["https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"];
+      out.push(item({ key: href, href, from, subject, lines, time, images: imgs }));
     }
     return out;
   };

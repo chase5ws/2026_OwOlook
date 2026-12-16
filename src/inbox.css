@@ -35,7 +35,7 @@ html.ols-on.ols-boss #ols-inbox .ols-real{display:none}
 #ols-inbox .ols-read-time{color:var(--ols-sub);font-size:12px}
 #ols-inbox .ols-read-body p{margin:0 0 8px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 #ols-inbox .ols-read-images{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-#ols-inbox .ols-read-images img{max-width:100%;max-height:420px;border-radius:4px;object-fit:contain}
+#ols-inbox .ols-read-images img{max-width:100%;max-height:240px;border-radius:4px;object-fit:contain}
 #ols-inbox .ols-open{margin-top:12px;height:32px;padding:0 16px;border:0;border-radius:4px;background:var(--ols-blue);color:#fff;font:600 14px var(--ols-font);cursor:pointer}
 #ols-inbox .ols-open:hover{background:var(--ols-blue-dark)}
 #ols-inbox .ols-playable{position:relative;display:inline-flex;max-width:100%;min-width:240px;min-height:135px;background:#f3f2f1;border-radius:4px;cursor:pointer}

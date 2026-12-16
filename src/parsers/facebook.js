@@ -1,9 +1,19 @@
 (() => {
   const P = globalThis.OfficeParsers;
-  const { textLines, visible, abs, images, item, clean, NOISE } = P.util;
+  const { person, textLines, visible, abs, images, item, clean, NOISE } = P.util;
   const PERMA = /\/posts\/|\/permalink\/|story_fbid|\/reel\/|\/videos\/|\/watch\/?\?v=/;
 
   const NEWPERMA = /\/photo\/?\?fbid=|\/groups\/[^/]+\/posts\/|\/permalink|\/posts\/|\/reel\/|\/videos\//;
+
+  const TIME = /^(\d+\s?(秒|分鐘?|小時|天|週|周|個月|年|s|m|h|d|w|mins?|hrs?)|剛剛|昨天|Just now|Yesterday)$/i;
+  function findTime(box) {
+    for (const n of box.querySelectorAll("a, span, abbr")) {
+      if (n.children.length) continue;
+      const t = clean(n.textContent);
+      if (t.length <= 12 && TIME.test(t)) return t;
+    }
+    return "";
+  }
 
   function keyOf(href) {
     try {
@@ -36,9 +46,9 @@
       if (seen.has(key)) continue;
       seen.add(key);
       const fa = box.querySelector("h2 a, h3 a, strong a");
-      const from = fa ? clean(fa.textContent) : "";
+      const from = fa ? person(fa.textContent) : "";
       const lt = clean(link.textContent);
-      const time = lt.length > 0 && lt.length <= 24 ? lt : "";
+      const time = lt.length > 0 && lt.length <= 24 && !/^\d+$/.test(lt) ? lt : findTime(box);
       let lines = [];
       const msg = box.querySelector('[data-ad-preview="message"]');
       if (msg) lines = textLines(msg);
@@ -63,7 +73,7 @@
       if (posts.some((o) => o !== box && o.contains(box))) continue;
       if (!visible(box)) continue;
       const pn = box.querySelector(role("profile_name"));
-      const from = clean(pn.textContent);
+      const from = person(pn.textContent);
       let lines = [];
       const sm = box.querySelector(role("story_message"));
       if (sm) lines = textLines(sm);
@@ -86,7 +96,7 @@
       const key = href ? keyOf(href) : from + " " + lines.join(" ").slice(0, 40);
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push(item({ key, href, from, lines, time: "", images: images(box) }));
+      out.push(item({ key, href, from, lines, time: findTime(box), images: images(box) }));
     }
     return out;
   };

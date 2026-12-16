@@ -146,7 +146,7 @@
       return node;
     }
 
-    function update(items) {
+    let update = function (items) {
       let prev = null;
       for (const it of items) {
         let r = rows.get(it.key);
@@ -169,7 +169,7 @@
       count.textContent = rows.size ? String(rows.size) : "";
       if (!selected) showEmpty();
       moreIfShort();
-    }
+    };
 
     function moreIfShort() {
       if (!opts.more) return;
@@ -258,15 +258,36 @@
       showEmpty();
     }
 
+    let query = "";
+    function applyFilter() {
+      const q = query.trim().toLowerCase();
+      for (const r of rows.values()) r.node.style.display = !q || r.node.textContent.toLowerCase().includes(q) ? "" : "none";
+    }
+    if (cls === "ols-real") document.addEventListener("ols-search", (e) => { query = String(e.detail || ""); applyFilter(); });
+    const baseUpdate = update;
+    update = (items) => { baseUpdate(items); if (query) applyFilter(); };
+
     showEmpty();
     return { root, update, reset, sync, size: () => rows.size, top: () => list.scrollTo({ top: 0 }) };
   }
 
   function create(opts) {
     const real = view("ols-real", { open: opts.open, more: opts.more });
-    const fake = view("ols-fake", { open: opts.open });
-    fake.update(FAKE);
-    const root = el("div", { id: "ols-inbox" }, [real.root, fake.root]);
+    const root = el("div", { id: "ols-inbox" }, [real.root]);
+    let fake = null;
+    const syncFake = () => {
+      const boss = document.documentElement.classList.contains("ols-boss");
+      if (boss && !fake) {
+        fake = view("ols-fake", { open: opts.open });
+        fake.update(FAKE);
+        root.append(fake.root);
+      } else if (!boss && fake) {
+        fake.root.remove();
+        fake = null;
+      }
+    };
+    new MutationObserver(syncFake).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    syncFake();
     return {
       root,
       update: real.update,

@@ -28,9 +28,12 @@
     const header = el("div", { id: "ols-header" }, [
       el("div", { class: "ols-waffle", "aria-hidden": "true" }, [el("span"), el("span"), el("span")]),
       el("div", { class: "ols-app", text: "郵件" }),
-      el("div", { class: "ols-search" }, [el("span", { class: "ols-search-icon" }), el("span", { text: "搜尋" })]),
+      el("div", { class: "ols-search" }, [
+        el("span", { class: "ols-search-icon" }),
+        el("input", { class: "ols-search-input", type: "search", placeholder: "搜尋收件匣", "aria-label": "搜尋收件匣", autocomplete: "off" })
+      ]),
       el("div", { class: "ols-header-right" }, [
-        el("span", { class: "ols-me", text: "Me" })
+        el("button", { class: "ols-native-btn", title: "關閉 Outlook 外觀（Alt+Shift+M 可再打開）", text: "顯示原網頁", onclick: () => chrome.storage.local.set({ enabled: false }) })
       ])
     ]);
     const rail = el("div", { id: "ols-rail" }, [
@@ -46,6 +49,9 @@
       el("div", { class: "ols-folder-group ols-folder-group-sp", text: "偽裝畫面" }),
       el("div", { id: "ols-disguise-list" }, window.OfficeDisguise ? window.OfficeDisguise.buttons(el) : [])
     ]);
+    const q = header.querySelector(".ols-search-input");
+    q.addEventListener("input", () => document.dispatchEvent(new CustomEvent("ols-search", { detail: q.value })));
+    q.addEventListener("keydown", (e) => e.stopPropagation());
     document.body.prepend(header, rail, folders);
   }
 

@@ -8,7 +8,9 @@ html.ols-on .ols-app{width:calc(var(--ols-rail-w) + var(--ols-folders-w) - 60px)
 html.ols-on .ols-search{flex:0 1 560px;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:4px;background:#fff;color:var(--ols-sub);font:400 14px var(--ols-font);}
 html.ols-on .ols-search-icon{width:12px;height:12px;border:2px solid var(--ols-blue);border-radius:50%;box-sizing:border-box;}
 html.ols-on .ols-header-right{margin-left:auto;display:flex;align-items:center;gap:16px;}
-html.ols-on .ols-me{width:32px;height:32px;border-radius:50%;background:#c19c00;display:grid;place-items:center;font:600 12px var(--ols-font);}
+html.ols-on .ols-native-btn{height:28px;padding:0 12px;border:1px solid rgba(255,255,255,.6);border-radius:4px;background:transparent;color:#fff;font:400 13px var(--ols-font);cursor:pointer}
+html.ols-on .ols-native-btn:hover{background:rgba(255,255,255,.15)}
+html.ols-on .ols-search-input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--ols-text);font:400 14px var(--ols-font)}
 html.ols-on #ols-rail{display:flex;flex-direction:column;align-items:center;gap:8px;position:fixed;top:var(--ols-header-h);left:0;bottom:0;width:var(--ols-rail-w);padding-top:12px;background:var(--ols-bg);z-index:2147482999;box-sizing:border-box;}
 html.ols-on .ols-rail-btn{width:20px;height:18px;margin:7px 0;border:2px solid #616161;border-radius:3px;box-sizing:border-box;}
 html.ols-on .ols-rail-btn.active{border-color:var(--ols-blue);box-shadow:-14px 0 0 -9px var(--ols-blue);}
@@ -45,7 +47,9 @@ html.ols-on #ols-disguise .ols-dg-sub{font-size:15px;opacity:.75}
 html.ols-on #ols-disguise.ols-dg-win .ols-dg-sub{font-size:20px;opacity:1;font-weight:300}
 html.ols-on #ols-disguise .ols-dg-warn{font-size:14px;opacity:.6}
 html.ols-on #ols-disguise.ols-dg-win .ols-dg-warn{opacity:.9;font-weight:300}
-html.ols-on #ols-disguise .ols-dg-bar{width:260px;height:5px;border-radius:3px;background:#3a3a3c;overflow:hidden}
+html.ols-on #ols-disguise.ols-dg-mac{gap:14px}
+html.ols-on #ols-disguise.ols-dg-mac .ols-dg-sub{font-size:12px;color:#8e8e93;opacity:1}
+html.ols-on #ols-disguise .ols-dg-bar{width:200px;height:4px;border-radius:3px;background:#3a3a3c;overflow:hidden}
 html.ols-on #ols-disguise .ols-dg-fill{height:100%;background:#fff;transition:width 1s}
 html.ols-on #ols-disguise .ols-dg-spin{position:relative;width:48px;height:48px}
 html.ols-on #ols-disguise .ols-dg-spin i{position:absolute;inset:0;animation:ols-dg-rot 2.4s infinite cubic-bezier(.4,.2,.4,.8);opacity:0}
@@ -55,3 +59,5 @@ html.ols-on #ols-disguise .ols-dg-spin i:nth-child(3){animation-delay:.3s}
 html.ols-on #ols-disguise .ols-dg-spin i:nth-child(4){animation-delay:.45s}
 html.ols-on #ols-disguise .ols-dg-spin i:nth-child(5){animation-delay:.6s}
 @keyframes ols-dg-rot{0%{transform:rotate(0);opacity:1}70%{transform:rotate(360deg);opacity:1}100%{transform:rotate(360deg);opacity:0}}
+html.ols-on.ols-native:not(.ols-boss) #ols-header,html.ols-on.ols-native:not(.ols-boss) #ols-rail,html.ols-on.ols-native:not(.ols-boss) #ols-folders{display:none!important}
+html.ols-on.ols-native:not(.ols-boss) body{padding:0!important;background:revert!important}

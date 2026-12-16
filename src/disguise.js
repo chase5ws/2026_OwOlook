@@ -49,10 +49,11 @@
     if (v.os === "mac") spin.append(fill);
     else for (let i = 0; i < 5; i++) spin.append(mk("i"));
     const warn = mk("div", "ols-dg-warn", v.os === "mac" ? "請勿關閉電腦或蓋上螢幕。" : "請勿關閉電腦。這可能需要一段時間。");
-    node.append(title, spin, sub, warn);
+    if (v.os === "mac") node.append(spin, sub);
+    else node.append(title, spin, sub, warn);
     const paint = () => {
       fill.style.width = pct + "%";
-      sub.textContent = v.os === "mac" ? `預計剩餘 ${remaining(v, pct)}` : `${Math.floor(pct)}% 完成`;
+      sub.textContent = v.os === "mac" ? `剩餘${remaining(v, pct).replace("約 ", "約")}` : `${Math.floor(pct)}% 完成`;
     };
     paint();
     timer = setInterval(() => {

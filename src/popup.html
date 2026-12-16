@@ -6,8 +6,8 @@
   body { margin: 0; width: 300px; font: 14px "Segoe UI", "Microsoft JhengHei", sans-serif; color: #242424; }
   header { display: flex; align-items: center; justify-content: space-between; margin: 12px 16px 4px; }
   h1 { font-size: 13px; font-weight: 600; color: #616161; margin: 0; }
-  .langs { display: flex; border: 1px solid #c8c8c8; border-radius: 4px; overflow: hidden; }
-  .langs button { border: 0; background: #fff; padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer; color: #424242; }
+  .langs { display: flex; flex: none; border: 1px solid #c8c8c8; border-radius: 4px; overflow: hidden; }
+  .langs button { min-width: 44px; text-align: center; border: 0; background: #fff; padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer; color: #424242; }
   .langs button[aria-pressed="true"] { background: #0f6cbd; color: #fff; }
   .row { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; }
   .sw { position: relative; width: 40px; height: 22px; border: 0; border-radius: 11px; background: #bdbdbd; cursor: pointer; padding: 0; flex: none; transition: background .15s; }
@@ -16,12 +16,13 @@
   .sw[aria-checked="true"]::after { transform: translateX(18px); }
   .sw:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 2px; }
   p { margin: 4px 16px 12px; font-size: 12px; color: #616161; }
-  footer { display: flex; align-items: baseline; gap: 6px; padding: 12px 16px 14px; border-top: 1px solid #e1dfdd; font-size: 13px; }
-  .links { flex: 1; line-height: 1.7; }
-  footer a { color: #0f6cbd; text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
+  footer { padding: 12px 16px 14px; border-top: 1px solid #e1dfdd; }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  footer a { display: block; padding: 6px 4px; border: 1px solid #e1dfdd; border-radius: 4px; text-align: center; font-size: 13px; color: #0f6cbd; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer a.plain { color: #616161; border-style: dashed; }
+  footer a:hover { background: #ebf3fc; border-color: #0f6cbd; }
   footer a:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 2px; }
-  .sep { color: #a19f9d; margin: 0 4px; }
+  p { min-height: 36px; }
 </style>
 </head>
 <body>

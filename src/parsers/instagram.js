@@ -22,6 +22,16 @@
         from = clean(a.textContent);
         if (from) break;
       }
+      if (!from) {
+        for (const a of box.querySelectorAll('a[href^="/"]')) {
+          const h = a.getAttribute("href") || "";
+          const um = /^\/([\w.]+)\/?$/.exec(h);
+          if (um && !/^(p|reel|reels|explore|direct|accounts|stories)$/.test(um[1])) {
+            from = clean(a.textContent) || um[1];
+            break;
+          }
+        }
+      }
       const t = box.querySelector("time");
       const time = t ? clean(t.textContent) || clean(t.getAttribute("title")) : "";
       const lines = [];

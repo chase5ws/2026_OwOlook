@@ -16,12 +16,24 @@
     return e;
   };
 
+  let full = false;
+
   function hide() {
     clearInterval(timer);
     timer = 0;
     node?.remove();
     node = null;
     removeEventListener("keydown", onKey, true);
+    removeEventListener("fullscreenchange", onFull);
+    if (full && document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(() => {});
+    full = false;
+  }
+
+  function onFull() {
+    if (!document.fullscreenElement) {
+      full = false;
+      hide();
+    }
   }
 
   function onKey(e) {
@@ -76,10 +88,16 @@
     node.addEventListener("click", hide);
     document.body.append(node);
     addEventListener("keydown", onKey, true);
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().then(() => {
+        full = true;
+        addEventListener("fullscreenchange", onFull);
+      }).catch(() => {});
+    }
   }
 
   function buttons(el) {
-    return VARIANTS.map((v) => el("button", { class: "ols-folder ols-dg-btn", onclick: () => show(v.id) }, [el("span", { class: "ols-folder-icon ols-fi-folder" }), el("span", { class: "ols-folder-name", text: v.folder })]));
+    return VARIANTS.map((v) => el("button", { class: "ols-folder ols-dg-btn", onclick: () => show(v.id) }, [el("span", { class: "ols-folder-icon ols-fi-folder" }), el("span", { class: "ols-folder-name", text: v.folder }), el("span", { class: "ols-dg-tag ols-dg-tag-" + v.os, text: (v.os === "mac" ? "Mac" : "Win") + " " + v.hours + "h" })]));
   }
 
   window.OfficeDisguise = { VARIANTS, show, hide, buttons };

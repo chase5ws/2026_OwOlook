@@ -53,7 +53,8 @@ To update, click reload on the extension at `chrome://extensions`, then refresh 
 
 Chase Tseng
 
-- GitHub: https://github.com/chase5ws
+- Project: https://github.com/chase5ws/2026_OwOlook
+- GitHub profile: https://github.com/chase5ws
 - Website: https://chase5ws.com
 - LinkedIn: https://www.linkedin.com/in/chase5ws/
 - Questions and bug reports: support@chase5ws.com, or open an issue or PR
@@ -148,7 +149,8 @@ Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104 人�
 
 Chase Tseng
 
-- GitHub：https://github.com/chase5ws
+- 專案：https://github.com/chase5ws/2026_OwOlook
+- GitHub 個人頁：https://github.com/chase5ws
 - 網站：https://chase5ws.com
 - LinkedIn：https://www.linkedin.com/in/chase5ws/
 - 問題與錯誤回報：support@chase5ws.com，或直接開 issue／PR

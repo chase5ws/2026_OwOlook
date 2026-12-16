@@ -54,6 +54,8 @@
     "(無主旨)": "(No subject)",
     "取消收藏": "Remove from saved",
     "點一下播放": "Click to play",
+    "個人網站": "Personal website",
+    "專案（GitHub）": "Project (GitHub)",
     "查看留言": "View comments",
     "留言": "Comments",
     "載入留言中…": "Loading comments…",

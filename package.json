@@ -1,11 +1,13 @@
 {
   "name": "mail-skin",
-  "version": "0.8.0",
+  "version": "0.9.56",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "version": "node scripts/bump-version.mjs",
+    "setup": "git config core.hooksPath .githooks"
   },
   "license": "MIT"
 }

@@ -1,0 +1,2 @@
+#!/bin/sh
+node scripts/bump-version.mjs --next >/dev/null && git add manifest.json package.json

@@ -123,3 +123,5 @@ document.querySelectorAll("a[data-ext]").forEach((a) =>
     chrome.tabs.create({ url: a.href });
   })
 );
+
+document.getElementById("ver").textContent = "v" + chrome.runtime.getManifest().version;

@@ -2,36 +2,37 @@
 
 **English** | [繁體中文](#繁體中文)
 
-**A just-for-fun browser filter.** It gives the sites you browse a calm, mail-inbox look, and a boss key swaps in a fake inbox when you need it.
+**A just-for-fun browser filter that makes your favorite sites look like a mail inbox.** Scroll social media, watch videos, or browse a shop, and it all looks like you are working through email.
 
-> OwOlook is only a visual filter. It is not a scraper or crawler, it does not read, store or send page content, and it changes nothing about the sites, your accounts or your data. It is free, non-commercial, and exists so work can be a little more fun.
+> OwOlook is only a visual filter. It is not a scraper or crawler, and it changes nothing about the sites, your accounts or your data. It exists so work can be a little more fun.
 
 ## What it does
 
-- **Filter**: tones down the colors of the page and shifts the brand color toward a mail-client blue. Photos and videos keep their real colors. Everything on the site keeps working, because the page itself is never rebuilt
-- **Boss key `Esc`**: one press shows a fake inbox with a few work emails, press again to go back
-- **Cover screens**: a full-screen fake "macOS update" or "Windows update" screen. Open the toolbar popup and press a button; click the screen or press `Esc` to leave
+- **Turns sites into an inbox**: feeds, posts, videos, articles, jobs and products become a mail list (sender, subject, preview, time). Click a message to read the full text and see the images in the reading pane
+- **Click an image to enlarge it**; click again or press `Esc` to close
+- **Boss key `Esc`**: one press swaps in a few fake work emails, press again to come back
+- **Cover screens**: buttons under the folder list open a full-screen fake "macOS update" or "Windows update" screen. Click the screen or press `Esc` to leave
+- **Comments**: Reddit comments appear right under the post in the reading pane and load a bit more as you scroll. On X and Threads, press "View comments" and the replies load in the same place while the rest of the screen stays put
+- **Saved**: press the star while reading to keep an item in "Saved"; the popup lists them too
+- **Muted video preview**: click a YouTube thumbnail to play it silently, then click the speaker to turn the sound on
+- **English and Chinese UI**: switch in the popup and the whole interface follows
 - The tab title and icon become "Inbox - Mail"
-- **Strength slider** in the popup, English and Chinese interface
 
 ## Supported sites
 
 Facebook, Instagram, Threads, YouTube, X, Reddit, Bahamut (gamer.com.tw), 104 (job board) and the 104 Resume Clinic.
 
-## Easy to use
-
-1. Install (below). The look is on right away
-2. Click the OwOlook icon to change the strength, switch language or turn it off
-3. Press `Esc` on any supported page for the fake inbox. `Alt+Shift+M` turns the look on and off
+Sites change often, so the layout may break at times. Pages that cannot be turned into an inbox (login and verification pages, a single product page, and so on) simply show the original page, so nothing gets in your way.
 
 ## What it does NOT do
 
-- **Not a scraper**: it never reads, collects, stores or exports site data
-- **Sends nothing**: no server, no tracking, no network requests at all (the tests check this)
-- **Does not act for you**: no clicking, liking, commenting or messaging
-- **Does not change site content**: only CSS and a few page markers. Turn it off and the page returns to normal at once
+- **It is not a scraper**: it never collects, stores or exports site data
+- **It sends nothing**: no server, no tracking, nothing is uploaded. The only request it ever makes is a read-only GET to Reddit itself for the comments of a post you opened in the reading pane (the same data the Reddit page loads); nothing is posted or sent anywhere else
+- **It does not act for you**: no auto-liking, commenting, following, messaging, applying or buying. It only navigates and scrolls
+- **It does not change site content**: it only uses CSS and a few page markers to change the look. Turn the extension off and the page returns to normal at once
+- It only reads text and images **already shown on the page** and lays them out again in your own browser. Leave the page and it is gone
 
-The only permission is `storage`, to remember on/off, strength and language in your own browser.
+The only permission is `storage`, used to remember on/off, the interface language and the items you saved. All of it stays in your own browser.
 
 ## Install
 
@@ -41,6 +42,12 @@ The only permission is `storage`, to remember on/off, strength and language in y
 4. Click "Load unpacked" and choose this folder
 
 To update, click reload on the extension at `chrome://extensions`, then refresh the page.
+
+## Turning it on and off
+
+- Click the OwOlook icon in the toolbar and switch the skin on or off
+- Or press `Alt+Shift+M` (change it at `chrome://extensions/shortcuts`)
+- Or use "⋯" → "Show original page" at the top right of a page
 
 ## Author
 
@@ -52,33 +59,34 @@ Chase Tseng
 - LinkedIn: https://www.linkedin.com/in/chase5ws/
 - Questions and bug reports: support@chase5ws.com, or open an issue or PR
 
-## Why it was rebuilt (v1.0)
-
-Earlier versions read each site's page and redrew it as an inbox. That meant every site redesign broke it, and fighting with the sites' own scripts could freeze the browser. v1.0 is a real filter: pure CSS plus a few lines of script, so it is simple, fast and hard to break.
-
 ## Copyright and trademarks
 
-- All code is original. No third-party libraries, font files or images are used. The icons are generated by `scripts/make-icons.mjs`. The author photo is the author's own GitHub avatar
-- No logos or image files from Microsoft, Apple, Meta, Google or anyone else. The cover screens use only text and a progress bar
-- The name is OwOlook. It does not use Outlook, Windows or macOS trademarks as a product name. Site and system names only say what works with what, and belong to their owners
+- All code is original. No third-party libraries, font files or images are used. The icons are generated by `scripts/make-icons.mjs` and are simple geometric shapes
+- No logos, icons or image files from Microsoft, Apple, Meta, Google or anyone else. The cover screens use only text and a progress bar
+- The name is OwOlook. It does not use Outlook, Windows or macOS trademarks as a product name. Site and system names are used only to say what works with what, and belong to their owners
 
 ## Disclaimer
 
-This project is not affiliated with, authorized or endorsed by Microsoft, Apple, 104 Corporation, Meta, Google, X Corp., Reddit or Bahamut. Outlook and Windows are trademarks of Microsoft, macOS is a trademark of Apple, and every site name belongs to its owner. They are mentioned only to describe a visual style. This project is free and non-commercial: it is not used to make money, and it is not used for scraping or collecting data. It is only a visual filter. Please follow each site's terms of service, and use it only in ways that do not get in the way of your work.
+This project is not affiliated with, authorized or endorsed by Microsoft, Apple, 104 Corporation, Meta, Google, X Corp., Reddit or Bahamut. Outlook and Windows are trademarks of Microsoft, macOS is a trademark of Apple, and every site name belongs to its owner. They are mentioned only to describe a visual style. This project is free and non-commercial: it is not used to make money, and it is not used for scraping or collecting data. It is only a visual filter. Please follow each site's terms of service. Use this tool for fun, and only in ways that do not get in the way of your work.
 
 ## Development
 
 ```bash
-npm test          # manifest, syntax, style scope, "no network, no scraping" checks
+npm test          # checks manifest, syntax, style scope and every site parser
 npm run icons     # regenerate the icons
 ```
 
-- `src/skin.css`: the filter. `src/sites/*.css`: one hue per site
-- `src/skin.js`: on/off, strength, tab title and icon, boss key. `src/boot.js`: applies the look before the page paints
-- `src/boss.js`, `src/disguise.js`, `src/boss.css`: fake inbox and cover screens. `src/i18n.js`: texts
+Layout:
+
+- `src/shell.js`: shared shell (top bar, ribbon, folder pane), on/off, tab title
+- `src/frame.css`, `src/inbox.css`, `src/social.css`, `src/104.css`: styles. Every rule starts with `html.ols-on`, so turning the skin off restores the page completely
+- `src/inbox-ui.js`: the shared mail list and reading pane
+- `src/parsers/*.js`: one parser per site, each returns `{key, href, from, subject, preview, body, time, images}`. Test fixtures live in `test/fixtures`
+- `src/sites/social.js`, `src/sites/104-clinic.js`: per-site folders and inbox-or-original-page logic
+- `src/disguise.js`: cover screens. `src/i18n.js`: interface language. `src/boot.js`: hides the original page while loading to avoid flashes
 - `src/popup.*`, `src/background.js`: popup, shortcut and the `off` badge
 
-To add a site: add a `content_scripts` entry in `manifest.json` and a `src/sites/<name>.css` with a hue.
+To add a site: add its domain, folders and a parser in `src/sites/social.js`, then add its URL and files to `content_scripts` in `manifest.json`.
 
 ## License
 
@@ -90,36 +98,37 @@ MIT
 
 [English](#owolook) | **繁體中文**
 
-**一個讓上班更好玩的瀏覽器濾鏡。** 讓你逛的網站有一種安靜的郵件收件匣色調，需要的時候按老闆鍵，馬上換成一個假的收件匣。
+**一個讓上班更好玩的瀏覽器濾鏡。** 把常逛的網站換成像郵件收件匣的外觀，滑社群、看影片、逛購物網站，看起來都像在處理信件。
 
-> OwOlook 只是一個畫面「濾鏡」：不是爬蟲，不讀取、不儲存、不傳送網頁內容，也不改動網站的內容、帳號或資料。免費、非商業，目的很單純，希望大家在工作中多一點樂趣。
+> OwOlook 只是一個「濾鏡」擴充功能：只換畫面的樣子，不是爬蟲，也不會改動網站的內容、帳號或資料。目的很單純，希望大家在工作中多一點樂趣。
 
 ## 它能做什麼
 
-- **濾鏡**：把網頁的顏色調淡，並把網站的品牌色轉向郵件軟體的藍色；照片和影片保持原本的顏色。網站的所有功能都照常運作，因為頁面本身完全沒有被重做
-- **老闆鍵 `Esc`**：一鍵顯示有幾封工作郵件的假收件匣，再按一次回來
-- **偽裝畫面**：全螢幕的假「macOS 更新」或「Windows 更新」畫面。打開工具列的彈出視窗按按鈕，點一下畫面或按 `Esc` 離開
+- **把網站變成收件匣**：動態、貼文、影片、文章、職缺、商品，會排成郵件清單（寄件者、主旨、預覽、時間），點一封在右邊讀全文和看圖片
+- **圖片點一下放大**，再點一下或按 `Esc` 關閉
+- **老闆鍵 `Esc`**：一鍵換成幾封假的工作郵件，再按一次回來
+- **偽裝畫面**：左邊資料夾下方有「macOS 更新」和「Windows 更新」按鈕，點了變成全螢幕的假更新畫面，點一下畫面或按 `Esc` 離開
+- **留言區**：Reddit 的留言會直接顯示在讀取窗格貼文下方，往下滑再多載入一段。X、Threads 按「查看留言」，回覆會載入在同一個位置，其餘畫面保持不動
+- **收藏**：讀信時按右上角的星號，收進「收藏」，彈出視窗也找得到
+- **無聲影片預覽**：點 YouTube 縮圖會無聲開始播放，再點喇叭才有聲音
+- **中英文介面**：在彈出視窗切換 EN／中文，整個介面跟著換
 - 分頁標題和圖示換成「收件匣 - 郵件」
-- 彈出視窗有**強度滑桿**，介面可切換中英文
 
 ## 支援的網站
 
 Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104 人力銀行、104 履歷診療室。
 
-## 很好上手
-
-1. 安裝（見下方），外觀馬上就生效
-2. 點 OwOlook 圖示，可以調強度、切換語言、關閉
-3. 在任何支援的網頁按 `Esc` 看假收件匣；`Alt+Shift+M` 開關外觀
+網站改版時畫面可能跑掉；遇到沒辦法轉成收件匣的頁面（例如登入、驗證頁、單一商品頁），會直接顯示原本的網頁，不會擋住你。
 
 ## 它不會做什麼
 
-- **不是爬蟲**：不會讀取、蒐集、儲存或匯出網站資料
-- **不傳送任何資料**：沒有伺服器、沒有追蹤、完全沒有網路請求（測試會檢查這點）
-- **不替你操作**：不會點擊、按讚、留言或私訊
-- **不改網站內容**：只用 CSS 和少量畫面標記；關掉擴充功能，網頁馬上變回原樣
+- **不是爬蟲**：不會自己去抓、整理或蒐集網站的資料
+- **不傳送任何資料**：沒有伺服器、沒有追蹤、不上傳任何東西。唯一的請求，是你在讀取窗格打開一則 Reddit 貼文時，向 Reddit 本身唯讀取得那則貼文的留言（和 Reddit 網頁自己載入的資料相同）；不會發文，也不會傳給任何其他地方
+- **不替你操作**：不會自動按讚、留言、追蹤、私訊、應徵或購買，只會導頁和捲動
+- **不改網站內容**：只用 CSS 和少量畫面標記換外觀；關掉擴充功能，網頁馬上變回原樣
+- 只讀取**頁面上已經顯示出來**的文字和圖片，在你自己的瀏覽器裡重新排版，離開頁面就沒了
 
-只需要 `storage` 權限，用來在你自己的瀏覽器記住開關、強度和語言。
+只需要 `storage` 權限，用來記住「開或關」、介面語言和你收藏的項目，全部只存在你自己的瀏覽器裡。
 
 ## 安裝
 
@@ -129,6 +138,12 @@ Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104 人�
 4. 按「載入未封裝項目」，選這個資料夾
 
 更新版本時，到 `chrome://extensions` 按重新載入，再重新整理網頁。
+
+## 開關
+
+- 點工具列上的 OwOlook 圖示，切換外觀開或關
+- 或按 `Alt+Shift+M` 一鍵開關（可在 `chrome://extensions/shortcuts` 改）
+- 頁面頂欄右邊的「⋯」→「顯示原網頁」也能關掉
 
 ## 作者
 
@@ -140,28 +155,24 @@ Chase Tseng
 - LinkedIn：https://www.linkedin.com/in/chase5ws/
 - 問題與錯誤回報：support@chase5ws.com，或直接開 issue／PR
 
-## 為什麼 v1.0 重做
-
-舊版會讀取各網站的頁面，再重畫成收件匣。結果網站一改版就壞，而且和網站自己的程式互相拉扯，甚至會讓瀏覽器卡死。v1.0 回到真正的濾鏡：純 CSS 加幾行程式，簡單、快，也不容易壞。
-
 ## 版權與商標
 
-- 程式碼全部自己撰寫，沒有使用任何第三方程式庫、字型檔或圖片；圖示由 `scripts/make-icons.mjs` 產生；作者照片是作者自己的 GitHub 大頭貼
-- 不含 Microsoft、Apple、Meta、Google 等公司的標誌或圖片檔；偽裝畫面只用文字和進度條
+- 程式碼全部自己撰寫，沒有使用任何第三方程式庫、字型檔或圖片；圖示由 `scripts/make-icons.mjs` 自行產生，是簡單的幾何圖形
+- 不含 Microsoft、Apple、Meta、Google 等公司的標誌、圖示或圖片檔；偽裝畫面只用文字和進度條
 - 名稱用 OwOlook，不使用 Outlook、Windows、macOS 的商標當作產品名；文中出現的網站、系統名稱只是說明相容對象，屬於各自的所有者
 
 ## 免責聲明
 
-本專案與 Microsoft、Apple、104 人力銀行、Meta、Google、X Corp.、Reddit、巴哈姆特無關，也未經其授權或背書。Outlook、Windows 是 Microsoft 的商標，macOS 是 Apple 的商標，各網站名稱屬於其所有者，這裡只是描述風格。本專案為免費、非商業用途，沒有拿來營利，也沒有用於爬蟲或蒐集資料，只是一個畫面濾鏡。使用各網站時請自行遵守其服務條款，並在不影響工作的前提下使用。
+本專案與 Microsoft、Apple、104 人力銀行、Meta、Google、X Corp.、Reddit、巴哈姆特無關，也未經其授權或背書。Outlook、Windows 是 Microsoft 的商標，macOS 是 Apple 的商標，各網站名稱屬於其所有者，這裡只是描述風格。本專案為免費、非商業用途，沒有拿來營利，也沒有用於爬蟲或蒐集資料，只是一個畫面濾鏡。使用各網站時請自行遵守其服務條款。本工具請在不影響工作的前提下當作娛樂使用。
 
 ## 開發
 
 ```bash
-npm test          # 檢查 manifest、語法、樣式範圍，以及「沒有網路請求、不抓內容」
+npm test          # 檢查 manifest、語法、樣式範圍、各站解析器
 npm run icons     # 重新產生圖示
 ```
 
-檔案結構見上方英文的「Development」一節。新增網站：在 `manifest.json` 加一組 `content_scripts`，再加一個 `src/sites/<名稱>.css` 設定色調。
+結構與新增網站的方法，請見上方英文的「Development」一節（檔案名稱相同）。
 
 ## License
 

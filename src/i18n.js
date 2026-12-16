@@ -1,55 +1,95 @@
 (() => {
-  const DICT = {
-    zh: {
-      title: "收件匣 - 郵件",
-      inbox: "收件匣",
-      favorites: "我的最愛",
-      focused: "焦點",
-      search: "搜尋",
-      newMail: "新郵件",
-      tabs: ["檔案", "首頁", "檢視", "說明"],
-      folders: ["收件匣", "草稿", "寄件備份", "刪除的郵件", "封存"],
-      updating: "正在處理更新",
-      done: "完成",
-      keepOn: "請勿關閉電腦。這可能需要一段時間。",
-      mails: [
-        ["王經理", "Q4 預算檢討", "各部門請於週五前回覆預算調整建議。", "09:12", "附件是第四季預算表，請各部門確認金額後回覆，若有調整請附上說明。\n\n謝謝。"],
-        ["行政部", "週會記錄 (12/14)", "會議記錄已上傳，請確認待辦事項。", "昨天", "本週會議記錄如下：\n1. 專案時程維持不變\n2. 下週三前完成測試報告\n3. 新進同仁訓練安排於下週四"],
-        ["人資小組", "年度健康檢查報名", "請於本月底前完成線上報名。", "週一", "今年度健康檢查已開放報名，請於本月底前完成線上報名，逾期恕不受理。"],
-        ["資訊室", "系統維護通知", "本週六 22:00 至 24:00 進行例行維護。", "週一", "維護期間內部系統將暫停服務，請提前儲存工作。"],
-        ["財務部", "差旅費用報支提醒", "11 月份差旅單據請於 12/20 前送件。", "12/10", "請依公司規定檢附發票與行程說明，逾期將併入下月處理。"],
-        ["採購組", "辦公用品叫貨", "新一輪叫貨清單，請確認需求數量。", "12/09", "附上叫貨清單，需要補充的品項請直接回覆。"]
-      ]
-    },
-    en: {
-      title: "Inbox - Mail",
-      inbox: "Inbox",
-      favorites: "Favorites",
-      focused: "Focused",
-      search: "Search",
-      newMail: "New mail",
-      tabs: ["File", "Home", "View", "Help"],
-      folders: ["Inbox", "Drafts", "Sent", "Deleted", "Archive"],
-      updating: "Working on updates",
-      done: "complete",
-      keepOn: "Don't turn off your computer. This might take a while.",
-      mails: [
-        ["Manager Wang", "Q4 budget review", "Please reply with budget adjustments by Friday.", "09:12", "Attached is the Q4 budget sheet. Please confirm the amounts and reply, with notes for any change.\n\nThanks."],
-        ["Admin", "Weekly meeting notes (12/14)", "Notes are uploaded. Please check the action items.", "Yesterday", "This week's notes:\n1. Project schedule unchanged\n2. Test report due before next Wednesday\n3. New hire training on next Thursday"],
-        ["HR team", "Annual health check sign-up", "Please sign up online before the end of the month.", "Mon", "Annual health check sign-up is open. Please register online before the end of the month."],
-        ["IT desk", "System maintenance notice", "Routine maintenance Saturday 22:00 to 24:00.", "Mon", "Internal systems will be unavailable during maintenance. Please save your work beforehand."],
-        ["Finance", "Travel expense reminder", "Submit November receipts by 12/20.", "12/10", "Please attach receipts and trip notes per policy. Late items move to next month."],
-        ["Procurement", "Office supplies order", "New order list. Please confirm quantities.", "12/09", "The order list is attached. Reply with any items to add."]
-      ]
-    }
+  const KEY = "ols-lang";
+  const EN = {
+    "收件匣 - 郵件": "Inbox - Mail",
+    "搜尋收件匣": "Search inbox",
+    "設定與更多": "Settings and more",
+    "顯示原網頁": "Show original page",
+    "Alt+Shift+M 可再打開": "Press Alt+Shift+M to turn it back on",
+    "檔案": "File",
+    "首頁": "Home",
+    "檢視": "View",
+    "說明": "Help",
+    "新郵件": "New mail",
+    "刪除": "Delete",
+    "從清單移除所選項目（只在這個畫面）": "Remove the selected item from the list (this view only)",
+    "全部標記為已讀": "Mark all as read",
+    "新增郵件": "New mail",
+    "我的最愛": "Favorites",
+    "偽裝畫面": "Cover screens",
+    "重新整理": "Refresh",
+    "點畫面或按 Esc 離開": "Click the screen or press Esc to leave",
+    "收件匣": "Inbox",
+    "訂閱內容": "Subscriptions",
+    "已讀": "Read",
+    "稍後閱讀": "Watch later",
+    "動態": "Feed",
+    "社團": "Groups",
+    "朋友": "Friends",
+    "影片": "Videos",
+    "通知": "Notifications",
+    "訊息": "Messages",
+    "已儲存": "Saved",
+    "探索": "Explore",
+    "搜尋": "Search",
+    "活動": "Activity",
+    "應徵紀錄": "Applications",
+    "書籤": "Bookmarks",
+    "熱門": "Popular",
+    "全部": "All",
+    "搜尋結果": "Search results",
+    "購物車": "Cart",
+    "訂單": "Orders",
+    "哈啦區": "Forums",
+    "收藏": "Saved",
+    "封存": "Archive",
+    "已標幟": "Flagged",
+    "草稿": "Drafts",
+    "寄件備份": "Sent",
+    "刪除的郵件": "Deleted",
+    "焦點": "Focused",
+    "正在同步收件匣…": "Syncing inbox…",
+    "選取要讀取的項目": "Select an item to read",
+    "(未知寄件者)": "(Unknown sender)",
+    "(無主旨)": "(No subject)",
+    "取消收藏": "Remove from saved",
+    "點一下播放": "Click to play",
+    "個人網站": "Personal website",
+    "專案（GitHub）": "Project (GitHub)",
+    "查看留言": "View comments",
+    "留言": "Comments",
+    "載入留言中…": "Loading comments…",
+    "無法載入留言": "Could not load comments",
+    "沒有留言": "No comments",
+    "開啟聲音": "Turn sound on",
+    "在新分頁開啟": "Open in new tab",
+    "還沒有收藏。讀信時按右上角的 ☆ 就會收進這裡。": "Nothing saved yet. Press ☆ while reading.",
+    "macOS 更新 · 1 小時": "macOS update · 1 hour",
+    "macOS 更新 · 3 小時": "macOS update · 3 hours",
+    "Windows 更新 · 1 小時": "Windows update · 1 hour",
+    "Windows 更新 · 3 小時": "Windows update · 3 hours",
+    "正在處理更新": "Working on updates",
+    "完成": "complete",
+    "請勿關閉電腦。這可能需要一段時間。": "Don't turn off your computer. This might take a while."
   };
-  let lang = navigator.language.startsWith("zh") ? "zh" : "en";
-  const set = (v) => {
-    if (v === "zh" || v === "en") lang = v;
-  };
-  chrome.storage.local.get("lang", (v) => set(v.lang));
+  let lang = null;
+  try {
+    lang = localStorage.getItem(KEY);
+  } catch {}
+  if (lang !== "zh" && lang !== "en") lang = navigator.language.startsWith("zh") ? "zh" : "en";
+  const t = (s) => (lang === "en" && EN[s]) || s;
+
+  function sync(v) {
+    const next = v === "zh" || v === "en" ? v : navigator.language.startsWith("zh") ? "zh" : "en";
+    try {
+      localStorage.setItem(KEY, next);
+    } catch {}
+    if (next !== lang) location.reload();
+  }
+  chrome.storage.local.get("lang", (v) => sync(v.lang));
   chrome.storage.onChanged.addListener((c) => {
-    if ("lang" in c) set(c.lang.newValue);
+    if ("lang" in c) sync(c.lang.newValue);
   });
-  window.OfficeI18n = { get: () => DICT[lang], get lang() { return lang; } };
+
+  window.OfficeI18n = { t, get lang() { return lang; } };
 })();

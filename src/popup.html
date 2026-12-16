@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; width: 320px; font: 14px "Segoe UI", "Microsoft JhengHei", sans-serif; color: #242424; }
-  header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 4px; }
-  h1 { font-size: 16px; font-weight: 600; margin: 0; color: #0f6cbd; }
-  .langs { display: flex; border: 1px solid #c8c8c8; border-radius: 4px; overflow: hidden; }
-  .langs button { width: 44px; border: 0; background: #fff; padding: 3px 0; font: inherit; font-size: 12px; cursor: pointer; color: #424242; }
+  body { margin: 0; width: 300px; font: 14px "Segoe UI", "Microsoft JhengHei", sans-serif; color: #242424; }
+  header { display: flex; align-items: center; justify-content: space-between; margin: 12px 16px 4px; }
+  h1 { font-size: 13px; font-weight: 600; color: #616161; margin: 0; }
+  .langs { display: flex; flex: none; border: 1px solid #c8c8c8; border-radius: 4px; overflow: hidden; }
+  .langs button { min-width: 44px; text-align: center; border: 0; background: #fff; padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer; color: #424242; }
   .langs button[aria-pressed="true"] { background: #0f6cbd; color: #fff; }
   .row { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; }
   .sw { position: relative; width: 40px; height: 22px; border: 0; border-radius: 11px; background: #bdbdbd; cursor: pointer; padding: 0; flex: none; transition: background .15s; }
   .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
   .sw[aria-checked="true"] { background: #0f6cbd; }
   .sw[aria-checked="true"]::after { transform: translateX(18px); }
-  .strength { padding: 0 16px 8px; }
-  .strength label { display: flex; justify-content: space-between; font-size: 12px; color: #616161; margin-bottom: 2px; }
-  input[type=range] { width: 100%; accent-color: #0f6cbd; margin: 0; }
-  .sec { padding: 10px 16px 12px; border-top: 1px solid #e1dfdd; }
-  .sec h2 { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #616161; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .grid3 { grid-template-columns: repeat(3, 1fr); }
-  .btn, .sec a.btn { display: block; padding: 7px 6px; border: 1px solid #e1dfdd; border-radius: 4px; background: #fff; text-align: center; font: inherit; font-size: 13px; color: #0f6cbd; text-decoration: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .btn:hover { background: #ebf3fc; border-color: #0f6cbd; }
-  .wide { grid-column: 1 / -1; }
-  #msg { min-height: 16px; margin-top: 6px; font-size: 12px; color: #a4262c; }
-  .tip { font-size: 12px; color: #616161; line-height: 1.5; }
-  .author { display: flex; gap: 10px; align-items: center; }
-  .author img { width: 40px; height: 40px; border-radius: 50%; flex: none; }
-  .author div { font-size: 12px; color: #616161; line-height: 1.6; }
+  .sw:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 2px; }
+  p { margin: 4px 16px 12px; font-size: 12px; color: #616161; }
+  footer { padding: 12px 16px 14px; border-top: 1px solid #e1dfdd; }
+  .links { min-height: 154px; align-content: start; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  footer a { display: block; padding: 6px 4px; border: 1px solid #e1dfdd; border-radius: 4px; text-align: center; font-size: 13px; color: #0f6cbd; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer a.plain { color: #616161; border-style: dashed; }
+  footer a:hover { background: #ebf3fc; border-color: #0f6cbd; }
+  footer a:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 2px; }
+  p { min-height: 36px; }
+  #saved { border-top: 1px solid #e1dfdd; padding: 10px 16px 6px; font-size: 13px; }
+  .saved-head { font-weight: 600; color: #616161; margin-bottom: 4px; }
+  #saved ul { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow: auto; }
+  #saved li { display: flex; align-items: center; gap: 6px; padding: 3px 0; }
+  #saved li a { flex: 1; min-width: 0; color: #0f6cbd; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #saved li a:hover { text-decoration: underline; }
+  .saved-none { color: #8a8886; font-size: 12px; }
+  .saved-x { flex: none; border: 0; background: none; color: #8a8886; font-size: 15px; cursor: pointer; padding: 0 4px; }
+  .saved-x:hover { color: #242424; }
+  .author { padding: 10px 16px 14px; border-top: 1px solid #e1dfdd; font-size: 12px; color: #616161; line-height: 1.7; }
   .author a { color: #0f6cbd; text-decoration: none; }
   .author a:hover { text-decoration: underline; }
 </style>
@@ -42,34 +45,11 @@
       <button data-lang="zh" aria-pressed="false">中文</button>
     </div>
   </header>
-  <div class="row"><span id="t-skin"></span><button id="skin" class="sw" role="switch" aria-checked="true" aria-labelledby="t-skin"></button></div>
-  <div class="strength">
-    <label><span id="t-strength"></span><span id="t-low"></span></label>
-    <input id="strength" type="range" min="0" max="100" step="10" value="70">
-  </div>
-  <div class="sec">
-    <h2 id="t-cover"></h2>
-    <div class="grid">
-      <button class="btn" data-cover="mac-1" id="c-mac1"></button>
-      <button class="btn" data-cover="mac-3" id="c-mac3"></button>
-      <button class="btn" data-cover="win-1" id="c-win1"></button>
-      <button class="btn" data-cover="win-3" id="c-win3"></button>
-      <button class="btn wide" id="boss"></button>
-    </div>
-    <div id="msg"></div>
-    <div class="tip" id="t-tip"></div>
-  </div>
-  <div class="sec">
-    <h2 id="t-sites"></h2>
-    <div class="grid grid3" id="sites"></div>
-  </div>
-  <div class="sec author">
-    <img src="../icons/author.png" alt="">
-    <div>
-      <div>Chase Tseng</div>
-      <div><a href="https://github.com/chase5ws/2026_OwOlook" data-ext>GitHub</a> · <a href="https://chase5ws.com" data-ext>chase5ws.com</a> · <a href="https://www.linkedin.com/in/chase5ws/" data-ext>LinkedIn</a></div>
-    </div>
-  </div>
+  <div class="row"><span id="t-skin">OwOlook style</span><button id="skin" class="sw" role="switch" aria-checked="true" aria-labelledby="t-skin"></button></div>
+  <p id="t-hint"></p>
+  <section id="saved"></section>
+  <footer><span id="sites" class="links"></span></footer>
+  <div class="author"><span id="t-author">Author</span> Chase Tseng · <a href="https://github.com/chase5ws/2026_OwOlook" data-ext>GitHub</a> · <a href="https://chase5ws.com" data-ext>chase5ws.com</a> · <a href="https://www.linkedin.com/in/chase5ws/" data-ext>LinkedIn</a> · <a href="mailto:support@chase5ws.com" data-ext>support@chase5ws.com</a></div>
   <script src="popup.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "__MSG_extName__",
   "default_locale": "en",
-  "version": "1.0.0",
+  "version": "0.8.0",
   "description": "__MSG_extDescription__",
   "icons": {
     "16": "icons/icon16.png",
@@ -35,149 +35,59 @@
   "content_scripts": [
     {
       "matches": [
-        "https://www.facebook.com/*"
+        "https://resume-clinic.104.com.tw/*"
       ],
       "css": [
-        "src/skin.css",
-        "src/boss.css",
-        "src/sites/facebook.css"
+        "src/frame.css",
+        "src/104.css"
       ],
       "js": [
         "src/boot.js",
         "src/i18n.js",
-        "src/boss.js",
+        "src/author-img.js",
         "src/disguise.js",
-        "src/skin.js"
+        "src/shell.js",
+        "src/sites/104-clinic.js"
       ],
       "run_at": "document_start"
     },
     {
       "matches": [
-        "https://www.instagram.com/*"
-      ],
-      "css": [
-        "src/skin.css",
-        "src/boss.css",
-        "src/sites/instagram.css"
-      ],
-      "js": [
-        "src/boot.js",
-        "src/i18n.js",
-        "src/boss.js",
-        "src/disguise.js",
-        "src/skin.js"
-      ],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
+        "https://www.facebook.com/*",
+        "https://www.instagram.com/*",
         "https://www.threads.com/*",
-        "https://www.threads.net/*"
-      ],
-      "css": [
-        "src/skin.css",
-        "src/boss.css",
-        "src/sites/threads.css"
-      ],
-      "js": [
-        "src/boot.js",
-        "src/i18n.js",
-        "src/boss.js",
-        "src/disguise.js",
-        "src/skin.js"
-      ],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
-        "https://www.youtube.com/*"
-      ],
-      "css": [
-        "src/skin.css",
-        "src/boss.css",
-        "src/sites/youtube.css"
-      ],
-      "js": [
-        "src/boot.js",
-        "src/i18n.js",
-        "src/boss.js",
-        "src/disguise.js",
-        "src/skin.js"
-      ],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
+        "https://www.threads.net/*",
+        "https://www.youtube.com/*",
+        "https://www.104.com.tw/*",
+        "https://*.gamer.com.tw/*",
         "https://x.com/*",
-        "https://twitter.com/*"
-      ],
-      "css": [
-        "src/skin.css",
-        "src/boss.css",
-        "src/sites/x.css"
-      ],
-      "js": [
-        "src/boot.js",
-        "src/i18n.js",
-        "src/boss.js",
-        "src/disguise.js",
-        "src/skin.js"
-      ],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
+        "https://twitter.com/*",
         "https://www.reddit.com/*",
         "https://old.reddit.com/*"
       ],
       "css": [
-        "src/skin.css",
-        "src/boss.css",
-        "src/sites/reddit.css"
+        "src/frame.css",
+        "src/social.css",
+        "src/inbox.css"
       ],
       "js": [
         "src/boot.js",
         "src/i18n.js",
-        "src/boss.js",
+        "src/author-img.js",
         "src/disguise.js",
-        "src/skin.js"
-      ],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
-        "https://*.gamer.com.tw/*"
-      ],
-      "css": [
-        "src/skin.css",
-        "src/boss.css",
-        "src/sites/bahamut.css"
-      ],
-      "js": [
-        "src/boot.js",
-        "src/i18n.js",
-        "src/boss.js",
-        "src/disguise.js",
-        "src/skin.js"
-      ],
-      "run_at": "document_start"
-    },
-    {
-      "matches": [
-        "https://www.104.com.tw/*",
-        "https://resume-clinic.104.com.tw/*"
-      ],
-      "css": [
-        "src/skin.css",
-        "src/boss.css",
-        "src/sites/104.css"
-      ],
-      "js": [
-        "src/boot.js",
-        "src/i18n.js",
-        "src/boss.js",
-        "src/disguise.js",
-        "src/skin.js"
+        "src/shell.js",
+        "src/parsers/common.js",
+        "src/parsers/threads.js",
+        "src/parsers/youtube.js",
+        "src/parsers/facebook.js",
+        "src/parsers/instagram.js",
+        "src/parsers/job104.js",
+        "src/parsers/bahamut.js",
+        "src/parsers/x.js",
+        "src/parsers/reddit.js",
+        "src/comments.js",
+        "src/inbox-ui.js",
+        "src/sites/social.js"
       ],
       "run_at": "document_start"
     }

@@ -1,0 +1,103 @@
+(() => {
+  const P = globalThis.OfficeParsers;
+  const { person, textLines, visible, abs, images, item, clean, NOISE } = P.util;
+  const PERMA = /\/posts\/|\/permalink\/|story_fbid|\/reel\/|\/videos\/|\/watch\/?\?v=/;
+
+  const NEWPERMA = /\/photo\/?\?fbid=|\/groups\/[^/]+\/posts\/|\/permalink|\/posts\/|\/reel\/|\/videos\//;
+
+  const TIME = /^(\d+\s?(秒|分鐘?|小時|天|週|周|個月|年|s|m|h|d|w|mins?|hrs?)|剛剛|昨天|Just now|Yesterday)$/i;
+  function findTime(box) {
+    for (const n of box.querySelectorAll("a, span, abbr")) {
+      if (n.children.length) continue;
+      const t = clean(n.textContent);
+      if (t.length <= 12 && TIME.test(t)) return t;
+    }
+    return "";
+  }
+
+  function keyOf(href) {
+    try {
+      const u = new URL(href);
+      const keep = ["story_fbid", "id", "fbid", "v"].filter((k) => u.searchParams.has(k));
+      return u.origin + u.pathname + (keep.length ? "?" + keep.map((k) => k + "=" + u.searchParams.get(k)).join("&") : "");
+    } catch {
+      return href;
+    }
+  }
+
+  P.facebook = (root, base) => {
+    const out = [];
+    const seen = new Set();
+    const boxes = [...root.querySelectorAll('[role="article"][aria-posinset], [data-pagelet^="FeedUnit"]')];
+    for (const box of boxes) {
+      if (boxes.some((o) => o !== box && o.contains && o.contains(box))) continue;
+      if (!visible(box)) continue;
+      let link = null;
+      for (const a of box.querySelectorAll("a[href]")) {
+        if (PERMA.test(a.getAttribute("href") || "")) {
+          link = a;
+          break;
+        }
+      }
+      if (!link) continue;
+      const href = abs(link.getAttribute("href"), base);
+      if (!href) continue;
+      const key = keyOf(href);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const fa = box.querySelector("h2 a, h3 a, strong a");
+      const from = fa ? person(fa.textContent) : "";
+      const lt = clean(link.textContent);
+      const time = lt.length > 0 && lt.length <= 24 && !/^\d+$/.test(lt) ? lt : findTime(box);
+      let lines = [];
+      const msg = box.querySelector('[data-ad-preview="message"]');
+      if (msg) lines = textLines(msg);
+      else {
+        for (const d of box.querySelectorAll('div[dir="auto"]')) {
+          if (d.closest("h2,h3,h4")) continue;
+          for (const l of textLines(d)) if (!lines.includes(l)) lines.push(l);
+        }
+      }
+      lines = lines.filter((l) => l !== from && l !== time && !NOISE.test(l));
+      out.push(item({ key, href, from, lines, time, images: images(box) }));
+    }
+    const role = (r) => `[data-ad-rendering-role="${r}"]`;
+    const posts = [];
+    for (const pn of root.querySelectorAll(role("profile_name"))) {
+      let box = pn.parentElement;
+      while (box && !box.querySelector(role("like_button")) && !box.querySelector(role("comment_button"))) box = box.parentElement;
+      if (box && box.nodeType === 1 && !posts.includes(box)) posts.push(box);
+    }
+    for (const box of posts) {
+      if (boxes.some((o) => o.contains(box) || box.contains(o))) continue;
+      if (posts.some((o) => o !== box && o.contains(box))) continue;
+      if (!visible(box)) continue;
+      const pn = box.querySelector(role("profile_name"));
+      const from = person(pn.textContent);
+      let lines = [];
+      const sm = box.querySelector(role("story_message"));
+      if (sm) lines = textLines(sm);
+      else {
+        for (const r of ["title", "description"]) {
+          const n = box.querySelector(role(r));
+          if (n) for (const l of textLines(n)) if (!lines.includes(l)) lines.push(l);
+        }
+      }
+      lines = lines.filter((l) => l !== from && !NOISE.test(l));
+      if (!lines.length) continue;
+      let href = "";
+      for (const a of box.querySelectorAll("a[href]")) {
+        const h = a.getAttribute("href") || "";
+        if (NEWPERMA.test(h)) {
+          href = abs(h, base);
+          if (href) break;
+        }
+      }
+      const key = href ? keyOf(href) : from + " " + lines.join(" ").slice(0, 40);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(item({ key, href, from, lines, time: findTime(box), images: images(box) }));
+    }
+    return out;
+  };
+})();

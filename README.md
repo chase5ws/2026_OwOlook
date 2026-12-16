@@ -36,12 +36,33 @@ The only permission is `storage`, used to remember on/off, the interface languag
 
 ## Install
 
-1. Download this repo (Code → Download ZIP) and unzip it
-2. Open `chrome://extensions` in Chrome
-3. Turn on "Developer mode" (top right)
-4. Click "Load unpacked" and choose this folder
+OwOlook is not on the Chrome Web Store, so you load it yourself as an unpacked extension. It works in Chrome and in Chromium browsers such as Edge, Brave and Arc.
 
-To update, click reload on the extension at `chrome://extensions`, then refresh the page.
+1. Get the files, either way:
+   - **ZIP**: on GitHub press **Code → Download ZIP**, then unzip it somewhere you will keep it (not in Downloads if you clean that folder)
+   - **git**: `git clone https://github.com/chase5ws/2026_OwOlook.git`
+2. Open `chrome://extensions` in the address bar (Edge: `edge://extensions`)
+3. Turn on **Developer mode** (top right)
+4. Click **Load unpacked** and choose the folder that contains `manifest.json` (if the ZIP unzipped into a folder inside a folder, pick the inner one)
+5. OwOlook appears in the list. Click the puzzle icon in the toolbar and pin it so the button is always visible
+6. Open a supported site (for example YouTube) and refresh the page. Press `Alt+Shift+M` or use the toolbar button to turn the look on or off
+
+Keep the folder: Chrome loads the extension from it, so deleting or moving it removes the extension.
+
+### Update
+
+1. Replace the folder with the new download, or run `git pull` inside it
+2. At `chrome://extensions`, click the reload arrow on OwOlook
+3. Refresh the pages you have open
+
+The version and commit are shown on the extension card, so you can check you are on the latest.
+
+### If something goes wrong
+
+- **"Manifest file is missing or unreadable"**: you chose the wrong folder; pick the one that directly contains `manifest.json`
+- **Nothing changes on the page**: refresh the page after loading or reloading the extension
+- **`Alt+Shift+M` does nothing**: another app may use that shortcut; change it at `chrome://extensions/shortcuts`
+- **Chrome warns about developer-mode extensions on startup**: this is normal for unpacked extensions; close the warning
 
 ## Turning it on and off
 
@@ -136,12 +157,33 @@ Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104 人�
 
 ## 安裝
 
-1. 下載這個 repo（Code → Download ZIP，解壓縮）
-2. Chrome 打開 `chrome://extensions`
-3. 右上角打開「開發人員模式」
-4. 按「載入未封裝項目」，選這個資料夾
+OwOlook 沒有上架 Chrome 線上應用程式商店，要自己用「未封裝項目」的方式載入。Chrome 和 Edge、Brave、Arc 等 Chromium 瀏覽器都能用。
 
-更新版本時，到 `chrome://extensions` 按重新載入，再重新整理網頁。
+1. 取得檔案，二選一：
+   - **ZIP**：在 GitHub 按 **Code → Download ZIP**，解壓縮到一個會長期保留的位置（如果你會清「下載」資料夾，就不要放那裡）
+   - **git**：`git clone https://github.com/chase5ws/2026_OwOlook.git`
+2. 在網址列打開 `chrome://extensions`（Edge 是 `edge://extensions`）
+3. 右上角打開 **開發人員模式**
+4. 按 **載入未封裝項目**，選有 `manifest.json` 的那個資料夾（ZIP 解開若是資料夾裡還有一層資料夾，要選裡面那層）
+5. 清單裡出現 OwOlook 後，點工具列的拼圖圖示，把它釘選起來，按鈕就會一直顯示
+6. 打開支援的網站（例如 YouTube）並重新整理。按 `Alt+Shift+M` 或工具列按鈕可以開關外觀
+
+資料夾請保留：Chrome 是從這個資料夾載入擴充功能，刪掉或搬走就會失效。
+
+### 更新
+
+1. 用新下載的檔案取代資料夾，或在資料夾裡執行 `git pull`
+2. 到 `chrome://extensions`，按 OwOlook 上的重新載入箭頭
+3. 重新整理已開著的網頁
+
+擴充功能卡片上會顯示版本號和 commit，可以確認是不是最新版。
+
+### 常見問題
+
+- **出現「資訊清單檔案遺失或無法讀取」**：選錯資料夾了，要選直接含有 `manifest.json` 的那層
+- **網頁沒有變化**：載入或重新載入擴充功能後，要重新整理網頁
+- **`Alt+Shift+M` 沒反應**：可能被其他程式占用，到 `chrome://extensions/shortcuts` 改快捷鍵
+- **Chrome 啟動時提醒「停用開發人員模式擴充功能」**：未封裝的擴充功能都會這樣，關掉提醒即可
 
 ## 開關
 

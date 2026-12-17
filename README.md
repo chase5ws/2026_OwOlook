@@ -1,6 +1,6 @@
 # OwOlook · ver 76
 
-<p align="center"><img src="assets/brand/logo.png" width="128" alt="OwOlook logo"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.png"><img src="assets/brand/logo.png" width="128" alt="OwOlook logo"></picture></p>
 
 Started: 2026-12
 

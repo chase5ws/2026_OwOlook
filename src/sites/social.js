@@ -551,6 +551,7 @@
   );
 
   setInterval(() => {
+    if (isOn() && ROOT.classList.contains("ols-inbox")) for (const d of document.querySelectorAll("dialog[open]")) if (!d.closest("[id^='ols-']") && d.matches(":modal")) d.close();
     if (isOn() && performance.now() - lastTick > 700) tick();
   }, 800);
 

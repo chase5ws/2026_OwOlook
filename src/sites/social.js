@@ -346,6 +346,14 @@
       return "";
     }
   };
+  const primed = new WeakSet();
+  function primeLinks() {
+    for (const a of document.querySelectorAll('[role="main"] a[role="link"][href="#"], [role="main"] a[role="link"]:not([href])')) {
+      if (primed.has(a)) continue;
+      primed.add(a);
+      for (const type of ["mouseover", "focusin", "mouseout", "focusout"]) a.dispatchEvent(new Event(type, { bubbles: true }));
+    }
+  }
   const threadParse = () => (known === "Facebook" ? window.OfficeParsers.facebookComments : parse);
   const waitFor = (fn, ms, step) =>
     new Promise((res) => {
@@ -450,6 +458,7 @@
     }
     if (!videoFull()) {
       const t0 = performance.now();
+      if (known === "Facebook") primeLinks();
       try {
         items = parse(document, location.href);
       } catch {

@@ -274,3 +274,13 @@ test("x: ads skipped, video time and attribution dropped", () => {
   assert.equal(items.length, 1);
   assert.equal(items[0].body, "明天見喵");
 });
+
+test("facebook: post permalink beats media links; group photo maps to the group post", () => {
+  const html = `<div role="feed">
+<div role="article" aria-posinset="1"><h3><a href="/page.a">Page A</a></h3><a href="/reel/111/">Reel</a><a href="/page.a/posts/pfbid0abc">2h</a><div data-ad-preview="message"><div>Post A text</div></div></div>
+<div><span data-ad-rendering-role="profile_name"><a href="/grp">Group B</a></span><div data-ad-rendering-role="story_message"><div>Post B text</div></div><a href="/photo/?fbid=222&amp;set=gm.333&amp;idorvanity=444">photo</a><div data-ad-rendering-role="comment_button">Comment</div></div>
+</div>`;
+  const items = P.facebook(parseHTML(html), "https://www.facebook.com/");
+  shape(items);
+  assert.deepEqual(items.map((i) => i.href), ["https://www.facebook.com/page.a/posts/pfbid0abc", "https://www.facebook.com/groups/444/posts/333/"]);
+});

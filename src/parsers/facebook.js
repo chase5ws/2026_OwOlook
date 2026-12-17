@@ -3,7 +3,38 @@
   const { person, textLines, visible, abs, images, item, clean, NOISE } = P.util;
   const PERMA = /\/posts\/|\/permalink\/|story_fbid|\/reel\/|\/videos\/|\/watch\/?\?v=/;
 
-  const NEWPERMA = /\/photo\/?\?fbid=|\/groups\/[^/]+\/posts\/|\/permalink|\/posts\/|\/reel\/|\/videos\//;
+
+  function postHref(h) {
+    const m = /[?&]set=gm\.(\d+)/.exec(h);
+    const g = /[?&]idorvanity=([\w.-]+)/.exec(h);
+    if (m && g) return "/groups/" + g[1] + "/posts/" + m[1] + "/";
+    return h;
+  }
+
+  function rank(h) {
+    if (/\/posts\/|\/permalink|story_fbid/.test(h)) return 4;
+    if (/\/videos\/|\/watch\/?\?v=/.test(h)) return 3;
+    if (/\/reel\//.test(h)) return 2;
+    if (/\/photo\/?\?fbid=/.test(h)) return 1;
+    return 0;
+  }
+
+  function bestLink(box, base) {
+    let best = "";
+    let top = 0;
+    for (const a of box.querySelectorAll("a[href]")) {
+      const h = postHref(a.getAttribute("href") || "");
+      const r = rank(h);
+      if (r > top) {
+        const u = abs(h, base);
+        if (!u) continue;
+        best = u;
+        top = r;
+        if (r === 4) break;
+      }
+    }
+    return best;
+  }
 
   const TIME = /^(\d+\s?(秒|分鐘?|小時|天|週|周|個月|年|s|m|h|d|w|mins?|hrs?)|剛剛|昨天|Just now|Yesterday)$/i;
   function findTime(box) {
@@ -40,7 +71,7 @@
         }
       }
       if (!link) continue;
-      const href = abs(link.getAttribute("href"), base);
+      const href = bestLink(box, base);
       if (!href) continue;
       const key = keyOf(href);
       if (seen.has(key)) continue;
@@ -85,14 +116,7 @@
       }
       lines = lines.filter((l) => l !== from && !NOISE.test(l));
       if (!lines.length) continue;
-      let href = "";
-      for (const a of box.querySelectorAll("a[href]")) {
-        const h = a.getAttribute("href") || "";
-        if (NEWPERMA.test(h)) {
-          href = abs(h, base);
-          if (href) break;
-        }
-      }
+      const href = bestLink(box, base);
       const key = href ? keyOf(href) : from + " " + lines.join(" ").slice(0, 40);
       if (seen.has(key)) continue;
       seen.add(key);

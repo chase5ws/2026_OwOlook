@@ -386,22 +386,48 @@
 
   function fbCommentTrigger(box) {
     const COUNT = /^(\d[\d,.]*\s*(萬|K|M)?\s*(則留言|comments?)|留言\s*\d[\d,.]*|\d[\d,.]*\s*則回覆)$/i;
+    for (const n of box.querySelectorAll('[role="button"][aria-label]')) {
+      if (/\d[\d,.]*\s*(萬|K|M)?\s*(則留言|comments?)/i.test(n.getAttribute("aria-label"))) return n;
+    }
     for (const n of box.querySelectorAll('[role="button"], a, span')) {
       if (n.children.length > 2) continue;
       if (COUNT.test((n.textContent || "").trim())) return n.closest('[role="button"], a') || n;
     }
     const cb = box.querySelector('[data-ad-rendering-role="comment_button"]');
-    return cb ? cb.closest('[role="button"]') || cb : null;
+    const btn = cb && cb.closest('[role="button"]');
+    return btn && !btn.closest("a[href]") ? btn : null;
+  }
+
+  async function fbFindBox(it) {
+    const hit = fbPostBox(it);
+    if (hit) return hit;
+    const se = document.scrollingElement || ROOT;
+    const back = se.scrollTop;
+    const step = Math.max(300, innerHeight * 0.8);
+    for (let y = 0; y < se.scrollHeight; y += step) {
+      se.scrollTop = y;
+      const b = await waitFor(() => fbPostBox(it), 450, 150);
+      if (b) return b;
+    }
+    se.scrollTop = back;
+    return null;
   }
 
   async function fbThread(it) {
-    const box = fbPostBox(it);
-    const trig = box && fbCommentTrigger(box);
-    if (!trig) throw new Error("no trigger");
     threadMode = true;
     threadAt = performance.now();
     listUrl = location.href;
     window.OfficeSkin.hold(true);
+    const se = document.scrollingElement || ROOT;
+    const back = se.scrollTop;
+    const box = await fbFindBox(it);
+    const trig = box && fbCommentTrigger(box);
+    if (!trig) {
+      se.scrollTop = back;
+      threadMode = false;
+      window.OfficeSkin.hold(false);
+      throw new Error("no trigger");
+    }
     const C = window.OfficeParsers.facebookComments;
     const dialogs = () => [...document.querySelectorAll('[role="dialog"]')].filter((d) => !d.closest("[id^='ols-']"));
     const before = new Set(dialogs());
@@ -420,10 +446,12 @@
         const close = d.querySelector('[aria-label="關閉"], [aria-label="Close"]');
         if (close) close.click();
       }
+      await waitFor(() => location.href === listUrl, 1500, 100);
       if (location.href !== listUrl) {
         history.back();
         await waitFor(() => location.href === listUrl, 3000, 150);
       }
+      se.scrollTop = back;
       threadMode = false;
       pageUrl = location.href;
       window.OfficeSkin.hold(false);

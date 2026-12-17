@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#231b16"/><stop offset="1" stop-color="#0c0908"/></linearGradient>
+ <radialGradient id="glow" cx=".82" cy=".14" r=".7"><stop offset="0" stop-color="#6aa8ff" stop-opacity=".28"/><stop offset="1" stop-color="#6aa8ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<rect width="512" height="512" rx="112" fill="url(#glow)"/>
+<rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="6"/>
+<!-- C: an open ring around the glyph, opening toward the T -->
+<path d="M374 150A170 170 0 1 0 374 362" fill="none" stroke="#6aa8ff" stroke-width="26" stroke-linecap="round"/>
+<!-- T: crossbar and stem sitting in the C's opening -->
+<path d="M366 214h104M418 214v132" fill="none" stroke="#f3ede4" stroke-width="26" stroke-linecap="round"/>
+<g transform="translate(136 156)" fill="none" stroke="#f3ede4" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<style>.a{stroke:#6aa8ff}.af{fill:#6aa8ff;stroke:none}</style>
+<rect x="20" y="44" width="160" height="112" rx="16"/><path d="M24 52l76 58 76-58" /><circle cx="72" cy="128" r="5" class="af"/><circle cx="128" cy="128" r="5" class="af"/><path d="M88 140q12 10 24 0" class="a"/>
+</g>
+</svg>

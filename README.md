@@ -1,5 +1,7 @@
 # OwOlook
 
+<p align="center"><img src="assets/brand/logo.png" width="128" alt="OwOlook logo"></p>
+
 Started: 2026-12
 
 <p align="center">

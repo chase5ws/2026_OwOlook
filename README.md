@@ -1,4 +1,4 @@
-# OwOlook
+# OwOlook · ver 76
 
 <p align="center"><img src="assets/brand/logo.png" width="128" alt="OwOlook logo"></p>
 

@@ -1,5 +1,7 @@
 # OwOlook
 
+Started: 2026-12
+
 <p align="center">
   <img src="docs/screenshot-youtube.jpg" width="49%" alt="YouTube disguised as an Outlook inbox">
   <img src="docs/screenshot-bahamut.jpg" width="49%" alt="Bahamut forum disguised as an Outlook inbox">

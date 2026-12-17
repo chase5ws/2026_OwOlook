@@ -97,3 +97,19 @@ html.ols-on .ols-attach{display:inline-flex;align-items:center;gap:6px;height:26
 html.ols-on .ols-attach::before{content:"";width:8px;height:12px;border:1.5px solid #616161;border-radius:4px;box-sizing:border-box}
 html.ols-on .ols-attach:hover{background:#f5f5f5}
 html.ols-on.ols-show-resume .ols-attach{border-color:var(--ols-blue);color:var(--ols-blue)}
+html.ols-on .layout-wrapper > .kv,html.ols-on .searchBar-topic,html.ols-on .exhibitionBar,html.ols-on .giverCard__count,html.ols-on .giverCard img{display:none !important}
+html.ols-on .giver-search-result{background:var(--ols-panel) !important;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.12);overflow:hidden}
+html.ols-on .giver-search-result__header{padding:12px 16px !important;border-bottom:1px solid var(--ols-line) !important;margin:0 !important}
+html.ols-on .giver-search-result__header h2{font-size:0 !important}
+html.ols-on .giver-search-result__header h2::before{content:"收件匣";font:600 16px var(--ols-font);color:var(--ols-text)}
+html.ols-on .giverCardList{display:block !important;gap:0 !important;padding:0 !important}
+html.ols-on .giverCard{position:relative;display:block !important;width:auto !important;height:auto !important;min-height:0 !important;margin:0 !important;padding:10px 16px 10px 60px !important;border:0 !important;border-bottom:1px solid #f0f0f0 !important;border-left:3px solid transparent !important;border-radius:0 !important;box-shadow:none !important;background:var(--ols-panel) !important}
+html.ols-on .giverCard:hover{background:#f5f5f5 !important;border-left-color:var(--ols-blue) !important}
+html.ols-on .giverCard__avatar,html.ols-on .giverCard__avatar .avatar,html.ols-on .giverCard__topic{width:auto !important;height:auto !important;min-height:0 !important;margin:0 !important;padding:0 !important;border:0 !important;background:none !important}
+html.ols-on .giverCard__avatar::before{content:attr(data-ols-initial);position:absolute;left:16px;top:12px;width:32px;height:32px;border-radius:50%;background:#0f548c;color:#fff;font:600 13px/32px var(--ols-font);text-align:center}
+html.ols-on .giverCard__avatar span{font:400 13px var(--ols-font) !important;color:var(--ols-sub) !important}
+html.ols-on .giverCard__avatar span:first-of-type{font:600 14px var(--ols-font) !important;color:var(--ols-text) !important}
+html.ols-on .giverCard__topic{display:flex !important;gap:6px;margin-top:2px !important}
+html.ols-on .giverCard__topic .topic-tag{padding:0 !important;border:0 !important;background:none !important;color:var(--ols-blue) !important;font:400 13px var(--ols-font) !important}
+html.ols-on .giverCard__topic .topic-tag:first-child::before{content:"RE: "}
+html.ols-on .giverCard__topic i{display:none !important}

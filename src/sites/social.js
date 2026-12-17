@@ -346,14 +346,6 @@
       return "";
     }
   };
-  const primed = new WeakSet();
-  function primeLinks() {
-    for (const a of document.querySelectorAll('[role="main"] a[role="link"][href="#"], [role="main"] a[role="link"]:not([href])')) {
-      if (primed.has(a)) continue;
-      primed.add(a);
-      for (const type of ["mouseover", "focusin", "mouseout", "focusout"]) a.dispatchEvent(new Event(type, { bubbles: true }));
-    }
-  }
   const threadParse = () => (known === "Facebook" ? window.OfficeParsers.facebookComments : parse);
   const waitFor = (fn, ms, step) =>
     new Promise((res) => {
@@ -381,8 +373,66 @@
     window.OfficeSkin.hold(false);
   }
 
+  function fbPostBox(it) {
+    const probe = (it.body || "").split("\n").find((l) => l.length >= 6) || "";
+    if (!probe) return null;
+    const boxes = [...document.querySelectorAll('[role="article"][aria-posinset], [data-pagelet^="FeedUnit"], [data-ad-rendering-role="profile_name"]')].map((n) => {
+      let b = n;
+      if (n.matches('[data-ad-rendering-role="profile_name"]')) while (b && !b.querySelector('[data-ad-rendering-role="comment_button"]')) b = b.parentElement;
+      return b;
+    });
+    return boxes.find((b) => b && !b.closest("[id^='ols-']") && (b.textContent || "").includes(probe.slice(0, 40))) || null;
+  }
+
+  function fbCommentTrigger(box) {
+    const COUNT = /^(\d[\d,.]*\s*(萬|K|M)?\s*(則留言|comments?)|留言\s*\d[\d,.]*|\d[\d,.]*\s*則回覆)$/i;
+    for (const n of box.querySelectorAll('[role="button"], a, span')) {
+      if (n.children.length > 2) continue;
+      if (COUNT.test((n.textContent || "").trim())) return n.closest('[role="button"], a') || n;
+    }
+    const cb = box.querySelector('[data-ad-rendering-role="comment_button"]');
+    return cb ? cb.closest('[role="button"]') || cb : null;
+  }
+
+  async function fbThread(it) {
+    const box = fbPostBox(it);
+    const trig = box && fbCommentTrigger(box);
+    if (!trig) throw new Error("no trigger");
+    threadMode = true;
+    threadAt = performance.now();
+    listUrl = location.href;
+    window.OfficeSkin.hold(true);
+    const C = window.OfficeParsers.facebookComments;
+    const dialogs = () => [...document.querySelectorAll('[role="dialog"]')].filter((d) => !d.closest("[id^='ols-']"));
+    const before = new Set(dialogs());
+    let found = null;
+    try {
+      trig.click();
+      found = await waitFor(() => {
+        for (const d of dialogs()) if (!before.has(d) && C(d, location.href).length) return d;
+        return C(box, location.href).length ? box : null;
+      }, 8000, 400);
+      if (found) await waitFor(() => false, 1200, 400);
+      return found ? C(found, location.href).filter((x) => x.key !== it.key).map((x) => ({ author: x.from, body: x.body, depth: 0, timeText: x.time })) : [];
+    } finally {
+      for (const d of dialogs()) {
+        if (before.has(d)) continue;
+        const close = d.querySelector('[aria-label="關閉"], [aria-label="Close"]');
+        if (close) close.click();
+      }
+      if (location.href !== listUrl) {
+        history.back();
+        await waitFor(() => location.href === listUrl, 3000, 150);
+      }
+      threadMode = false;
+      pageUrl = location.href;
+      window.OfficeSkin.hold(false);
+    }
+  }
+
   async function openThread(it) {
     if (threadMode || !parse) throw new Error("busy");
+    if (known === "Facebook") return fbThread(it);
     const want = pathOf(it.href);
     const a = [...document.body.querySelectorAll("a[href]")].find((x) => !x.closest("#ols-inbox,#ols-header,#ols-ribbon,#ols-folders") && pathOf(x.getAttribute("href")) === want);
     if (!a) throw new Error("no link");
@@ -458,7 +508,6 @@
     }
     if (!videoFull()) {
       const t0 = performance.now();
-      if (known === "Facebook") primeLinks();
       try {
         items = parse(document, location.href);
       } catch {

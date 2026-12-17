@@ -336,7 +336,7 @@
         }
         parts.push(imgs);
       }
-      if (opts.thread && it.href && /^https:\/\//.test(it.href) && /\/status\/\d+|\/post\/[\w-]+|\/posts\/|\/permalink|story_fbid|\/videos\//.test(it.href) && !window.OfficeComments?.supports(it.href) && it.href.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0]) {
+      if (opts.thread && location.hostname === "www.facebook.com" ? !it.key.startsWith("fake-") : opts.thread && it.href && /^https:\/\//.test(it.href) && /\/status\/\d+|\/post\/[\w-]+|\/posts\/|\/permalink|story_fbid|\/videos\//.test(it.href) && !window.OfficeComments?.supports(it.href) && it.href.split(/[?#]/)[0] !== location.href.split(/[?#]/)[0]) {
         const btn = el("button", { class: "ols-open ols-comments", text: t("查看留言") });
         btn.addEventListener("click", () => btn.replaceWith(commentsBox(it, () => opts.thread(it), 0)));
         parts.push(btn);

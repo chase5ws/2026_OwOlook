@@ -55,6 +55,13 @@
     fn.append(b);
   }
 
+  function labelGivers() {
+    document.querySelectorAll(".giverCard__avatar").forEach((a) => {
+      const first = a.querySelector("span")?.textContent.trim().slice(0, 1) || "";
+      if (a.dataset.olsInitial !== first) a.dataset.olsInitial = first;
+    });
+  }
+
   function labelRows() {
     document.querySelectorAll("#recordList .avatar .avatar-name").forEach((n) => {
       const first = n.querySelector("span")?.textContent.trim().slice(0, 1) || "";
@@ -102,6 +109,7 @@
       attachButton();
     }
     if (pg === "list") labelRows();
+    labelGivers();
     tameAccents(document.getElementById("__nuxt") || document.body, { covers: pg === "chat" || pg === "record" });
     if (document.documentElement.classList.contains("ols-boot") && !uncoverTimer) {
       uncoverTimer = setTimeout(() => {

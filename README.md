@@ -2,7 +2,45 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.png"><img src="assets/brand/logo.png" width="128" alt="OwOlook logo"></picture></p>
 
-Started: 2026-12
+把 9 個網站換成郵件收件匣外觀的 Chrome 擴充（只換外觀、不爬資料） · A Chrome extension that skins 9 sites as a mail inbox (visual only, no scraping)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white) ![Deploy](https://img.shields.io/badge/deploy-load%20unpacked-lightgrey) ![License](https://img.shields.io/badge/license-MIT-blue)
+
+介紹簡報 / Slides: https://chase5ws.com/os/slides/owolook/ · 作者網站 / Author: https://chase5ws.com
+
+## 1. 概覽 / Overview
+
+上班時想滑一下社群或看影片，但畫面一眼就看得出不是在工作；而市面上的「偽裝」工具多半要上傳資料、要很多權限，或會改動網站內容。
+
+At work you may want a quick look at social media or a video, but the screen makes it obvious you are not working. Most "disguise" tools need broad permissions, send data somewhere, or change the site itself.
+
+OwOlook 是一個 Manifest V3 Chrome 擴充：content script 只讀取頁面上已經顯示的文字和圖片，由每個網站各自的解析器轉成 `{key, href, from, subject, preview, body, time, images}`，再在自己的瀏覽器裡排成郵件清單與讀取窗格；所有樣式都掛在 `html.ols-on` 底下，關掉就完全恢復原網頁。唯一權限是 `storage`。
+
+OwOlook is a Manifest V3 Chrome extension. Its content scripts read only the text and images already on the page, per-site parsers turn them into `{key, href, from, subject, preview, body, time, images}`, and the extension lays them out as a mail list and reading pane in your own browser. Every style rule is scoped under `html.ols-on`, so turning it off restores the original page. The only permission is `storage`.
+
+結果：支援 Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104 人力銀行與 104 履歷診療室；給想讓上班多一點樂趣的一般使用者。專案開始於 2026-12。
+
+Result: works on Facebook, Instagram, Threads, YouTube, X, Reddit, Bahamut, 104 and the 104 Resume Clinic, for anyone who wants work to be a little more fun. Started 2026-12.
+
+> OwOlook 只是一個「濾鏡」擴充功能：只換畫面的樣子，不是爬蟲，也不會改動網站的內容、帳號或資料。 / OwOlook is only a visual filter. It is not a scraper or crawler, and it changes nothing about the sites, your accounts or your data.
+
+## 2. 功能 / Features
+
+- **網站變收件匣 / Sites become an inbox** — 動態、貼文、影片、文章、職缺排成郵件清單（寄件者、主旨、預覽、時間），點一封在讀取窗格看全文與圖片 / Feeds, posts, videos, articles and jobs become a mail list; click one to read it with images in the reading pane.
+- **圖片放大 / Image zoom** — 點圖在讀取窗格內放大，再點縮回 / Click an image to enlarge it inside the pane, click again to shrink.
+- **老闆鍵 / Boss key** — `Esc` 一鍵換成幾封假的工作郵件，再按一次回來 / `Esc` swaps in fake work emails; press again to return.
+- **偽裝畫面 / Cover screens** — 「資料夾」群組點開是全螢幕假更新畫面：會議紀錄＝macOS 更新 1 小時、專案文件＝macOS 3 小時、報表＝Windows 1 小時、客戶往來＝Windows 3 小時；點畫面或按 `Esc` 離開 / Folder entries open full-screen fake macOS/Windows update screens (1 h or 3 h); click or `Esc` to leave.
+- **留言區 / Comments** — Reddit 留言直接顯示在讀取窗格貼文下方，往下滑再多載入；X、Threads 按「查看留言」在同一位置載入；Facebook 留言透過貼文對話框讀取，舊版說明標示仍在修復中 / Reddit comments appear under the post and load more on scroll; X and Threads load them in place via "View comments"; Facebook comments are read from the post dialog and were marked as still being fixed.
+- **收藏 / Saved** — 讀信時按星號收進「收藏」，彈出視窗也看得到 / Star an item to keep it in "Saved", also listed in the popup.
+- **無聲影片預覽 / Muted video preview** — 點 YouTube 縮圖無聲播放，點喇叭才有聲音 / Click a YouTube thumbnail to play muted; click the speaker for sound.
+- **隱藏圖片 / Hide images** — 工具列按鈕切換 `dimImages` / A toolbar button toggles `dimImages`.
+- **中英文介面 / English and Chinese UI** — 在彈出視窗切換 EN／中文，整個介面跟著換（`_locales/en`、`_locales/zh_TW`、`src/i18n.js`） / Switch in the popup and the whole UI follows.
+- **分頁偽裝 / Tab disguise** — 分頁標題和圖示換成「收件匣 - 郵件」 / The tab title and icon become "Inbox - Mail".
+- **開關 / Toggle** — 工具列圖示、`Alt+Shift+M`，或頁面「⋯」→「顯示原網頁」；關閉時圖示顯示 `off` 徽章 / Toolbar icon, `Alt+Shift+M`, or "⋯" → "Show original page"; an `off` badge shows when disabled.
+
+網站改版時畫面可能跑掉；無法轉成收件匣的頁面（登入、驗證頁、單一商品頁等）會直接顯示原網頁。 / Sites change often and the layout may break; pages that can't become an inbox (login, verification, single product pages) show the original page.
+
+### 截圖 / Screenshots
 
 <p align="center">
   <img src="docs/screenshot-youtube.jpg" width="49%" alt="YouTube disguised as an Outlook inbox">
@@ -10,240 +48,267 @@ Started: 2026-12
 </p>
 <p align="center"><sub>左：YouTube　右：巴哈姆特論壇 · Left: YouTube · Right: Bahamut forum</sub></p>
 
-## 快速安裝 Quick install
+## 3. 系統架構 / System Architecture
 
-1. **下載 Download**：[Download ZIP](https://github.com/chase5ws/2026_OwOlook/archive/refs/heads/main.zip)
-2. **解壓縮 Unzip**：解開 ZIP，資料夾留著別刪 / unzip it and keep the folder
-3. **擴充功能網址 Extensions page**：Chrome 網址列輸入 `chrome://extensions`
-4. **開發人員模式 Developer mode**：打開右上角的「開發人員模式」開關
-5. **載入 Load**：按「載入未封裝項目 Load unpacked」，選有 `manifest.json` 的資料夾
-6. **右上角顯示 Pin**：點右上角拼圖圖示，把 OwOlook 釘選到工具列
-7. **完成 Done**：打開 YouTube 等網站重新整理，`Alt+Shift+M` 開關外觀
+```mermaid
+flowchart LR
+    U["使用者 / User"] --> TAB
+    subgraph PC["User's PC - Chrome"]
+        subgraph EXT["OwOlook extension MV3"]
+            BG["background.js<br/>service worker"]
+            POP["popup.html + popup.js"]
+            ST[("chrome.storage.local<br/>enabled, lang, saved, dimImages")]
+        end
+        subgraph TAB["Site tab - content scripts"]
+            BOOT["boot.js<br/>hide page while loading"]
+            SHELL["shell.js<br/>top bar, ribbon, folders"]
+            PAR["parsers/*.js<br/>DOM to mail rows"]
+            UI["inbox-ui.js<br/>mail list, reading pane"]
+            SITE["sites/social.js<br/>sites/104-clinic.js"]
+            DIS["disguise.js<br/>cover screens"]
+            CM["comments.js<br/>Reddit comments"]
+            CSS["frame, inbox, social, 104 CSS<br/>scoped to html.ols-on"]
+        end
+    end
+    DOM["網站頁面 DOM / Site page DOM"] -->|"read text and images"| PAR
+    SITE --> PAR
+    PAR --> UI
+    SHELL --> UI
+    UI <-->|"get / set"| ST
+    POP <-->|"get / set"| ST
+    BG <-->|"toggle enabled"| ST
+    SHELL -->|"runtime.sendMessage toggle-skin"| BG
+    CM -->|"HTTPS GET same-origin .json"| RD["reddit.com"]
+```
 
-**English** | [繁體中文](#繁體中文)
+| 元件 / Component | 職責 / Responsibility | 技術 / Tech |
+|---|---|---|
+| `src/background.js` | `Alt+Shift+M` 指令、`toggle-skin` 訊息、`off` 徽章 / Shortcut, toggle message, badge | MV3 service worker, `chrome.commands`, `chrome.action` |
+| `src/boot.js` | 載入中先遮住原頁避免閃爍 / Hides the page during load to avoid flashes | Content script at `document_start` |
+| `src/shell.js` | 共用外框（頂欄、ribbon、資料夾窗格）、開關、分頁標題 / Shared frame, on/off, tab title | DOM, `chrome.storage` |
+| `src/parsers/*.js` | 每站一個解析器（Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104） / One parser per site | DOM queries |
+| `src/inbox-ui.js` | 郵件清單、讀取窗格、收藏 / Mail list, reading pane, saved items | DOM with `textContent` only |
+| `src/sites/social.js`, `src/sites/104-clinic.js` | 各站資料夾、收件匣或原網頁判斷 / Per-site folders and inbox-or-original logic | Vanilla JS |
+| `src/comments.js` | 同站唯讀讀取 Reddit 留言 JSON / Read-only same-site Reddit comment JSON | `fetch` same-origin |
+| `src/disguise.js` | 假更新偽裝畫面與老闆鍵 / Fake update screens and boss key | Vanilla JS, CSS |
+| `src/popup.*` | 開關、語言、收藏清單、版本號 / Toggle, language, saved list, version | Popup page |
 
-**A just-for-fun browser filter that makes your favorite sites look like a mail inbox.** Scroll social media, watch videos, or browse a shop, and it all looks like you are working through email.
+## 4. 主要流程 / Workflow
 
-> OwOlook is only a visual filter. It is not a scraper or crawler, and it changes nothing about the sites, your accounts or your data. It exists so work can be a little more fun.
+開啟支援網站並轉成收件匣。 / Opening a supported site and turning it into an inbox.
 
-## What it does
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant T as Site tab
+    participant CS as Content scripts
+    participant S as chrome.storage.local
+    participant BG as background.js
+    U->>T: Open youtube.com
+    T->>CS: Inject boot.js, shell.js, parsers, inbox-ui.js at document_start
+    CS->>T: boot.js covers the page while loading
+    CS->>S: get enabled, lang, saved
+    S-->>CS: enabled = true
+    CS->>T: Add html.ols-on and draw shell
+    CS->>T: Parser reads visible posts from the DOM
+    CS->>CS: Build rows {from, subject, preview, time, images}
+    CS-->>U: Mail list and reading pane
+    U->>CS: Click a row
+    CS-->>U: Body and images in the reading pane
+    U->>BG: Alt+Shift+M
+    BG->>S: set enabled = false
+    S-->>CS: storage.onChanged
+    CS->>T: Remove html.ols-on, original page returns
+    BG->>BG: Badge shows off
+```
 
-- **Turns sites into an inbox**: feeds, posts, videos, articles, jobs and products become a mail list (sender, subject, preview, time). Click a message to read the full text and see the images in the reading pane
-- **Click an image to enlarge it** inside the reading pane; click it again to shrink it back
-- **Boss key `Esc`**: one press swaps in a few fake work emails, press again to come back
-- **Cover screens**: the "Folders" group under the folder list looks like ordinary mail folders. Meeting notes = macOS update (1 hour), Project files = macOS update (3 hours), Reports = Windows update (1 hour), Clients = Windows update (3 hours). Click the screen or press `Esc` to leave
-- **Comments**: Reddit comments appear right under the post in the reading pane and load a bit more as you scroll. On X and Threads, press "View comments" and the comments load in the same place while the rest of the screen stays put. Facebook comments are being fixed and do not load yet
-- **Saved**: press the star while reading to keep an item in "Saved"; the popup lists them too
-- **Muted video preview**: click a YouTube thumbnail to play it silently, then click the speaker to turn the sound on
-- **English and Chinese UI**: switch in the popup and the whole interface follows
-- The tab title and icon become "Inbox - Mail"
+1. 所有 CSS 規則都以 `html.ols-on` 開頭，所以移除這個 class 就等於關掉外觀，不需要重新整理。 / Every CSS rule starts with `html.ols-on`, so removing the class turns the skin off without a reload.
+2. 網站文字一律用 `textContent` 寫入，不會把網站 HTML 直接插進畫面。 / Site text is written with `textContent` only; site HTML is never injected.
+3. 解析不到內容的頁面回傳空清單，外觀退回原網頁。 / When a parser finds nothing it returns an empty list and the original page is shown.
+4. `background.js` 對連續觸發做 400 ms 防抖。 / `background.js` debounces toggles by 400 ms.
 
-## Supported sites
+## 5. 資料模型與介面 / Data Model & Interfaces
 
-Facebook, Instagram, Threads, YouTube, X, Reddit, Bahamut (gamer.com.tw), 104 (job board) and the 104 Resume Clinic.
+沒有伺服器與資料庫；介面是擴充的 manifest、儲存鍵與解析器輸出格式。 / No server or database; the interfaces are the manifest, storage keys and parser output.
 
-Sites change often, so the layout may break at times. Pages that cannot be turned into an inbox (login and verification pages, a single product page, and so on) simply show the original page, so nothing gets in your way.
+**解析器輸出 / Parser output**（每列 / per row）
 
-## What it does NOT do
+```json
+{ "key": "id", "href": "https://...", "from": "sender", "subject": "title", "preview": "text", "body": "full text", "time": "when", "images": ["https://..."] }
+```
 
-- **It is not a scraper**: it never collects, stores or exports site data
-- **It sends nothing**: no server, no tracking, nothing is uploaded. The only request it ever makes is a read-only GET to Reddit itself for the comments of a post you opened in the reading pane (the same data the Reddit page loads); nothing is posted or sent anywhere else
-- **It does not act for you**: no auto-liking, commenting, following, messaging, applying or buying. It only navigates and scrolls
-- **It does not change site content**: it only uses CSS and a few page markers to change the look. Turn the extension off and the page returns to normal at once
-- It only reads text and images **already shown on the page** and lays them out again in your own browser. Leave the page and it is gone
+**chrome.storage.local 鍵 / keys**
 
-The only permission is `storage`, used to remember on/off, the interface language and the items you saved. All of it stays in your own browser.
+| 鍵 / Key | 說明 / Description |
+|---|---|
+| `enabled` | 外觀開關，預設 `true` / Skin on or off, default `true` |
+| `lang` | 介面語言，預設依瀏覽器語言 / UI language, defaults to the browser language |
+| `saved` | 收藏的項目清單 / Saved items |
+| `dimImages` | 隱藏圖片開關 / Hide-images toggle |
 
-## Install
+**Manifest 介面 / Manifest interfaces**
 
-OwOlook is not on the Chrome Web Store, so you load it yourself as an unpacked extension. It works in Chrome and in Chromium browsers such as Edge, Brave and Arc.
+| 項目 / Item | 值 / Value |
+|---|---|
+| 權限 / Permissions | `storage`（僅此一項 / only this） |
+| 指令 / Command | `toggle-skin`，預設 `Alt+Shift+M` / default `Alt+Shift+M` |
+| Content scripts | `https://resume-clinic.104.com.tw/*`；以及 Facebook、Instagram、Threads（`.com` / `.net`）、YouTube、104、`*.gamer.com.tw`、X / Twitter、Reddit / old.reddit（皆 HTTPS，`document_start`） |
+| 執行期訊息 / Runtime message | `{ type: "toggle-skin" }` 由頁面送往 background / page to background |
 
-1. Get the files, either way:
-   - **ZIP**: on GitHub press **Code → Download ZIP**, then unzip it somewhere you will keep it (not in Downloads if you clean that folder)
-   - **git**: `git clone https://github.com/chase5ws/2026_OwOlook.git`
-2. Open `chrome://extensions` in the address bar (Edge: `edge://extensions`)
-3. Turn on **Developer mode** (top right)
-4. Click **Load unpacked** and choose the folder that contains `manifest.json` (if the ZIP unzipped into a folder inside a folder, pick the inner one)
-5. OwOlook appears in the list. Click the puzzle icon in the toolbar and pin it so the button is always visible
-6. Open a supported site (for example YouTube) and refresh the page. Press `Alt+Shift+M` or use the toolbar button to turn the look on or off
+**唯一的網路請求 / The only network request**
 
-Keep the folder: Chrome loads the extension from it, so deleting or moving it removes the extension.
+| Method | Path | 說明 / Description | Auth |
+|---|---|---|---|
+| GET | `/comments/<id>.json?limit=100&depth=3&raw_json=1`（同站 reddit.com / same-origin reddit.com） | 讀取你在讀取窗格打開的那則 Reddit 貼文留言，與 Reddit 網頁自己載入的資料相同 / Comments of the Reddit post you opened, the same data Reddit's page loads | 瀏覽器既有同站 cookie / browser's own same-origin cookies |
 
-### Update
+## 6. 技術棧 / Tech Stack
 
-1. Replace the folder with the new download, or run `git pull` inside it
-2. At `chrome://extensions`, click the reload arrow on OwOlook
-3. Refresh the pages you have open
+| 層 / Layer | 技術 / Technology | 選用原因 / Why |
+|---|---|---|
+| 平台 / Platform | Chrome Extension Manifest V3 | Chrome、Edge、Brave、Arc 都能載入 / Loads in Chrome and Chromium browsers |
+| 語言 / Language | 原生 JavaScript、CSS / vanilla JavaScript, CSS | 無第三方程式庫、無建置；權限與相依最少 / No third-party libraries or build; minimal surface |
+| 多語系 / i18n | `_locales/en`, `_locales/zh_TW`, `src/i18n.js` | Chrome 內建 i18n 加執行期切換 / Built-in i18n plus runtime switch |
+| 圖示 / Icons | `scripts/make-icons.mjs` 產生的幾何圖形 / generated geometric shapes | 不使用任何他人圖檔 / No third-party image files |
+| 測試 / Tests | `node:test` + `test/helpers/mini-dom.mjs` + HTML fixtures | 不需瀏覽器即可測解析器 / Tests parsers without a browser |
+| 版本 / Versioning | `scripts/bump-version.mjs`, `.githooks/pre-commit` | 版本號 `0.9.N` 自動跟 commit 數 / Auto `0.9.N` from commit count |
 
-The version and commit are shown on the extension card, so you can check you are on the latest.
+## 7. 目錄結構 / Directory Layout
 
-### If something goes wrong
+```text
+.
+├── manifest.json               # MV3 manifest：權限、指令、content scripts / permissions, command, content scripts
+├── package.json                # npm 指令 test、icons、version、setup / scripts
+├── _locales/{en,zh_TW}/        # 擴充名稱與說明的翻譯 / extension strings
+├── icons/                      # 16、48、128 px 圖示 / icons
+├── src/
+│   ├── background.js           # 快捷鍵、開關、off 徽章 / shortcut, toggle, badge
+│   ├── boot.js                 # 載入中遮住原頁 / hide page while loading
+│   ├── i18n.js                 # 介面語言 / UI language
+│   ├── shell.js                # 共用外框與開關 / shared frame and toggle
+│   ├── inbox-ui.js             # 郵件清單與讀取窗格 / mail list and reading pane
+│   ├── comments.js             # Reddit 留言（同站唯讀） / Reddit comments, same-origin read-only
+│   ├── disguise.js             # 偽裝畫面與老闆鍵 / cover screens, boss key
+│   ├── popup.html, popup.js    # 彈出視窗 / popup
+│   ├── frame.css, inbox.css, social.css, 104.css  # 皆以 html.ols-on 開頭 / all scoped to html.ols-on
+│   ├── parsers/                # common, facebook, instagram, threads, youtube, x, reddit, bahamut, job104
+│   └── sites/                  # social.js、104-clinic.js：各站資料夾與判斷 / per-site logic
+├── scripts/
+│   ├── make-icons.mjs          # 產生圖示 / generate icons
+│   └── bump-version.mjs        # 寫入 0.9.N 與 commit hash / write version and hash
+├── .githooks/pre-commit        # 每次 commit 更新版本號 / bump version on commit
+├── test/
+│   ├── extension.test.mjs      # manifest、語法、樣式範圍、網路呼叫檢查 / manifest, syntax, scope, network checks
+│   ├── parsers.test.mjs        # 各站解析器 / site parsers
+│   ├── helpers/mini-dom.mjs    # 輕量 DOM / tiny DOM for tests
+│   └── fixtures/*.html         # 各站頁面樣本 / page fixtures
+├── docs/
+│   ├── screenshot-*.jpg        # 截圖 / screenshots
+│   └── tasks/                  # 開發任務紀錄 / task notes
+└── .github/workflows/readme-ver.yml  # README 標題版本號 / README version
+```
 
-- **"Manifest file is missing or unreadable"**: you chose the wrong folder; pick the one that directly contains `manifest.json`
-- **Nothing changes on the page**: refresh the page after loading or reloading the extension
-- **`Alt+Shift+M` does nothing**: another app may use that shortcut; change it at `chrome://extensions/shortcuts`
-- **Chrome warns about developer-mode extensions on startup**: this is normal for unpacked extensions; close the warning
+## 8. 安裝與執行 / Setup & Run
 
-## Turning it on and off
+OwOlook 沒有上架 Chrome 線上應用程式商店，要用「載入未封裝項目」安裝；Chrome 與 Edge、Brave、Arc 等 Chromium 瀏覽器都能用。
 
-- Click the OwOlook icon in the toolbar and switch the skin on or off
-- Or press `Alt+Shift+M` (change it at `chrome://extensions/shortcuts`)
-- Or use "⋯" → "Show original page" at the top right of a page
+OwOlook is not on the Chrome Web Store; load it as an unpacked extension in Chrome or a Chromium browser such as Edge, Brave or Arc.
 
-## Author
+1. **取得檔案 / Get the files** — [Download ZIP](https://github.com/chase5ws/2026_OwOlook/archive/refs/heads/main.zip) 並解壓到會長期保留的位置，或 `git clone https://github.com/chase5ws/2026_OwOlook.git` / unzip somewhere you will keep, or clone.
+2. **擴充功能頁 / Extensions page** — 網址列輸入 `chrome://extensions`（Edge：`edge://extensions`）。
+3. **開發人員模式 / Developer mode** — 打開右上角開關 / turn on the top-right switch.
+4. **載入 / Load** — 按「載入未封裝項目 / Load unpacked」，選直接含有 `manifest.json` 的資料夾（ZIP 若多一層要選裡面那層） / choose the folder that directly contains `manifest.json`.
+5. **釘選 / Pin** — 點拼圖圖示把 OwOlook 釘到工具列 / pin it from the puzzle icon.
+6. **使用 / Use** — 打開 YouTube 等支援網站並重新整理；`Alt+Shift+M` 開關外觀 / open a supported site, refresh, and toggle with `Alt+Shift+M`.
 
-Chase Tseng
+資料夾請保留：Chrome 從這個資料夾載入擴充，刪掉或搬走就會失效。 / Keep the folder: Chrome loads the extension from it.
 
-- Project: https://github.com/chase5ws/2026_OwOlook
-- GitHub profile: https://github.com/chase5ws
-- Website: https://chase5ws.com
+**更新 / Update**: 取代資料夾或 `git pull` → 在 `chrome://extensions` 按 OwOlook 的重新載入 → 重新整理開著的網頁。擴充卡片顯示版本號與 commit。 / Replace the folder or `git pull`, reload OwOlook at `chrome://extensions`, refresh open pages. The card shows the version and commit.
+
+**常見問題 / Troubleshooting**
+
+- 「資訊清單檔案遺失或無法讀取 / Manifest file is missing or unreadable」：選錯資料夾，要選直接含 `manifest.json` 的那層 / wrong folder.
+- 網頁沒變化 / Nothing changes：載入或重新載入擴充後要重新整理網頁 / refresh the page after loading.
+- `Alt+Shift+M` 沒反應 / does nothing：到 `chrome://extensions/shortcuts` 改快捷鍵 / change it there.
+- 啟動時提醒停用開發人員模式擴充 / Developer-mode warning on startup：未封裝擴充都會這樣，關掉即可 / normal for unpacked extensions.
+
+**開發 / Development**
+
+```bash
+npm test          # manifest、語法、樣式範圍、各站解析器 / manifest, syntax, style scope, parsers
+npm run icons     # 重新產生圖示 / regenerate icons
+npm run setup     # 啟用 .githooks（每次 commit 自動更新版本號） / enable the version hook
+```
+
+新增網站：在 `src/sites/social.js` 加網域、資料夾與解析器，再把網址與檔案加進 `manifest.json` 的 `content_scripts`。 / To add a site, add its domain, folders and parser in `src/sites/social.js`, then its URL and files to `content_scripts` in `manifest.json`.
+
+| 變數 / Variable | 必填 / Required | 說明 / Description |
+|---|---|---|
+| （無 / none） | — | 擴充不讀環境變數；設定存在 `chrome.storage.local` / The extension reads no environment variables; settings live in `chrome.storage.local` |
+
+## 9. 測試 / Testing
+
+```bash
+npm test    # node --test test/*.test.mjs
+```
+
+目前 32 個測試全部通過（`extension.test.mjs` 11 個、`parsers.test.mjs` 21 個）。 / 32 tests currently pass (11 in `extension.test.mjs`, 21 in `parsers.test.mjs`).
+
+- **擴充檢查 / Extension checks** — MV3 且只有 `storage` 權限、manifest 列出的檔案都存在、content scripts 只跑在 HTTPS、所有腳本可解析、所有樣式都以 `html.ols-on` 開頭、CSS 括號平衡、腳本沒有網路呼叫（`comments.js` 只能同站唯讀讀取留言 JSON）。 / MV3 with `storage` only, files exist, HTTPS-only matches, scripts parse, styles scoped to `html.ols-on`, balanced braces, no network calls except `comments.js` reading same-site comment JSON.
+- **解析器 / Parsers** — 用 `test/fixtures/*.html` 與 `mini-dom` 驗證 Threads、YouTube、Facebook（貼文與留言）、Instagram、104、巴哈姆特、X、Reddit 的列擷取、去重、略過廣告與雜訊，並確認介面只用 `textContent` 寫入網站文字。 / Row extraction, dedupe, ad and noise filtering for each site using fixtures, plus a check that the UI writes site text with `textContent` only.
+
+手動檢查：載入擴充後打開各支援網站，確認收件匣、讀取窗格、`Esc` 老闆鍵、偽裝畫面與 `Alt+Shift+M` 開關。 / Manual check: load the extension, open each site, and verify the inbox, reading pane, `Esc`, cover screens and `Alt+Shift+M`.
+
+## 10. 部署與 CI/CD / Deployment & CI/CD
+
+```mermaid
+flowchart LR
+    DEV["git commit"] --> HOOK[".githooks/pre-commit<br/>bump-version.mjs --next"]
+    HOOK -->|"manifest.json, package.json<br/>0.9.N + hash"| PUSH["git push to main"]
+    PUSH --> RV["readme-ver.yml<br/>number README ver N"]
+    RV -->|"README: ver N [skip ci]"| MAIN["main branch on GitHub"]
+    PUSH --> MAIN
+    MAIN --> ZIP["GitHub Download ZIP<br/>or git clone"]
+    ZIP --> LOAD["chrome://extensions<br/>Load unpacked"]
+```
+
+| Workflow | 觸發 / Trigger | 做什麼 / What it does |
+|---|---|---|
+| `readme-ver.yml` | 推送到預設分支（非 bot） / push to the default branch (not by the bot) | 計算人為 commit 數 N，把 README 標題改成 `· ver N` 並以 `[skip ci]` 提交 / Writes `· ver N` into the README title |
+| `.githooks/pre-commit`（本機 / local） | 每次 `git commit`（需先 `npm run setup`） / every commit after `npm run setup` | 寫入 `version` = `0.9.N`（N = commit 數）與 `version_name` = 上一個 commit 的短 hash / Writes `0.9.N` and the previous commit's short hash |
+
+發布方式：沒有打包或商店上架；使用者從 GitHub 下載 ZIP 或 clone 後以「載入未封裝項目」安裝。版本號旁的 hash 是這個版本所根據的上一個提交，因為提交無法包含自己的 hash。
+
+Release: no packaging or store listing; users download the ZIP or clone from GitHub and load it unpacked. The hash next to the version is the commit the build is based on, because a commit cannot contain its own hash.
+
+## 11. 安全與限制 / Security & Limitations
+
+- **不是爬蟲 / Not a scraper** — 不會自己去抓、整理、儲存或匯出網站資料 / never collects, stores or exports site data.
+- **不傳送任何資料 / Sends nothing** — 沒有伺服器、沒有追蹤、不上傳；唯一的請求是向 Reddit 本身唯讀取得你打開那則貼文的留言 / no server, no tracking, no uploads; the only request is a read-only GET to Reddit for the post you opened.
+- **不替你操作 / Does not act for you** — 不自動按讚、留言、追蹤、私訊、應徵或購買，只導頁和捲動 / no auto-likes, comments, follows, messages, applications or purchases.
+- **不改網站內容 / Does not change site content** — 只用 CSS 與少量畫面標記；關掉擴充立即復原 / CSS and a few markers only; off restores the page.
+- 只讀取頁面上**已經顯示**的文字和圖片，在你自己的瀏覽器裡重新排版，離開頁面就沒了。 / It only reads what is already shown and re-lays it out locally; leave the page and it is gone.
+- 唯一權限 `storage`，只存開關、語言與收藏，全部留在自己的瀏覽器；content scripts 只在 HTTPS 網站執行（有測試把關）。 / The only permission is `storage`; content scripts run on HTTPS only (enforced by tests).
+- 限制：網站改版時版面可能跑掉；Facebook 留言舊版說明標示修復中；未上架商店，Chrome 啟動時會提醒開發人員模式擴充。 / Limits: site redesigns can break the layout; Facebook comments were marked as being fixed; not on the Web Store, so Chrome shows a developer-mode warning.
+
+**版權與商標 / Copyright and trademarks**
+
+- 程式碼全部自己撰寫，沒有第三方程式庫、字型檔或圖片；圖示由 `scripts/make-icons.mjs` 產生的簡單幾何圖形。 / All code is original, with no third-party libraries, fonts or images; icons are generated geometric shapes.
+- 不含 Microsoft、Apple、Meta、Google 等公司的標誌或圖檔；macOS 偽裝畫面用的是自己畫的蘋果風格圖形（偏白帶淡黃、咬口在右），不是正版標誌，其餘只用文字和進度條。 / No logos or image files from Microsoft, Apple, Meta, Google or others; the macOS cover uses an original apple-style drawing, not the real logo.
+- 名稱用 OwOlook，不使用 Outlook、Windows、macOS 商標當產品名；網站與系統名稱只用來說明相容對象。 / The product name does not use Outlook, Windows or macOS trademarks; site and system names only describe compatibility.
+
+**免責聲明 / Disclaimer**: 本專案與 Microsoft、Apple、104 人力銀行、Meta、Google、X Corp.、Reddit、巴哈姆特無關，也未經其授權或背書。Outlook、Windows 是 Microsoft 的商標，macOS 是 Apple 的商標，各網站名稱屬於其所有者，這裡只是描述風格。本專案免費、非商業，沒有用於爬蟲或蒐集資料，只是畫面濾鏡。使用各網站時請自行遵守其服務條款，並在不影響工作的前提下當作娛樂使用。
+
+This project is not affiliated with, authorized or endorsed by Microsoft, Apple, 104 Corporation, Meta, Google, X Corp., Reddit or Bahamut. Outlook and Windows are trademarks of Microsoft, macOS is a trademark of Apple, and every site name belongs to its owner; they are mentioned only to describe a visual style. This project is free and non-commercial, not used for scraping or collecting data; it is only a visual filter. Follow each site's terms of service and use it for fun, without getting in the way of your work.
+
+## 12. 版本、作者與授權 / Versioning, Author & License
+
+每次推送到預設分支即為新版本，標題的 ver N = 人為 commit 數 / Every push to the default branch is a new version; ver N in the title counts human commits.
+
+擴充本身的版本號是 `0.9.N`（N = GitHub commit 數），旁邊顯示 commit 短 hash（例如 `0.9.58 · b9a6344`），彈出視窗最下面與擴充卡片都看得到。 / The extension's own version is `0.9.N` (N = commit count) with a short hash (for example `0.9.58 · b9a6344`), shown in the popup and on the extension card.
+
+- 作者 / Author: Chase Tseng · https://chase5ws.com · GitHub [@chase5ws](https://github.com/chase5ws)
+- 專案 / Project: https://github.com/chase5ws/2026_OwOlook
 - LinkedIn: https://www.linkedin.com/in/chase5ws/
-- Questions and bug reports: support@chase5ws.com, or open an issue or PR
-
-## Copyright and trademarks
-
-- All code is original. No third-party libraries, font files or images are used. The icons are generated by `scripts/make-icons.mjs` and are simple geometric shapes
-- No logos, icons or image files from Microsoft, Apple, Meta, Google or anyone else. The macOS cover screen uses an original apple-style drawing (near-white with a hint of yellow, bite on the right), not the real logo; the cover screens otherwise use only text and a progress bar
-- The name is OwOlook. It does not use Outlook, Windows or macOS trademarks as a product name. Site and system names are used only to say what works with what, and belong to their owners
-
-## Disclaimer
-
-This project is not affiliated with, authorized or endorsed by Microsoft, Apple, 104 Corporation, Meta, Google, X Corp., Reddit or Bahamut. Outlook and Windows are trademarks of Microsoft, macOS is a trademark of Apple, and every site name belongs to its owner. They are mentioned only to describe a visual style. This project is free and non-commercial: it is not used to make money, and it is not used for scraping or collecting data. It is only a visual filter. Please follow each site's terms of service. Use this tool for fun, and only in ways that do not get in the way of your work.
-
-## Development
-
-```bash
-npm test          # checks manifest, syntax, style scope and every site parser
-npm run icons     # regenerate the icons
-```
-
-Layout:
-
-- `src/shell.js`: shared shell (top bar, ribbon, folder pane), on/off, tab title
-- `src/frame.css`, `src/inbox.css`, `src/social.css`, `src/104.css`: styles. Every rule starts with `html.ols-on`, so turning the skin off restores the page completely
-- `src/inbox-ui.js`: the shared mail list and reading pane
-- `src/parsers/*.js`: one parser per site, each returns `{key, href, from, subject, preview, body, time, images}`. Test fixtures live in `test/fixtures`
-- `src/sites/social.js`, `src/sites/104-clinic.js`: per-site folders and inbox-or-original-page logic
-- `src/disguise.js`: cover screens. `src/i18n.js`: interface language. `src/boot.js`: hides the original page while loading to avoid flashes
-- `src/popup.*`, `src/background.js`: popup, shortcut and the `off` badge
-
-To add a site: add its domain, folders and a parser in `src/sites/social.js`, then add its URL and files to `content_scripts` in `manifest.json`.
-
-## Versioning
-
-The version is `0.9.N`, where N is the number of GitHub commits, and the short commit hash is shown next to it (for example `0.9.58 · b9a6344`). The hash is the commit this build is based on, because a commit cannot contain its own hash. A git hook (`.githooks/pre-commit`, enabled with `npm run setup`) updates `manifest.json` and `package.json` on every commit, and the popup shows it at the bottom.
-
-## License
-
-MIT
-
----
-
-# 繁體中文
-
-[English](#owolook) | **繁體中文**
-
-**一個讓上班更好玩的瀏覽器濾鏡。** 把常逛的網站換成像郵件收件匣的外觀，滑社群、看影片、逛購物網站，看起來都像在處理信件。
-
-> OwOlook 只是一個「濾鏡」擴充功能：只換畫面的樣子，不是爬蟲，也不會改動網站的內容、帳號或資料。目的很單純，希望大家在工作中多一點樂趣。
-
-## 它能做什麼
-
-- **把網站變成收件匣**：動態、貼文、影片、文章、職缺、商品，會排成郵件清單（寄件者、主旨、預覽、時間），點一封在右邊讀全文和看圖片
-- **圖片點一下放大**（在讀取窗格內展開，不會超出框），再點一下縮回
-- **老闆鍵 `Esc`**：一鍵換成幾封假的工作郵件，再按一次回來
-- **偽裝畫面**：左邊「資料夾」群組看起來是一般郵件資料夾，點了變成全螢幕的假更新畫面：會議紀錄＝macOS 更新 1 小時、專案文件＝macOS 更新 3 小時、報表＝Windows 更新 1 小時、客戶往來＝Windows 更新 3 小時。點一下畫面或按 `Esc` 離開
-- **留言區**：Reddit 的留言會直接顯示在讀取窗格貼文下方，往下滑再多載入一段。X、Threads 按「查看留言」，留言會載入在同一個位置，其餘畫面保持不動。Facebook 留言修復中，目前還載不出來
-- **收藏**：讀信時按右上角的星號，收進「收藏」，彈出視窗也找得到
-- **無聲影片預覽**：點 YouTube 縮圖會無聲開始播放，再點喇叭才有聲音
-- **中英文介面**：在彈出視窗切換 EN／中文，整個介面跟著換
-- 分頁標題和圖示換成「收件匣 - 郵件」
-
-## 支援的網站
-
-Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104 人力銀行、104 履歷診療室。
-
-網站改版時畫面可能跑掉；遇到沒辦法轉成收件匣的頁面（例如登入、驗證頁、單一商品頁），會直接顯示原本的網頁，不會擋住你。
-
-## 它不會做什麼
-
-- **不是爬蟲**：不會自己去抓、整理或蒐集網站的資料
-- **不傳送任何資料**：沒有伺服器、沒有追蹤、不上傳任何東西。唯一的請求，是你在讀取窗格打開一則 Reddit 貼文時，向 Reddit 本身唯讀取得那則貼文的留言（和 Reddit 網頁自己載入的資料相同）；不會發文，也不會傳給任何其他地方
-- **不替你操作**：不會自動按讚、留言、追蹤、私訊、應徵或購買，只會導頁和捲動
-- **不改網站內容**：只用 CSS 和少量畫面標記換外觀；關掉擴充功能，網頁馬上變回原樣
-- 只讀取**頁面上已經顯示出來**的文字和圖片，在你自己的瀏覽器裡重新排版，離開頁面就沒了
-
-只需要 `storage` 權限，用來記住「開或關」、介面語言和你收藏的項目，全部只存在你自己的瀏覽器裡。
-
-## 安裝
-
-OwOlook 沒有上架 Chrome 線上應用程式商店，要自己用「未封裝項目」的方式載入。Chrome 和 Edge、Brave、Arc 等 Chromium 瀏覽器都能用。
-
-1. 取得檔案，二選一：
-   - **ZIP**：在 GitHub 按 **Code → Download ZIP**，解壓縮到一個會長期保留的位置（如果你會清「下載」資料夾，就不要放那裡）
-   - **git**：`git clone https://github.com/chase5ws/2026_OwOlook.git`
-2. 在網址列打開 `chrome://extensions`（Edge 是 `edge://extensions`）
-3. 右上角打開 **開發人員模式**
-4. 按 **載入未封裝項目**，選有 `manifest.json` 的那個資料夾（ZIP 解開若是資料夾裡還有一層資料夾，要選裡面那層）
-5. 清單裡出現 OwOlook 後，點工具列的拼圖圖示，把它釘選起來，按鈕就會一直顯示
-6. 打開支援的網站（例如 YouTube）並重新整理。按 `Alt+Shift+M` 或工具列按鈕可以開關外觀
-
-資料夾請保留：Chrome 是從這個資料夾載入擴充功能，刪掉或搬走就會失效。
-
-### 更新
-
-1. 用新下載的檔案取代資料夾，或在資料夾裡執行 `git pull`
-2. 到 `chrome://extensions`，按 OwOlook 上的重新載入箭頭
-3. 重新整理已開著的網頁
-
-擴充功能卡片上會顯示版本號和 commit，可以確認是不是最新版。
-
-### 常見問題
-
-- **出現「資訊清單檔案遺失或無法讀取」**：選錯資料夾了，要選直接含有 `manifest.json` 的那層
-- **網頁沒有變化**：載入或重新載入擴充功能後，要重新整理網頁
-- **`Alt+Shift+M` 沒反應**：可能被其他程式占用，到 `chrome://extensions/shortcuts` 改快捷鍵
-- **Chrome 啟動時提醒「停用開發人員模式擴充功能」**：未封裝的擴充功能都會這樣，關掉提醒即可
-
-## 開關
-
-- 點工具列上的 OwOlook 圖示，切換外觀開或關
-- 或按 `Alt+Shift+M` 一鍵開關（可在 `chrome://extensions/shortcuts` 改）
-- 頁面頂欄右邊的「⋯」→「顯示原網頁」也能關掉
-
-## 作者
-
-Chase Tseng
-
-- 專案：https://github.com/chase5ws/2026_OwOlook
-- GitHub 個人頁：https://github.com/chase5ws
-- 網站：https://chase5ws.com
-- LinkedIn：https://www.linkedin.com/in/chase5ws/
-- 問題與錯誤回報：support@chase5ws.com，或直接開 issue／PR
-
-## 版權與商標
-
-- 程式碼全部自己撰寫，沒有使用任何第三方程式庫、字型檔或圖片；圖示由 `scripts/make-icons.mjs` 自行產生，是簡單的幾何圖形
-- 不含 Microsoft、Apple、Meta、Google 等公司的標誌、圖示或圖片檔；macOS 偽裝畫面用的是自己畫的蘋果風格圖形（偏白帶一點淡黃、咬口在右側），不是正版標誌，其餘只用文字和進度條
-- 名稱用 OwOlook，不使用 Outlook、Windows、macOS 的商標當作產品名；文中出現的網站、系統名稱只是說明相容對象，屬於各自的所有者
-
-## 免責聲明
-
-本專案與 Microsoft、Apple、104 人力銀行、Meta、Google、X Corp.、Reddit、巴哈姆特無關，也未經其授權或背書。Outlook、Windows 是 Microsoft 的商標，macOS 是 Apple 的商標，各網站名稱屬於其所有者，這裡只是描述風格。本專案為免費、非商業用途，沒有拿來營利，也沒有用於爬蟲或蒐集資料，只是一個畫面濾鏡。使用各網站時請自行遵守其服務條款。本工具請在不影響工作的前提下當作娛樂使用。
-
-## 開發
-
-```bash
-npm test          # 檢查 manifest、語法、樣式範圍、各站解析器
-npm run icons     # 重新產生圖示
-```
-
-結構與新增網站的方法，請見上方英文的「Development」一節（檔案名稱相同）。
-
-## 版本號
-
-版本號是 `0.9.N`，N 是 GitHub 的提交次數，旁邊會顯示提交代號（例如 `0.9.58 · b9a6344`）。這個代號是這個版本所根據的上一個提交，因為提交沒辦法把自己的代號寫進自己裡面。每次提交時，git hook（`.githooks/pre-commit`，用 `npm run setup` 啟用）會自動更新 `manifest.json` 和 `package.json`，彈出視窗最下面也會顯示。
-
-## License
-
-MIT
+- 問題與回報 / Questions and bug reports: support@chase5ws.com，或開 issue／PR / or open an issue or PR
+- 授權 / License: MIT（見 [LICENSE](LICENSE)） / MIT (see [LICENSE](LICENSE))

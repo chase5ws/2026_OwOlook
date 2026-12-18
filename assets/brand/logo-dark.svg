@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-<!-- C: a thick open ring around the glyph, opening toward the T -->
-<path d="M378 140A176 176 0 1 0 378 372" fill="none" stroke="#5b9cff" stroke-width="40" stroke-linecap="round"/>
-<!-- T: crossbar and stem in the C's opening -->
-<path d="M384 222h88M428 222v112" fill="none" stroke="#f5f5f5" stroke-width="26" stroke-linecap="round"/>
-<g transform="translate(146 156)" fill="none" stroke="#f5f5f5" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+<!-- CT signature: a small open C with a T inside, tucked in the bottom-right corner -->
+<g fill="none" stroke-linecap="round" stroke-width="10">
+<path d="M480 428A34 34 0 1 0 480 476" stroke="#5b9cff"/>
+<path d="M440 436h28M454 436v30" stroke="#f5f5f5"/>
+</g>
+<g transform="translate(44 40) scale(1.75)" fill="none" stroke="#f5f5f5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
 <style>.a{stroke:#5b9cff}.af{fill:#5b9cff;stroke:none}</style>
 <rect x="14" y="40" width="172" height="124" rx="18"/><path d="M20 50l80 56 80-56" /><circle cx="64" cy="128" r="11" class="af"/><circle cx="136" cy="128" r="11" class="af"/><path d="M84 144q8 10 16 0 8 10 16 0" class="a"/>
 </g>

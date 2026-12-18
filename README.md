@@ -1,4 +1,4 @@
-# OwOlook · ver 80
+# OwOlook · ver 81
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.png"><img src="assets/brand/logo.png" width="128" alt="OwOlook logo"></picture></p>
 

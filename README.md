@@ -172,7 +172,7 @@ sequenceDiagram
 | 平台 / Platform | Chrome Extension Manifest V3 | Chrome、Edge、Brave、Arc 都能載入 / Loads in Chrome and Chromium browsers |
 | 語言 / Language | 原生 JavaScript、CSS / vanilla JavaScript, CSS | 無第三方程式庫、無建置；權限與相依最少 / No third-party libraries or build; minimal surface |
 | 多語系 / i18n | `_locales/en`, `_locales/zh_TW`, `src/i18n.js` | Chrome 內建 i18n 加執行期切換 / Built-in i18n plus runtime switch |
-| 圖示 / Icons | `scripts/make-icons.mjs` 產生的幾何圖形 / generated geometric shapes | 不使用任何他人圖檔 / No third-party image files |
+| 圖示 / Icons | 專案 logo（`assets/brand/logo.png`）縮成 16/48/128 / the project logo resized | 不使用任何他人圖檔 / No third-party image files |
 | 測試 / Tests | `node:test` + `test/helpers/mini-dom.mjs` + HTML fixtures | 不需瀏覽器即可測解析器 / Tests parsers without a browser |
 | 版本 / Versioning | `scripts/bump-version.mjs`, `.githooks/pre-commit` | 版本號 `0.9.N` 自動跟 commit 數 / Auto `0.9.N` from commit count |
 
@@ -197,7 +197,6 @@ sequenceDiagram
 │   ├── parsers/                # common, facebook, instagram, threads, youtube, x, reddit, bahamut, job104
 │   └── sites/                  # social.js、104-clinic.js：各站資料夾與判斷 / per-site logic
 ├── scripts/
-│   ├── make-icons.mjs          # 產生圖示 / generate icons
 │   └── bump-version.mjs        # 寫入 0.9.N 與 commit hash / write version and hash
 ├── .githooks/pre-commit        # 每次 commit 更新版本號 / bump version on commit
 ├── test/
@@ -239,7 +238,6 @@ OwOlook is not on the Chrome Web Store; load it as an unpacked extension in Chro
 
 ```bash
 npm test          # manifest、語法、樣式範圍、各站解析器 / manifest, syntax, style scope, parsers
-npm run icons     # 重新產生圖示 / regenerate icons
 npm run setup     # 啟用 .githooks（每次 commit 自動更新版本號） / enable the version hook
 ```
 
@@ -296,7 +294,7 @@ Release: no packaging or store listing; users download the ZIP or clone from Git
 
 **版權與商標 / Copyright and trademarks**
 
-- 程式碼全部自己撰寫，沒有第三方程式庫、字型檔或圖片；圖示由 `scripts/make-icons.mjs` 產生的簡單幾何圖形。 / All code is original, with no third-party libraries, fonts or images; icons are generated geometric shapes.
+- 程式碼全部自己撰寫，沒有第三方程式庫、字型檔或圖片；圖示是本專案自己的 logo。 / All code is original, with no third-party libraries, fonts or images; icons are the project's own logo.
 - 不含 Microsoft、Apple、Meta、Google 等公司的標誌或圖檔；macOS 偽裝畫面用的是自己畫的蘋果風格圖形（偏白帶淡黃、咬口在右），不是正版標誌，其餘只用文字和進度條。 / No logos or image files from Microsoft, Apple, Meta, Google or others; the macOS cover uses an original apple-style drawing, not the real logo.
 - 名稱用 OwOlook，不使用 Outlook、Windows、macOS 商標當產品名；網站與系統名稱只用來說明相容對象。 / The product name does not use Outlook, Windows or macOS trademarks; site and system names only describe compatibility.
 

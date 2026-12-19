@@ -14,9 +14,9 @@
 
 At work you may want a quick look at social media or a video, but the screen makes it obvious you are not working. Most "disguise" tools need broad permissions, send data somewhere, or change the site itself.
 
-OwOlook 是一個 Manifest V3 Chrome 擴充：content script 只讀取頁面上已經顯示的文字和圖片，由每個網站各自的解析器轉成 `{key, href, from, subject, preview, body, time, images}`，再在自己的瀏覽器裡排成郵件清單與讀取窗格；所有樣式都掛在 `html.ols-on` 底下，關掉就完全恢復原網頁。唯一權限是 `storage`。
+OwOlook 是一個 Chrome 擴充功能（Manifest V3）：只讀取頁面上已經顯示的文字和圖片，由每個網站各自的解析程式整理成寄件者、主旨、內文、時間與圖片，再在你自己的瀏覽器裡排成郵件清單與讀取窗格。所有外觀改動只在開啟時生效，關掉就完全恢復原網頁。唯一要求的權限是 `storage`（儲存設定）。
 
-OwOlook is a Manifest V3 Chrome extension. Its content scripts read only the text and images already on the page, per-site parsers turn them into `{key, href, from, subject, preview, body, time, images}`, and the extension lays them out as a mail list and reading pane in your own browser. Every style rule is scoped under `html.ols-on`, so turning it off restores the original page. The only permission is `storage`.
+OwOlook is a Chrome extension (Manifest V3). It reads only the text and images already shown on the page; a parser for each site turns them into sender, subject, body, time and images, and the extension lays them out as a mail list and reading pane in your own browser. Its styling applies only while it is on, so turning it off restores the original page. The only permission it asks for is `storage` (to save settings).
 
 結果：支援 Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104 人力銀行與 104 履歷診療室；給想讓上班多一點樂趣的一般使用者。專案開始於 2026-12。
 
